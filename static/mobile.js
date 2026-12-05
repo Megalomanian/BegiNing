@@ -4,8 +4,8 @@
 
   const I18N = {
     zh: {
-      "login.title": "宁大教务轻门户",
-      "login.subtitle": "一次登录永久直达 · 课程表 / 考试 / 成绩",
+      "login.title": "欢迎宁来",
+      "login.subtitle": "BegiNing · 课程表 / 考试 / 成绩 / 保研",
       "login.sid": "学号",
       "login.pwd": "教务密码",
       "login.captcha": "图形验证码",
@@ -19,7 +19,7 @@
       "sync.loadingSnap": "已接入共享会话，加载看板…",
       "sync.fetchingSem": "正在拉取该学期课表…",
       "sync.done": "✓ 数据同步完成",
-      "app.brand": "宁大教务",
+      "app.brand": "欢迎宁来",
       "nav.overview": "看板",
       "nav.timetable": "课表",
       "nav.exams": "考试",
@@ -112,8 +112,8 @@
       "daysFull": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
     },
     en: {
-      "login.title": "NXU Academic",
-      "login.subtitle": "Persistent mobile companion · Schedule, Exams & GPA",
+      "login.title": "BegiNing",
+      "login.subtitle": "欢迎宁来 · Schedule, Exams, GPA & Rank",
       "login.sid": "Student ID",
       "login.pwd": "EAMS Password",
       "login.captcha": "CAPTCHA",
@@ -127,7 +127,7 @@
       "sync.loadingSnap": "Shared session attached…",
       "sync.fetchingSem": "Fetching semester timetable…",
       "sync.done": "✓ Sync complete",
-      "app.brand": "NXU Portal",
+      "app.brand": "BegiNing",
       "nav.overview": "Home",
       "nav.timetable": "Schedule",
       "nav.exams": "Exams",

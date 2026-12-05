@@ -74,7 +74,7 @@ async def lifespan(app: FastAPI):
         task.cancel()
 
 
-app = FastAPI(title="NXU Academic Portal", lifespan=lifespan)
+app = FastAPI(title="欢迎宁来 · BegiNing", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 

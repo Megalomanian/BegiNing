@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="static/icon-192.png" width="84" height="84" alt="NXU Academic Portal Icon" style="border-radius: 20px;" />
-  <h1>宁大教务轻门户 · NXU Academic Portal</h1>
-  <p>面向宁夏大学（<code>jwgl.nxu.edu.cn</code>）的轻量级现代教务数据看板与同专业保研学业名次助手</p>
+  <img src="static/icon-192.png" width="84" height="84" alt="BegiNing Icon" style="border-radius: 20px;" />
+  <h1>欢迎宁来 · BegiNing</h1>
+  <p>面向宁夏大学（<code>jwgl.nxu.edu.cn</code>）的轻量级现代教务数据看板、共享会话池与同专业保研隐私排名助手</p>
   <p>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" />
     <img src="https://img.shields.io/badge/FastAPI-SSE%20Streaming-009688?style=flat-square" alt="FastAPI" />
@@ -38,7 +38,7 @@
 ## 🗂️ 目录结构
 
 ```text
-nxu-academic-portal/
+BegiNing/
 ├── app.py                 # FastAPI 路由、SSE 流式同步、免验证码挂载与隐私排名 API
 ├── jwgl_client.py         # 宁夏大学教务系统（Layuimini + Struts1）协议解析客户端
 ├── session_pool.py        # 学号级单例 StudentUpstreamActor、Singleflight 与智能空闲保活
@@ -66,8 +66,8 @@ nxu-academic-portal/
 ### 1. 安装依赖并本地启动
 
 ```bash
-git clone https://github.com/Megalomanian/nxu-academic-portal.git
-cd nxu-academic-portal
+git clone https://github.com/Megalomanian/BegiNing.git
+cd BegiNing
 
 python3 -m venv venv
 source venv/bin/activate  # Windows: .\venv\Scripts\Activate.ps1

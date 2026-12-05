@@ -4,8 +4,8 @@
 
   const I18N = {
     zh: {
-      "login.title": "宁大教务轻门户",
-      "login.subtitle": "清爽查看课程表、考试日程与历年成绩 · 一次登录永久直达看板",
+      "login.title": "欢迎宁来",
+      "login.subtitle": "BegiNing · 清爽查看课程表、考试日程、历年成绩与保研名次",
       "login.studentId": "学号",
       "login.password": "教务密码",
       "login.captcha": "图形验证码",
@@ -15,7 +15,7 @@
       "login.submit": "登录并进入数据看板",
       "login.submitting": "正在验证并同步教务数据…",
       "login.persistNote": "同账号多设备共享唯一教务源站会话（不互踢、免重复验证码），空闲 6.5 分钟智能发送心跳保活。",
-      "app.brand": "宁大教务",
+      "app.brand": "欢迎宁来",
       "app.logout": "退出",
       "app.reconnect": "重连教务源站",
       "app.syncNow": "同步最新数据",
@@ -154,8 +154,8 @@
       "days": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
     },
     en: {
-      "login.title": "NXU Academic Portal",
-      "login.subtitle": "Timetable, exams & transcript · Instant persistent dashboard",
+      "login.title": "BegiNing",
+      "login.subtitle": "欢迎宁来 · NXU Timetable, Exams, Transcript & Ranking",
       "login.studentId": "Student ID",
       "login.password": "EAMS Password",
       "login.captcha": "Verification Code",
@@ -165,7 +165,7 @@
       "login.submit": "Sign in & Open Dashboard",
       "login.submitting": "Verifying & syncing academic data…",
       "login.persistNote": "All your devices share a single server-side EAMS session without kicking each other out, with smart idle keep-alive.",
-      "app.brand": "NXU Portal",
+      "app.brand": "BegiNing",
       "app.logout": "Sign out",
       "app.reconnect": "Reconnect EAMS",
       "app.syncNow": "Sync Now",
