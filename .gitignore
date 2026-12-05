@@ -23,3 +23,7 @@ Thumbs.db
 .vscode/
 .idea/
 .env
+
+# Local environment & private deployment docs (NEVER commit!)
+AGENTS.local.md
+CLAUDE.local.md
