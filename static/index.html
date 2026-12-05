@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宁夏大学教务助手 · NXU Academic Companion</title>
+  <meta name="theme-color" content="#FAF8F3" />
+  <script>
+    (function () {
+      var p = localStorage.getItem("nxu_theme_pref") || "system";
+      var dark = p === "dark" || (p === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png?v=6" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png?v=6" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=6" />
+  <link rel="manifest" href="/static/manifest.webmanifest?v=6" />
+  <link rel="stylesheet" href="/static/styles.css?v=11" />
+</head>
+<body>
+  <!-- Floating Controls (Language + Theme) -->
+  <div id="floatingControls" class="floating-controls hidden">
+    <button id="langToggleBtn" class="pill-btn" type="button" title="Switch Language">EN</button>
+    <button id="themeToggleBtn" class="pill-btn" type="button" title="Toggle Theme">☾</button>
+  </div>
+
+  <!-- Login View -->
+  <section id="loginView" class="login-shell hidden">
+    <div class="login-brand">
+      <img src="/static/icon-192.png?v=5" alt="NXU Portal" style="width:58px; height:58px; border-radius:14px; margin:0 auto 14px; display:block; border:1px solid var(--border); box-shadow:var(--shadow-md);" />
+      <h1 class="serif-title" data-i18n="login.title">宁大教务轻门户</h1>
+      <p data-i18n="login.subtitle">清爽查看课程表、考试日程与历年成绩 · 一次登录永久直达看板</p>
+    </div>
+
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div id="loginError" class="alert-banner hidden"></div>
+
+      <div class="field-group">
+        <label class="field-label" for="usernameInput" data-i18n="login.studentId">学号</label>
+        <input id="usernameInput" class="field-input tabular" type="text" name="username" autocomplete="username" required />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="passwordInput" data-i18n="login.password">教务密码</label>
+        <div class="field-input-wrap">
+          <input id="passwordInput" class="field-input" type="password" name="password" autocomplete="current-password" required />
+          <button id="togglePwdBtn" class="eye-btn" type="button" aria-label="Toggle Password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="fastAttachBanner" class="fast-attach-banner hidden">
+        <span data-i18n="login.fastAttachHint">● 服务端已保持该学号的教务会话，输入密码即可直接共享接入（免验证码）</span>
+        <button id="forceCaptchaBtn" class="fast-attach-link" type="button" data-i18n="login.useCaptcha">改用验证码重登</button>
+      </div>
+
+      <div id="captchaFieldGroup" class="field-group">
+        <label class="field-label" for="captchaInput" data-i18n="login.captcha">图形验证码</label>
+        <div class="captcha-row">
+          <input id="captchaInput" class="field-input tabular" type="text" maxlength="6" autocomplete="off" required />
+          <div id="captchaBox" class="captcha-box" title="点击刷新验证码 / Click to refresh">
+            <img id="captchaImg" alt="CAPTCHA" />
+          </div>
+        </div>
+        <div class="captcha-hint" data-i18n="login.captchaHint">点击右侧图片可刷新验证码（人工看图输入）</div>
+      </div>
+
+      <div id="loginProgressBox" class="sync-progress-inline hidden" role="status" aria-live="polite">
+        <div class="sync-progress-meta">
+          <span id="loginProgressLabel" class="sync-progress-text">正在连接教务系统…</span>
+          <span id="loginProgressPct" class="sync-progress-pct tabular">0%</span>
+        </div>
+        <div class="sync-progress-track">
+          <div id="loginProgressFill" class="sync-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <button id="loginSubmitBtn" class="primary-btn" type="submit">
+        <span id="loginBtnText" data-i18n="login.submit">登录并进入数据看板</span>
+      </button>
+
+      <div class="persist-note">
+        <span>✦</span>
+        <span data-i18n="login.persistNote">双通道持久凭证自动续期（打开即直达看板，永不自动登出），服务端每 7 分钟自动向宁大教务发送心跳保活。</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Authenticated App View -->
+  <div id="appView" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <img src="/static/icon-192.png?v=5" alt="Logo" style="width:34px; height:34px; border-radius:9px; flex-shrink:0; border:1px solid var(--border);" />
+        <div>
+          <div class="brand-title" data-i18n="app.brand">宁大教务</div>
+          <div class="brand-sub">NXU Academic Portal</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-tab="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="nav.overview">数据看板</span>
+        </button>
+        <button class="nav-item" data-tab="timetable" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span data-i18n="nav.timetable">课程表</span>
+        </button>
+        <button class="nav-item" data-tab="exams" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+          <span data-i18n="nav.exams">考试日程</span>
+        </button>
+        <button class="nav-item" data-tab="grades" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="nav.grades">历年成绩</span>
+        </button>
+        <button class="nav-item" data-tab="ranking" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0V4Z"/><path d="M6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span data-i18n="nav.ranking">保研排名</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="session-card">
+          <div class="student-line">
+            <span id="sidebarStudentName" class="student-name">—</span>
+            <span id="sidebarStudentId" class="student-id">—</span>
+          </div>
+          <div id="sidebarCampusLine" style="font-size:11.5px; color:var(--text-muted); margin-bottom:7px;"></div>
+          <div id="upstreamBadge" class="status-badge online">
+            <span class="dot"></span>
+            <span id="upstreamBadgeText">在线保活中</span>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button id="sideLangBtn" class="ghost-btn" type="button">EN</button>
+          <button id="sideThemeBtn" class="ghost-btn" type="button">☾</button>
+          <a href="/m" class="ghost-btn" style="text-decoration:none;">📱</a>
+          <button id="logoutBtn" class="ghost-btn" type="button" data-i18n="app.logout">退出</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div>
+          <h2 id="pageHeading" class="serif-title">—</h2>
+          <div id="pageSubheading" class="page-subtitle">—</div>
+        </div>
+        <div class="header-actions">
+          <button id="reconnectBtn" class="action-btn hidden" type="button" data-i18n="app.reconnect">重连教务源站</button>
+          <button id="syncBtn" class="action-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-15.5-6.36L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.36L21 16"/><path d="M16 16h5v5"/></svg>
+            <span data-i18n="app.syncNow">同步最新数据</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Sync Progress Bar -->
+      <div id="syncProgressBanner" class="sync-progress-banner hidden" role="status" aria-live="polite">
+        <div class="sync-progress-meta">
+          <div class="sync-progress-title-row">
+            <span class="sync-pulse-dot"></span>
+            <span id="syncProgressLabel" class="sync-progress-text">正在同步最新教务数据…</span>
+          </div>
+          <span id="syncProgressPct" class="sync-progress-pct tabular">0%</span>
+        </div>
+        <div class="sync-progress-track">
+          <div id="syncProgressFill" class="sync-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Overview -->
+      <section id="tab-overview" class="tab-pane">
+        <div id="overviewKpis" class="kpi-grid"></div>
+        <div id="overviewRankingStrip"></div>
+
+        <div class="two-col">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 id="todayClassesHeading" class="panel-title">今日课程</h3>
+              <button class="link-btn" data-goto="timetable" type="button" data-i18n="overview.viewFullTimetable">查看完整课表 →</button>
+            </div>
+            <div id="todayClassesBox"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 class="panel-title" data-i18n="overview.upcomingExams">考试与等级成绩</h3>
+              <button class="link-btn" data-goto="exams" type="button" data-i18n="overview.viewAllExams">查看详情 →</button>
+            </div>
+            <div id="upcomingExamsBox"></div>
+          </div>
+        </div>
+
+        <!-- Synchronized Academic Progression Line Chart on Dashboard -->
+        <div id="overviewTrendCard" class="panel-card">
+          <div class="panel-head">
+            <h3 class="panel-title" data-i18n="grades.semesterTrend">各学期绩点与加权均分走势</h3>
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div id="overviewChartLegend" class="chart-legend"></div>
+              <button class="link-btn" data-goto="grades" type="button" data-i18n="overview.viewTranscript">完整成绩单 →</button>
+            </div>
+          </div>
+          <div id="overviewTrendBox" class="line-chart-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Timetable -->
+      <section id="tab-timetable" class="tab-pane hidden">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <select id="semesterSelect" class="select-control"></select>
+              <div class="week-stepper">
+                <button id="prevWeekBtn" class="step-arrow" type="button" title="上一周 / Previous Week">‹</button>
+                <select id="weekSelect" class="select-control tabular"></select>
+                <button id="nextWeekBtn" class="step-arrow" type="button" title="下一周 / Next Week">›</button>
+              </div>
+              <button id="jumpCurWeekBtn" class="ghost-btn" style="flex:0 0 auto; padding:7px 12px; white-space:nowrap;" type="button" data-i18n="timetable.jumpCurrent">回到本周</button>
+              <span id="weekDateRangeBadge" class="week-range-badge tabular"></span>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn active" data-ttmode="grid" type="button" data-i18n="timetable.gridView">周网格</button>
+              <button class="seg-btn" data-ttmode="list" type="button" data-i18n="timetable.listView">课程列表</button>
+            </div>
+          </div>
+
+          <!-- Horizontal Scrollable Week Pill Strip -->
+          <div id="weekPillStrip" class="week-pill-strip"></div>
+
+          <div class="swipe-hint">
+            <span data-i18n="timetable.swipeHint">⇄ 左右滑动课表、点击周次胶囊或按键盘 ← → 键可快速切换教学周</span>
+          </div>
+
+          <div id="timetableStage" class="timetable-stage">
+            <div id="timetableContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Exams -->
+      <section id="tab-exams" class="tab-pane hidden">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3 class="panel-title" data-i18n="exams.courseExamsTitle">课程期末 / 补缓考安排</h3>
+            <div class="segmented">
+              <button class="seg-btn active" data-examfilter="all" type="button" data-i18n="exams.filterAll">全部</button>
+              <button class="seg-btn" data-examfilter="upcoming" type="button" data-i18n="exams.filterUpcoming">待考</button>
+              <button class="seg-btn" data-examfilter="past" type="button" data-i18n="exams.filterPast">已结束</button>
+            </div>
+          </div>
+          <div id="examsContainer" class="exam-list"></div>
+        </div>
+
+        <div id="externalExamsCard" class="panel-card">
+          <div class="panel-head">
+            <h3 class="panel-title" data-i18n="exams.externalTitle">四六级与校外考试记录</h3>
+          </div>
+          <div id="externalExamsBox"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Grades -->
+      <section id="tab-grades" class="tab-pane hidden">
+        <div id="gradesKpis" class="kpi-grid"></div>
+
+        <div id="gradesTrendCard" class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title" data-i18n="grades.semesterTrend">各学期绩点与加权均分走势</h3>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" data-i18n="grades.chartClickHint">点击折线上的任意学期节点，可同步筛选下方成绩明细</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div id="gradesChartLegend" class="chart-legend"></div>
+              <div id="cetPillsBox" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+            </div>
+          </div>
+          <div id="gradesTrendBox" class="line-chart-wrap"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <select id="gradeSemFilter" class="select-control"></select>
+              <select id="gradeCatFilter" class="select-control"></select>
+              <input id="gradeSearchInput" class="search-control" type="search" />
+            </div>
+            <div id="gradeCountInfo" style="font-size:13px; color:var(--text-muted);"></div>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" data-i18n="grades.clickRowHint">
+            ✦ 点击任意课程行可查看平时成绩、期末成绩等分项明细
+          </div>
+          <div id="gradesTableBox" class="data-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Privacy-Isolated Same-Major Baoyan Ranking -->
+      <section id="tab-ranking" class="tab-pane hidden">
+        <div id="rankingMainBox"></div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+      <button class="active" data-tab="overview" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="nav.overview">看板</span>
+      </button>
+      <button data-tab="timetable" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+        <span data-i18n="nav.timetable">课表</span>
+      </button>
+      <button data-tab="exams" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+        <span data-i18n="nav.exams">考试</span>
+      </button>
+      <button data-tab="grades" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-i18n="nav.grades">成绩</span>
+      </button>
+      <button data-tab="ranking" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0V4Z"/><path d="M6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"/></svg>
+        <span data-i18n="nav.ranking">保研</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Floating Chart Tooltip -->
+  <div id="chartTooltip" class="chart-tooltip hidden"></div>
+
+  <!-- Grade Breakdown Modal -->
+  <div id="gradeDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="panel-head" style="margin-bottom:12px;">
+        <h3 id="gradeDetailTitle" class="panel-title">—</h3>
+        <button id="closeGradeModalBtn" class="ghost-btn" style="flex:0 0 auto; padding:4px 10px;" type="button">✕</button>
+      </div>
+      <div id="gradeDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Reconnect Modal -->
+  <div id="reconnectModal" class="modal-backdrop hidden">
+    <form id="reconnectForm" class="modal-card">
+      <div class="panel-head" style="margin-bottom:12px;">
+        <h3 class="panel-title" data-i18n="reconnect.title">重连宁大教务源站</h3>
+        <button id="closeModalBtn" class="ghost-btn" style="flex:0 0 auto; padding:4px 10px;" type="button">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;" data-i18n="reconnect.desc">
+        教务源站会话因学校维护已重置。输入密码与验证码即可恢复实时同步并继续后台保活。
+      </p>
+      <div id="modalError" class="alert-banner hidden"></div>
+      <div class="field-group">
+        <label class="field-label" data-i18n="login.password">教务密码</label>
+        <input id="modalPwdInput" class="field-input" type="password" required />
+      </div>
+      <div class="field-group">
+        <label class="field-label" data-i18n="login.captcha">图形验证码</label>
+        <div class="captcha-row">
+          <input id="modalCaptchaInput" class="field-input tabular" type="text" maxlength="6" autocomplete="off" required />
+          <div id="modalCaptchaBox" class="captcha-box">
+            <img id="modalCaptchaImg" alt="CAPTCHA" />
+          </div>
+        </div>
+      </div>
+      <div id="modalProgressBox" class="sync-progress-inline hidden" role="status" aria-live="polite">
+        <div class="sync-progress-meta">
+          <span id="modalProgressLabel" class="sync-progress-text">正在重新连接并同步…</span>
+          <span id="modalProgressPct" class="sync-progress-pct tabular">0%</span>
+        </div>
+        <div class="sync-progress-track">
+          <div id="modalProgressFill" class="sync-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <button id="modalSubmitBtn" class="primary-btn" type="submit" data-i18n="reconnect.submit">重新连接并同步</button>
+    </form>
+  </div>
+
+  <!-- Admin Baseline Import Modal -->
+  <div id="adminImportModal" class="modal-backdrop hidden">
+    <form id="adminImportForm" class="modal-card" style="max-width:560px;">
+      <div class="panel-head" style="margin-bottom:10px;">
+        <h3 class="panel-title">管理员导入专业基准名单</h3>
+        <button id="closeAdminModalBtn" class="ghost-btn" style="flex:0 0 auto; padding:4px 10px;" type="button">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">
+        需验证服务端 <code>data/admin.token</code>。支持直接粘贴 Excel 多列或 CSV（列顺序：<code>学号, 核心加权均分, [绩点], [年级], [专业], [专业方向]</code>）；已登录门户的同学优先采用其实时教务成绩，不重复计数。
+      </p>
+      <div id="adminModalMsg" class="alert-banner hidden"></div>
+      <div class="field-group">
+        <label class="field-label">管理员密钥 (Admin Token)</label>
+        <input id="adminTokenInput" class="field-input tabular" type="password" autocomplete="off" required />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.4fr 1.2fr 0.9fr; gap:8px; margin-bottom:12px;">
+        <div>
+          <label class="field-label">默认年级</label>
+          <input id="admYearInput" class="field-input tabular" type="text" placeholder="2024" />
+        </div>
+        <div>
+          <label class="field-label">默认专业</label>
+          <input id="admMajorInput" class="field-input" type="text" placeholder="计算机科学与技术" />
+        </div>
+        <div>
+          <label class="field-label">专业方向(无则留空)</label>
+          <input id="admDirInput" class="field-input" type="text" placeholder="如：师范" />
+        </div>
+        <div>
+          <label class="field-label">专业核定人数</label>
+          <input id="admTotalInput" class="field-input tabular" type="number" min="0" placeholder="可选" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">CSV / Excel 粘贴区（含表头或按“学号, 核心加权均分, 绩点”顺序）</label>
+        <textarea id="admCsvInput" class="field-input tabular" rows="5" style="height:auto; padding:10px 12px; font-size:12.5px; resize:vertical;" placeholder="学号&#9;核心加权均分&#9;核心绩点&#10;12024000001&#9;88.45&#9;3.68"></textarea>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:space-between; align-items:center;">
+        <button id="admLoadCohortsBtn" class="ghost-btn" style="flex:0 0 auto; padding:8px 14px;" type="button">查看各专业收录统计</button>
+        <button id="admSubmitBtn" class="primary-btn" style="width:auto; padding:0 22px;" type="submit">导入 / 更新基准</button>
+      </div>
+      <div id="admCohortsBox" style="margin-top:12px; max-height:160px; overflow-y:auto; font-size:12px;"></div>
+    </form>
+  </div>
+
+  <script src="/static/app.js?v=12"></script>
+</body>
+</html>
