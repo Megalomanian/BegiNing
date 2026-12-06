@@ -34,14 +34,15 @@
   - 同账号免验证码共享挂载仅校验加盐 `scrypt`（`N=16384, r=8, p=1`）单向摘要（`upstream_accounts.password_hash`），绝不落盘明文教务密码。
   - 设备持久化令牌（`nxu_portal_token` Cookie / `X-Portal-Token` Header）仅在 `device_sessions.token_hash` 中存储 `SHA-256` 摘要，多设备共享同一个 `upstream_accounts` 记录，单端退出不会使其他设备掉线，仅当剩余绑定设备数为 0 时释放内存 Actor。
 
-### 2.4 保研排名隐私隔离红线
+### 2.4 保研排名隐私隔离与学业核对规则
 - `internal/ranking/ranking.go` 的 `NormalizeCohort` 严格按 `cohort_key = "{year}|{major}|{direction}"` 划分竞争池（普通班、合作办学、专业方向严格隔离）。
 - `ComputeBaoyanMetrics` 自动跳过未出分或 `credits <= 0` 的条目，剔除匹配 `ExcludedElectiveKeywords`（`通识教育选修`、`公共选修`、`公选`、`通选`、`任意选修`、`任选`）的课程，按 `course_code` 去重并保留重修最高分，计算核心课程学分加权均分与 `× 92%` 折算学业分（`baoyan_score_92`）。
+- `internal/ranking/electives.go` 与内嵌目录 `internal/ranking/electives_2025_2026.csv`（104 个教学班）严格依据《宁夏大学本科生通识教育选修课管理办法》进行模块核对：按课程代码第 3 位分类（`1` = 自然科学类、`2` = 人文社会科学类、`3` = 艺术鉴赏与审美体验类，缺失时按 2025–2026 目录名称兜底），按基课号去重并剔除挂科条目，同时识别本学期课表中在修的 `88[123]...` 通识课；校验 `理工农` 须 `人文社科类 ≥ 2 学分` + `艺术鉴赏类 ≥ 2 学分`、`人文社科/艺术` 须 `自然科学类 ≥ 2 学分` + `艺术鉴赏类 ≥ 2 学分`（不预设全校统一总学分上限）。该核对在 `buildDashboardMap` 中纯内存只读计算（零写库）。
 - **API 隐私边界**：`/api/ranking/me` 与 `/api/dashboard` 的 `ranking` 字段仅允许返回请求者本人的排名整数、个人成绩指标与本池总人数统计。**严禁**在任何非管理员接口返回同池其他同学的学号、姓名、分数或分差。
 - 管理员接口（`/api/admin/ranking/*`）必须通过 `X-Admin-Token` 校验 `data/admin.token`（`hmac.Equal`）。
 
 ### 2.5 双端同步与 SSE 反代兼容
-- 桌面端（`static/index.html`、`static/styles.css`、`static/app.js`）与移动端（`static/mobile.html`、`static/mobile.css`、`static/mobile.js`）通过 `internal/server/server.go` 的 User-Agent 识别及 `?view=desktop|mobile` 分流，也可直访 `/m`。调整接口字段、主题变量或 i18n 文案时需检查并同步双端。
+- 桌面端（`static/index.html`、`static/styles.css`、`static/app.js`）与移动端（`static/mobile.html`、`static/mobile.css`、`static/mobile.js`）通过 `internal/server/server.go` 的 User-Agent 识别及 `?view=desktop|mobile` 分流，也可直访 `/m`。主导航统一为 4 项（`数据看板 · 课程表 · 考试日程 · 成绩与排名`），其中 `成绩与排名` 通过顶部 4 枚交互式按钮卡片切换 `官方绩点`、`保研分`、`申研分（留学）` 与 `选修学分`，且各子视图均展示对应的中英双语免责声明。调整接口字段、主题变量或 i18n 文案时需检查并同步双端。
 - `POST /api/sync/stream` 严格绕过 Gzip 压缩中间件，首包输出 1 KB SSE 注释填充（`:   ...\n\n`）并设置 `Cache-Control: no-cache, no-transform` 与 `X-Accel-Buffering: no`，确保经过反向代理或 HTTP/2 边缘节点时进度条即时流式渲染。
 
 ---
@@ -58,6 +59,7 @@
 | `internal/store/store.go` | 读写分离 SQLite WAL 存储、Fernet Cookie 加解密、30s 会话缓存、旧表无损迁移 |
 | `internal/crypto/` | Python `cryptography.fernet` 兼容加解密、并发限流 `scrypt` 校验、`SHA-256` 摘要 |
 | `internal/ranking/ranking.go` | 年级·专业·方向归一化、核心课程加权均分与 `×92%` 折算、CSV/TSV 基准表解析 |
+| `internal/ranking/electives.go`<br>`internal/ranking/electives_2025_2026.csv` | 宁大通识选修课代码第 3 位（`1/2/3`）分类、104 门 2025–2026 目录内嵌及跨学科/美育模块核对 |
 | `deploy/begining.service.example` | `systemd` 守护进程配置示例 |
 | `static/` | 桌面端与移动端静态资源、PWA 清单与图标 |
 
