@@ -1,5 +1,5 @@
 [Unit]
-Description=BegiNing (欢迎宁来 — NXU Academic Companion & Shared EAMS Session Pool)
+Description=BegiNing (欢迎宁来 — Lightweight NXU Academic Dashboard)
 After=network-online.target
 Wants=network-online.target
 
@@ -7,8 +7,8 @@ Wants=network-online.target
 Type=simple
 User=www-data
 WorkingDirectory=/opt/BegiNing
-Environment=PYTHONUNBUFFERED=1
-ExecStart=/opt/BegiNing/venv/bin/uvicorn app:app --host 127.0.0.1 --port 18580 --workers 1
+ExecStart=/opt/BegiNing/begining serve --host 127.0.0.1 --port 18580
+LimitNOFILE=65535
 Restart=always
 RestartSec=3
 

@@ -24,6 +24,10 @@ Thumbs.db
 .idea/
 .env
 
+# Local binaries (built from Go sources)
+/begining
+/begining.exe
+
 # Local environment & private deployment docs (NEVER commit!)
 AGENTS.local.md
 CLAUDE.local.md

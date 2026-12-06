@@ -5,7 +5,7 @@
   const I18N = {
     zh: {
       "login.title": "欢迎宁来",
-      "login.subtitle": "BegiNing · 课程表 / 考试 / 成绩 / 保研",
+      "login.subtitle": "清爽查看课程表、考试日程与历年成绩",
       "login.sid": "学号",
       "login.pwd": "教务密码",
       "login.captcha": "图形验证码",
@@ -113,7 +113,7 @@
     },
     en: {
       "login.title": "BegiNing",
-      "login.subtitle": "欢迎宁来 · Schedule, Exams, GPA & Rank",
+      "login.subtitle": "欢迎宁来 · Lightweight NXU Academic Dashboard",
       "login.sid": "Student ID",
       "login.pwd": "EAMS Password",
       "login.captcha": "CAPTCHA",
