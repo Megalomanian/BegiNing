@@ -857,6 +857,7 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		}
 	}
 	electiveAudit := ranking.ComputeElectiveAudit(profInput, gradesInput, curCourses)
+	ba24Audit := ranking.ComputeBA24ElectiveAudit(profInput, gradesInput, curCourses)
 
 	studentName := sess.StudentName
 	if p, ok := snaps["profile"]; ok {
@@ -868,7 +869,7 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		}
 	}
 
-	return map[string]any{
+	dash := map[string]any{
 		"portal_token": sess.RawToken,
 		"session": map[string]any{
 			"student_id":        sid,
@@ -889,7 +890,11 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		"ranking":             rankRes,
 		"elective_audit":      electiveAudit,
 		"elective_catalog":    ranking.GetElectiveCatalog2025JSON(),
-	}, nil
+	}
+	if ba24Audit != nil {
+		dash["ba24_audit"] = ba24Audit
+	}
+	return dash, nil
 }
 
 func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {

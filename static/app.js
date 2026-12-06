@@ -34,6 +34,8 @@
       "nav.exams": "考试日程",
       "nav.grades": "成绩与排名",
       "nav.gradesShort": "成绩排名",
+      "nav.baElectives": "毕业选修",
+      "nav.baElectivesShort": "毕业选修",
       "rank.title": "同专业保研学业名次",
       "rank.sub": "严格按「同年级 · 同专业 · 同专业方向」独立核算核心课程加权均分，严格隐私隔离",
       "rank.stripTitle": "同专业保研学业排名",
@@ -117,6 +119,42 @@
       "elec.catProgTag": "在修中",
       "elec.offlineTip": "提示：2023 级及后续年级学生在校期间还需至少选修 2 学分线下通识选修课，且同一门课不可重复获取学分。",
       "elec.disclaimer": "免责声明：本模块严格依据《宁夏大学本科生通识教育选修课管理办法》按课程代码第 3 位及 2025–2026 课程目录进行自动化核对；跨学科专业大类归属、各专业独立要求的通识总学分以及线下课修读条件，请务必结合本专业人才培养方案与教务系统最终毕业审核结果确认。",
+      "ba24.title": "24级工商管理 · 毕业选修核对",
+      "ba24.sub": "专选（18学分）+ 个性化培养（12学分 = 6选 + 6必）专属进度检测",
+      "ba24.cohortBadge": "2024级工商管理专属",
+      "ba24.jumpGenElec": "前往查看通识教育选修课（6分）核对 →",
+      "ba24.syncHint": "提示：当前快照未检测到在修明细，如刚完成第 5 学期选课请点击右上角「同步最新数据」。",
+      "ba24.majorTitle": "专业教育选修课",
+      "ba24.majorTarget": "毕业要求 18 学分（本院 02 开头专业选修池）",
+      "ba24.persTitle": "个性化培养选修课",
+      "ba24.persTarget": "课程池要求 6 学分（3门×2分）+ 固定实践 6 学分 = 共 12 学分",
+      "ba24.statusMet": "✓ 预计已修满",
+      "ba24.statusShort": "还差 {cr} 学分 · 约差 {n} 门",
+      "ba24.earnedLabel": "已获及格：{cr} 分",
+      "ba24.inProgLabel": "本学期在修：{cr} 分",
+      "ba24.earnedOnlyNote": "仅按已出分：还差 {cr} 分（约 {n} 门）",
+      "ba24.earnedOnlyDone": "仅按已出分已达标 ✓",
+      "ba24.oddTrap": "⚠ 奇数分提醒：已含 3 学分课程（如运筹学/Python），目前仅差 {cr} 学分；因后续选修多为 2 学分，仍需再修 1 门 2 学分课（总计将达 19 学分）方可毕业。",
+      "ba24.practiceTitle": "个性化固定实践必拿项（6 学分，全员毕业前认定）",
+      "ba24.practiceNote": "不计入上方 6 学分选修课程缺口，毕业前由学院统一认定。",
+      "ba24.practiceDone": "✓ 已认定",
+      "ba24.practicePending": "毕业前认定",
+      "ba24.secEarned": "已出分且及格（计入学分）",
+      "ba24.secInProg": "本学期在修 / 待出分（计入预计进度）",
+      "ba24.secFailed": "未通过（不计学分）",
+      "ba24.secDup": "重复修读（仅取高分计一次）",
+      "ba24.emptyEarned": "暂无已出分课程记录",
+      "ba24.emptyInProg": "本学期暂无在修记录",
+      "ba24.exclTitle": "已自动剔除的公共技能认定学分",
+      "ba24.exclFallback": "9510002 普通话训练（1 学分）属公共技能认定，不计入经管院 18 学分专业选修池。",
+      "ba24.refTitle": "24级工商管理已开选修课归属速查（防选混抽屉）",
+      "ba24.refSub": "截至第 5 学期已开设课程清单；第 6–7 学期新开选修课将依据教务系统课程性质自动计入。",
+      "ba24.refMajor": "专业教育选修池（9门 · 20分）",
+      "ba24.refPers": "个性化培养课程池（5门 · 10分）",
+      "ba24.tagEarned": "✓ 已修",
+      "ba24.tagInProg": "● 在修",
+      "ba24.tagUnselected": "未选",
+      "ba24.disclaimer": "免责声明：本专属模块依据 2024 级工商管理专业毕业选修学分统计规则（专业选修 18 学分，剔除 95* 普通话训练 1 学分；个性化培养 12 学分 = 第二课堂 3 必 + 创新分 3 必 + 选修课 6 学分）及教务系统实时课程性质自动核算；后续学期培养方案微调或个人学分认定请以经济管理学院及宁夏大学教务处最终毕业审核结论为准。",
       "greet.lateNight": "夜深了",
       "greet.morning": "早上好",
       "greet.forenoon": "上午好",
@@ -251,6 +289,8 @@
       "nav.exams": "Exams",
       "nav.grades": "Grades & Rank",
       "nav.gradesShort": "Grades & Rank",
+      "nav.baElectives": "Major Audit",
+      "nav.baElectivesShort": "Audit",
       "rank.title": "Cohort Academic Ranking",
       "rank.sub": "Core-course credit-weighted ranking strictly within your Grade · Major · Direction cohort",
       "rank.stripTitle": "Cohort Academic Rank",
@@ -334,6 +374,42 @@
       "elec.catProgTag": "In Progress",
       "elec.offlineTip": "Note: 2023+ cohorts must also complete at least 2 credits via offline general electives; repeating the same course does not grant duplicate credits.",
       "elec.disclaimer": "Disclaimer: Module classification follows the 3rd-digit rule in NXU's General Elective Regulations and the embedded 2025–2026 catalog. Always verify interdisciplinary track placement, major-specific total credit requirements, and offline-course rules against your official training plan.",
+      "ba24.title": "2024 Business Admin · Graduation Elective Audit",
+      "ba24.sub": "Major Electives (18 cr) + Personalized Cultivation (12 cr = 6 courses + 6 practice)",
+      "ba24.cohortBadge": "Class of 2024 · Business Admin",
+      "ba24.jumpGenElec": "View General Electives (6 cr) Audit →",
+      "ba24.syncHint": "Note: No in-progress items detected in this snapshot. Click 'Sync Now' after course registration.",
+      "ba24.majorTitle": "Major Electives",
+      "ba24.majorTarget": "18 cr required (College 02* major elective pool)",
+      "ba24.persTitle": "Personalized Cultivation Courses",
+      "ba24.persTarget": "6 cr coursework (3×2 cr) + 6 cr practice = 12 cr total",
+      "ba24.statusMet": "✓ Projected Met",
+      "ba24.statusShort": "Need {cr} cr · ~{n} course(s)",
+      "ba24.earnedLabel": "Earned: {cr} cr",
+      "ba24.inProgLabel": "In progress: {cr} cr",
+      "ba24.earnedOnlyNote": "Graded only: need {cr} cr (~{n} course(s))",
+      "ba24.earnedOnlyDone": "Graded credits already met ✓",
+      "ba24.oddTrap": "⚠ Odd-credit alert: You have a 3-cr course (e.g. Python / Operations Research) leaving {cr} cr short. Since most electives are 2 cr, you still need 1 full 2-cr course (19 cr total).",
+      "ba24.practiceTitle": "Mandatory Practice Credits (6 cr, credited before graduation)",
+      "ba24.practiceNote": "Tracked separately from the 6-cr coursework pool.",
+      "ba24.practiceDone": "✓ Credited",
+      "ba24.practicePending": "Pending recognition",
+      "ba24.secEarned": "Passed & Credited",
+      "ba24.secInProg": "In Progress / Ungraded (Projected)",
+      "ba24.secFailed": "Failed (Not Counted)",
+      "ba24.secDup": "Repeated (Counted Once)",
+      "ba24.emptyEarned": "No graded courses yet",
+      "ba24.emptyInProg": "No in-progress courses this term",
+      "ba24.exclTitle": "Excluded Public Skill Credit",
+      "ba24.exclFallback": "9510002 Mandarin Training (1 cr) is excluded from the 18-cr major elective pool.",
+      "ba24.refTitle": "Known BA 2024 Electives Quick Reference",
+      "ba24.refSub": "Offerings up to Term 5; Term 6–7 electives auto-classify by EAMS course category.",
+      "ba24.refMajor": "Major Electives (9 courses · 20 cr)",
+      "ba24.refPers": "Personalized Courses (5 courses · 10 cr)",
+      "ba24.tagEarned": "✓ Done",
+      "ba24.tagInProg": "● Taking",
+      "ba24.tagUnselected": "Unselected",
+      "ba24.disclaimer": "Disclaimer: Calculated for Class of 2024 Business Administration rules (18 cr Major Electives excluding 95* Mandarin Training; 12 cr Personalized Cultivation = 3 cr 2nd Classroom + 3 cr Innovation + 6 cr coursework). Official graduation audit by the School of Economics & Management and NXU EAMS governs.",
       "greet.lateNight": "Up late",
       "greet.morning": "Good morning",
       "greet.forenoon": "Good morning",
@@ -928,12 +1004,14 @@
       reconBtn.classList.remove("hidden");
     }
 
+    syncBA24NavVisibility();
     populateControls();
     renderHeader();
     renderOverview();
     renderTimetable();
     renderExams();
     renderGrades();
+    renderBA24Electives();
   }
 
   function renderHeader() {
@@ -960,6 +1038,9 @@
     } else if (state.tab === "grades") {
       h2.textContent = t("grades.title");
       sub.textContent = t("grades.sub");
+    } else if (state.tab === "ba-electives") {
+      h2.textContent = t("ba24.title");
+      sub.textContent = t("ba24.sub");
     }
   }
 
@@ -2779,6 +2860,429 @@
           nextInp.focus();
           if (pos != null && nextInp.setSelectionRange) nextInp.setSelectionRange(pos, pos);
         }
+      });
+    }
+  }
+
+  function isBA24Eligible(d) {
+    if (!d) return false;
+    if (d.ba24_audit && d.ba24_audit.eligible) return true;
+    const prof = d.profile || {};
+    const yr = String(prof.grade_year || "");
+    const maj = String(prof.major || "").replace(/\s+/g, "");
+    if (/2024/.test(yr) && maj === "工商管理") return true;
+    const cls = String(prof.admin_class || "").replace(/\s+/g, "");
+    if ((!yr || /2024/.test(yr)) && (!maj || maj === "工商管理") && cls.includes("工商管理") && (cls.startsWith("24") || cls.includes("2024"))) {
+      return true;
+    }
+    return false;
+  }
+
+  function getOrBuildBA24Audit(d) {
+    if (!d || !isBA24Eligible(d)) return null;
+    if (d.ba24_audit && d.ba24_audit.eligible) return d.ba24_audit;
+
+    // Client fallback when localStorage cache predates backend ba24_audit before live refresh resolves
+    const items = (d.grades && d.grades.items) || [];
+    const knownMajor = [
+      { module: "major_elective", base_code: "0210004", course_name: "经济法", credits: 2, term_hint: "第3学期及以前" },
+      { module: "major_elective", base_code: "", course_name: "运筹学", credits: 3, term_hint: "第4学期" },
+      { module: "major_elective", base_code: "0210398", course_name: "Python语言程序设计", credits: 3, term_hint: "第4学期" },
+      { module: "major_elective", base_code: "0210246", course_name: "管理信息系统", credits: 2, term_hint: "第4学期" },
+      { module: "major_elective", base_code: "0210053", course_name: "管理沟通", credits: 2, term_hint: "第5学期" },
+      { module: "major_elective", base_code: "0210077", course_name: "质量管理", credits: 2, term_hint: "第5学期" },
+      { module: "major_elective", base_code: "0210416", course_name: "数字营销", credits: 2, term_hint: "第5学期" },
+      { module: "major_elective", base_code: "0210061", course_name: "商务谈判", credits: 2, term_hint: "第5学期" },
+      { module: "major_elective", base_code: "0210345", course_name: "采购管理", credits: 2, term_hint: "第5学期" },
+    ];
+    const knownPers = [
+      { module: "personalized", base_code: "", course_name: "逻辑学", credits: 2, term_hint: "早期学期" },
+      { module: "personalized", base_code: "0210344", course_name: "选听讲座", credits: 2, term_hint: "第3–7学期" },
+      { module: "personalized", base_code: "0220033", course_name: "营销模拟实战", credits: 2, term_hint: "第4学期" },
+      { module: "personalized", base_code: "0210419", course_name: "机器学习", credits: 2, term_hint: "第5学期" },
+      { module: "personalized", base_code: "", course_name: "营销策划", credits: 2, term_hint: "第5学期" },
+    ];
+
+    function buildPool(catName, target) {
+      const earnedMap = new Map();
+      const inProg = [];
+      const failed = [];
+      const dups = [];
+      items.forEach((it) => {
+        if (String(it.category || "").trim() !== catName) return;
+        const code = String(it.course_code || "").trim();
+        const name = String(it.course_name || "").trim();
+        if (catName === "专业选修课" && (code.startsWith("95") || name === "普通话训练")) return;
+        if (name.includes("第二课堂")) return;
+        if (name.includes("创新") && name !== "创新创业导论" && code !== "5110003") return;
+        const key = code || name;
+        const rec = {
+          course_code: code,
+          base_code: code.length === 10 ? code.slice(0, 7) : code,
+          course_seq: it.course_seq || "",
+          course_name: name,
+          category: catName,
+          semester: it.semester || "",
+          credits: Number(it.credits) || 0,
+          score: it.score || "",
+          passed: Boolean(it.passed),
+        };
+        if (!rec.score && it.numeric_score == null) {
+          inProg.push(rec);
+        } else if (!rec.passed) {
+          failed.push(rec);
+        } else if (rec.credits > 0) {
+          const prev = earnedMap.get(key);
+          const sc = Number(it.numeric_score || 0);
+          if (!prev || sc > prev._num) {
+            if (prev) dups.push(prev);
+            rec._num = sc;
+            earnedMap.set(key, rec);
+          } else {
+            dups.push(rec);
+          }
+        }
+      });
+      const earned = Array.from(earnedMap.values());
+      const earnedCr = Math.round(earned.reduce((a, b) => a + b.credits, 0) * 100) / 100;
+      const inProgCr = Math.round(inProg.reduce((a, b) => a + b.credits, 0) * 100) / 100;
+      const projCr = Math.round((earnedCr + inProgCr) * 100) / 100;
+      const earnedShort = Math.max(0, Math.round((target - earnedCr) * 100) / 100);
+      const projShort = Math.max(0, Math.round((target - projCr) * 100) / 100);
+      return {
+        target_credits: target,
+        earned_credits: earnedCr,
+        in_progress_credits: inProgCr,
+        projected_credits: projCr,
+        earned_shortfall: earnedShort,
+        projected_shortfall: projShort,
+        earned_missing_courses: earnedShort > 0 ? Math.ceil(earnedShort / 2) : 0,
+        projected_missing_courses: projShort > 0 ? Math.ceil(projShort / 2) : 0,
+        earned_met: earnedShort === 0,
+        projected_met: projShort === 0,
+        odd_credit_trap: projShort > 0 && projShort <= 1,
+        earned_courses: earned,
+        in_progress_courses: inProg,
+        failed_courses: failed,
+        duplicate_courses: dups,
+      };
+    }
+
+    const major = buildPool("专业选修课", 18);
+    const pers = buildPool("个性化培养选修课", 6);
+    const excluded = items
+      .filter((it) => String(it.category || "").trim() === "专业选修课" && (String(it.course_code || "").startsWith("95") || it.course_name === "普通话训练"))
+      .map((it) => ({
+        course_code: it.course_code || "",
+        course_name: it.course_name || "",
+        credits: Number(it.credits) || 1,
+        score: it.score || "",
+        semester: it.semester || "",
+        note: "公共技能认定学分，不计入经管院 18 学分专业选修池",
+      }));
+
+    const annotate = (list, sum) =>
+      list.map((o) => {
+        const hitE = sum.earned_courses.some((r) => (o.base_code && r.base_code === o.base_code) || r.course_name === o.course_name);
+        const hitP = sum.in_progress_courses.some((r) => (o.base_code && r.base_code === o.base_code) || r.course_name === o.course_name);
+        return Object.assign({}, o, { status: hitE ? "earned" : hitP ? "in_progress" : "unselected" });
+      });
+
+    return {
+      eligible: true,
+      cohort_label: "2024级 · 工商管理",
+      major_elective: major,
+      personalized: pers,
+      practice_target: 6,
+      practice_earned: 0,
+      practice_items: [
+        { key: "second_classroom", name: "第二课堂", credits: 3, recognized: false },
+        { key: "innovation", name: "创新分（创新创业实践）", credits: 3, recognized: false },
+      ],
+      excluded_items: excluded,
+      known_offerings: annotate(knownMajor, major).concat(annotate(knownPers, pers)),
+      has_in_progress_sync: major.in_progress_courses.length > 0 || pers.in_progress_courses.length > 0,
+    };
+  }
+
+  function syncBA24NavVisibility() {
+    const eligible = isBA24Eligible(state.dashboard);
+    ["navBaElectivesBtn", "mNavBaElectivesBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden", !eligible);
+    });
+    if (!eligible && state.tab === "ba-electives") {
+      switchTab("overview");
+    }
+  }
+
+  function renderBA24Electives() {
+    const box = document.getElementById("baElectivesMainBox");
+    if (!box) return;
+    const audit = getOrBuildBA24Audit(state.dashboard);
+    if (!audit) {
+      box.innerHTML = "";
+      return;
+    }
+
+    const major = audit.major_elective || {};
+    const pers = audit.personalized || {};
+    const practices = audit.practice_items || [];
+    const excluded = audit.excluded_items || [];
+    const offerings = audit.known_offerings || [];
+
+    const pctWidth = (val, target) => {
+      if (!target || target <= 0) return 0;
+      return Math.max(0, Math.min(100, (val / target) * 100));
+    };
+
+    function renderCourseRows(title, list, badgeClass, emptyKey) {
+      const rows = (list || []).length
+        ? `<div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>${esc(t("grades.colSemester"))}</th>
+                  <th>${esc(t("grades.colName"))}</th>
+                  <th>${esc(t("grades.colCredits"))}</th>
+                  <th>${esc(t("grades.colScore"))}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list
+                  .map(
+                    (c) => `
+                  <tr>
+                    <td class="tabular" style="color:var(--text-secondary);">${esc(c.semester || (c.status === "in_progress" ? (state.lang === "zh" ? "本学期在修" : "In Progress") : "—"))}</td>
+                    <td>
+                      <strong>${esc(c.course_name)}</strong>
+                      <div class="code-hl">${esc(c.course_code || c.course_seq || "")}</div>
+                    </td>
+                    <td class="tabular">${c.credits}</td>
+                    <td class="tabular"><span class="score-pill ${badgeClass}">${esc(c.score || (state.lang === "zh" ? "在修" : "Taking"))}</span></td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>`
+        : `<div style="font-size:13px; color:var(--text-muted); padding:6px 0;">${esc(t(emptyKey))}</div>`;
+
+      return `
+        <div style="margin-top:14px;">
+          <div style="font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">
+            ${esc(title)} <span class="tabular" style="color:var(--text-muted);">(${(list || []).length})</span>
+          </div>
+          ${rows}
+        </div>`;
+    }
+
+    function renderExtraWarnings(mod) {
+      const parts = [];
+      if ((mod.failed_courses || []).length) {
+        parts.push(
+          `<div style="margin-top:12px;">
+            <div style="font-size:12.5px; font-weight:600; color:var(--danger); margin-bottom:6px;">${esc(t("ba24.secFailed"))} (${mod.failed_courses.length})</div>
+            ${mod.failed_courses.map((c) => `<span class="score-pill fail tabular" style="margin:3px 6px 3px 0;">${esc(c.course_name)} · ${c.credits}分 (${esc(c.score)})</span>`).join("")}
+          </div>`
+        );
+      }
+      if ((mod.duplicate_courses || []).length) {
+        parts.push(
+          `<div style="margin-top:12px;">
+            <div style="font-size:12.5px; font-weight:600; color:var(--warn); margin-bottom:6px;">${esc(t("ba24.secDup"))} (${mod.duplicate_courses.length})</div>
+            ${mod.duplicate_courses.map((c) => `<span class="score-pill pass tabular" style="margin:3px 6px 3px 0;">${esc(c.course_name)} · ${esc(c.semester)} (${esc(c.score)})</span>`).join("")}
+          </div>`
+        );
+      }
+      return parts.join("");
+    }
+
+    const majEarnedPct = pctWidth(major.earned_credits || 0, major.target_credits || 18);
+    const majInProgPct = Math.min(100 - majEarnedPct, pctWidth(major.in_progress_credits || 0, major.target_credits || 18));
+    const persEarnedPct = pctWidth(pers.earned_credits || 0, pers.target_credits || 6);
+    const persInProgPct = Math.min(100 - persEarnedPct, pctWidth(pers.in_progress_credits || 0, pers.target_credits || 6));
+
+    const majorOfferings = offerings.filter((o) => o.module === "major_elective");
+    const persOfferings = offerings.filter((o) => o.module === "personalized");
+
+    function renderOfferingChips(list) {
+      return list
+        .map((o) => {
+          const tag = o.status === "earned" ? t("ba24.tagEarned") : o.status === "in_progress" ? t("ba24.tagInProg") : t("ba24.tagUnselected");
+          return `<span class="ba24-offering-chip ${esc(o.status)} tabular">
+            <strong>${esc(o.course_name)}</strong>
+            <span>${o.credits}分</span>
+            <span style="opacity:0.78;">· ${esc(o.term_hint)}</span>
+            <span style="font-size:11.5px;">${esc(tag)}</span>
+          </span>`;
+        })
+        .join("");
+    }
+
+    box.innerHTML = `
+      <div class="ba24-banner">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="rank-cohort-pill" style="margin-bottom:0;">✦ ${esc(t("ba24.cohortBadge"))}</span>
+          <span style="font-size:13px; color:var(--text-secondary);">
+            ${esc(audit.has_in_progress_sync ? t("ba24.sub") : t("ba24.syncHint"))}
+          </span>
+        </div>
+        <button id="ba24JumpGenBtn" class="link-btn" type="button">${esc(t("ba24.jumpGenElec"))}</button>
+      </div>
+
+      <div class="ba24-hero-grid">
+        <!-- Major Electives Card (18 credits) -->
+        <div class="ba24-mod-card ${major.projected_met ? "is-met" : "is-short"}">
+          <div class="ba24-mod-head">
+            <div>
+              <h3 class="panel-title">${esc(t("ba24.majorTitle"))}</h3>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">${esc(t("ba24.majorTarget"))}</div>
+            </div>
+            <span class="score-pill ${major.projected_met ? "high" : "mid"} tabular">
+              ${esc(major.projected_met ? t("ba24.statusMet") : t("ba24.statusShort", { cr: major.projected_shortfall, n: major.projected_missing_courses }))}
+            </span>
+          </div>
+
+          <div class="ba24-big-score tabular">
+            <span class="ba24-big-num">${major.projected_credits ?? 0}</span>
+            <span class="ba24-big-den">/ ${major.target_credits ?? 18} 学分</span>
+          </div>
+
+          <div class="ba24-progress-track" aria-hidden="true">
+            <div class="ba24-progress-fill" style="width:${majEarnedPct.toFixed(1)}%"></div>
+            <div class="ba24-prog-inprog" style="width:${majInProgPct.toFixed(1)}%"></div>
+          </div>
+
+          <div class="ba24-legend-row tabular">
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <span><span class="ba24-dot" style="background:var(--ok);"></span>${esc(t("ba24.earnedLabel", { cr: major.earned_credits ?? 0 }))}</span>
+              <span><span class="ba24-dot" style="background:var(--accent);"></span>${esc(t("ba24.inProgLabel", { cr: major.in_progress_credits ?? 0 }))}</span>
+            </div>
+            <span style="color:var(--text-muted);">
+              ${esc(major.earned_met ? t("ba24.earnedOnlyDone") : t("ba24.earnedOnlyNote", { cr: major.earned_shortfall, n: major.earned_missing_courses }))}
+            </span>
+          </div>
+
+          ${
+            major.odd_credit_trap
+              ? `<div class="ba24-trap-callout">${esc(t("ba24.oddTrap", { cr: major.projected_shortfall }))}</div>`
+              : ""
+          }
+        </div>
+
+        <!-- Personalized Cultivation Card (12 credits = 6 courses + 6 practice) -->
+        <div class="ba24-mod-card ${pers.projected_met ? "is-met" : "is-short"}">
+          <div class="ba24-mod-head">
+            <div>
+              <h3 class="panel-title">${esc(t("ba24.persTitle"))}</h3>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">${esc(t("ba24.persTarget"))}</div>
+            </div>
+            <span class="score-pill ${pers.projected_met ? "high" : "mid"} tabular">
+              ${esc(pers.projected_met ? t("ba24.statusMet") : t("ba24.statusShort", { cr: pers.projected_shortfall, n: pers.projected_missing_courses }))}
+            </span>
+          </div>
+
+          <div class="ba24-big-score tabular">
+            <span class="ba24-big-num">${pers.projected_credits ?? 0}</span>
+            <span class="ba24-big-den">/ ${pers.target_credits ?? 6} 学分（选修课池）</span>
+          </div>
+
+          <div class="ba24-progress-track" aria-hidden="true">
+            <div class="ba24-progress-fill" style="width:${persEarnedPct.toFixed(1)}%"></div>
+            <div class="ba24-prog-inprog" style="width:${persInProgPct.toFixed(1)}%"></div>
+          </div>
+
+          <div class="ba24-legend-row tabular">
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <span><span class="ba24-dot" style="background:var(--ok);"></span>${esc(t("ba24.earnedLabel", { cr: pers.earned_credits ?? 0 }))}</span>
+              <span><span class="ba24-dot" style="background:var(--accent);"></span>${esc(t("ba24.inProgLabel", { cr: pers.in_progress_credits ?? 0 }))}</span>
+            </div>
+            <span style="color:var(--text-muted);">
+              ${esc(pers.earned_met ? t("ba24.earnedOnlyDone") : t("ba24.earnedOnlyNote", { cr: pers.earned_shortfall, n: pers.earned_missing_courses }))}
+            </span>
+          </div>
+
+          <div style="margin-top:4px;">
+            <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">
+              ${esc(t("ba24.practiceTitle"))}
+            </div>
+            <div class="ba24-practice-grid">
+              ${practices
+                .map(
+                  (p) => `
+                <div class="ba24-practice-tile">
+                  <span><strong>${esc(p.name)}</strong> <span class="tabular" style="color:var(--text-muted);">(${p.credits}必)</span></span>
+                  <span class="score-pill ${p.recognized ? "high" : "pass"}" style="font-size:11px;">
+                    ${esc(p.recognized ? t("ba24.practiceDone") : t("ba24.practicePending"))}
+                  </span>
+                </div>`
+                )
+                .join("")}
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:5px;">${esc(t("ba24.practiceNote"))}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Courses Split -->
+      <div class="two-col">
+        <div class="panel-card">
+          <div class="panel-head" style="margin-bottom:6px;">
+            <h3 class="panel-title">${esc(t("ba24.majorTitle"))}明细</h3>
+            <span class="score-pill ${major.projected_met ? "high" : "mid"} tabular">${major.projected_credits ?? 0} / ${major.target_credits ?? 18}</span>
+          </div>
+          ${renderCourseRows(t("ba24.secEarned"), major.earned_courses, "high", "ba24.emptyEarned")}
+          ${renderCourseRows(t("ba24.secInProg"), major.in_progress_courses, "mid", "ba24.emptyInProg")}
+          ${renderExtraWarnings(major)}
+          <div class="ba24-excluded-box">
+            <strong>${esc(t("ba24.exclTitle"))}：</strong>
+            ${
+              excluded.length
+                ? excluded
+                    .map((ex) => `${esc(ex.course_name)} (${esc(ex.course_code)} · ${ex.credits}分${ex.score ? " · " + esc(ex.score) : ""}) — ${esc(ex.note || "")}`)
+                    .join("；")
+                : esc(t("ba24.exclFallback"))
+            }
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head" style="margin-bottom:6px;">
+            <h3 class="panel-title">${esc(t("ba24.persTitle"))}明细</h3>
+            <span class="score-pill ${pers.projected_met ? "high" : "mid"} tabular">${pers.projected_credits ?? 0} / ${pers.target_credits ?? 6}</span>
+          </div>
+          ${renderCourseRows(t("ba24.secEarned"), pers.earned_courses, "high", "ba24.emptyEarned")}
+          ${renderCourseRows(t("ba24.secInProg"), pers.in_progress_courses, "mid", "ba24.emptyInProg")}
+          ${renderExtraWarnings(pers)}
+        </div>
+      </div>
+
+      <!-- Known Offerings Reference -->
+      <div class="panel-card">
+        <div class="panel-head" style="margin-bottom:8px;">
+          <div>
+            <h3 class="panel-title">${esc(t("ba24.refTitle"))}</h3>
+            <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">${esc(t("ba24.refSub"))}</div>
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:600; color:var(--text-secondary);">${esc(t("ba24.refMajor"))}</div>
+          <div class="ba24-catalog-chips">${renderOfferingChips(majorOfferings)}</div>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:600; color:var(--text-secondary);">${esc(t("ba24.refPers"))}</div>
+          <div class="ba24-catalog-chips">${renderOfferingChips(persOfferings)}</div>
+        </div>
+      </div>
+
+      ${renderDisclaimerHtml("ba24.disclaimer")}
+    `;
+
+    const jumpBtn = document.getElementById("ba24JumpGenBtn");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", () => {
+        openGradesSubtab("electives");
       });
     }
   }

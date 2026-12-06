@@ -1138,13 +1138,14 @@ html, body {
     background: none;
     border: none;
     color: var(--text-muted);
-    font-size: 11.5px;
+    font-size: 11px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 3px;
-    padding: 6px 10px;
+    padding: 6px 6px;
     cursor: pointer;
+    min-width: 0;
   }
   .mobile-nav button.active {
     color: var(--accent);
@@ -1736,6 +1737,212 @@ html, body {
   color: var(--text-muted);
   line-height: 1.55;
   margin-top: 6px;
+}
+
+/* Conditional Hidden Navigation Guard (overrides .mobile-nav button display:flex) */
+.nav-item.hidden,
+.mobile-nav button.hidden {
+  display: none !important;
+}
+
+/* 2024 Business Admin Graduation Elective Audit */
+.ba24-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ba24-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .ba24-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ba24-mod-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ba24-mod-card.is-met {
+  border-color: rgba(45, 110, 78, 0.38);
+}
+
+.ba24-mod-card.is-short {
+  border-color: rgba(217, 119, 87, 0.35);
+}
+
+.ba24-mod-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ba24-big-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ba24-big-num {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.ba24-big-den {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ba24-progress-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+}
+
+.ba24-progress-fill {
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.25s ease;
+}
+
+.ba24-prog-inprog {
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(217, 119, 87, 0.72),
+    rgba(217, 119, 87, 0.72) 6px,
+    rgba(217, 119, 87, 0.36) 6px,
+    rgba(217, 119, 87, 0.36) 12px
+  );
+  transition: width 0.25s ease;
+}
+
+.ba24-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.ba24-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.ba24-trap-callout {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1px solid rgba(155, 92, 20, 0.28);
+  color: var(--warn);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.ba24-practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+@media (max-width: 520px) {
+  .ba24-practice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ba24-practice-tile {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.ba24-excluded-box {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.ba24-catalog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ba24-offering-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-canvas);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.ba24-offering-chip.earned {
+  background: var(--ok-bg);
+  border-color: rgba(45, 110, 78, 0.35);
+  color: var(--ok);
+  font-weight: 500;
+}
+
+.ba24-offering-chip.in_progress {
+  background: var(--accent-soft);
+  border-color: rgba(217, 119, 87, 0.4);
+  color: var(--accent);
+  font-weight: 500;
 }
 
 

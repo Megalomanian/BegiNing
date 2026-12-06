@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png?v=6" />
   <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=6" />
   <link rel="manifest" href="/static/manifest.webmanifest?v=7" />
-  <link rel="stylesheet" href="/static/styles.css?v=13" />
+  <link rel="stylesheet" href="/static/styles.css?v=14" />
 </head>
 <body>
   <!-- Floating Controls (Language + Theme) -->
@@ -127,6 +127,10 @@
         <button class="nav-item" data-tab="grades" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span data-i18n="nav.grades">成绩与排名</span>
+        </button>
+        <button id="navBaElectivesBtn" class="nav-item hidden" data-tab="ba-electives" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="nav.baElectives">毕业选修</span>
         </button>
       </nav>
 
@@ -334,6 +338,11 @@
           <div id="electivesMainBox"></div>
         </div>
       </section>
+
+      <!-- Tab: 2024 Business Admin Graduation Elective Audit (Conditional Hidden Feature) -->
+      <section id="tab-ba-electives" class="tab-pane hidden">
+        <div id="baElectivesMainBox"></div>
+      </section>
     </main>
 
     <!-- Mobile Bottom Nav -->
@@ -353,6 +362,10 @@
       <button data-tab="grades" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span data-i18n="nav.gradesShort">成绩排名</span>
+      </button>
+      <button id="mNavBaElectivesBtn" class="hidden" data-tab="ba-electives" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span data-i18n="nav.baElectivesShort">毕业选修</span>
       </button>
     </nav>
   </div>
@@ -453,6 +466,6 @@
     </form>
   </div>
 
-  <script src="/static/app.js?v=15"></script>
+  <script src="/static/app.js?v=16"></script>
 </body>
 </html>

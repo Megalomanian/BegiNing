@@ -152,10 +152,11 @@ type BaoyanMetrics struct {
 
 // ProfileInput contains the student profile fields needed for cohort computation.
 type ProfileInput struct {
-	College   string `json:"college"`
-	Major     string `json:"major"`
-	Direction string `json:"direction"`
-	GradeYear string `json:"grade_year"`
+	College    string `json:"college"`
+	Major      string `json:"major"`
+	Direction  string `json:"direction"`
+	GradeYear  string `json:"grade_year"`
+	AdminClass string `json:"admin_class"`
 }
 
 // GradesInput contains the grade fields needed for Baoyan metric computation.
