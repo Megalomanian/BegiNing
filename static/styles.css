@@ -433,6 +433,42 @@ html, body {
   flex-wrap: wrap;
 }
 
+.site-credit-footer {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.sidebar-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+.site-credit-footer a,
+.sidebar-credit a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.14s ease;
+}
+
+.site-credit-footer a:hover,
+.sidebar-credit a:hover {
+  color: var(--accent);
+}
+
 .ghost-btn {
   flex: 1 0 auto;
   white-space: nowrap;

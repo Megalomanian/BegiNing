@@ -164,8 +164,11 @@ type PortalStore struct {
 	cache   map[string]cachedSessionItem
 }
 
-// ResolveDataDir returns NXU_PORTAL_DATA_DIR or ./data.
+// ResolveDataDir returns BEGINING_DATA_DIR, falling back to NXU_PORTAL_DATA_DIR or ./data.
 func ResolveDataDir() string {
+	if v := strings.TrimSpace(os.Getenv("BEGINING_DATA_DIR")); v != "" {
+		return v
+	}
 	if v := strings.TrimSpace(os.Getenv("NXU_PORTAL_DATA_DIR")); v != "" {
 		return v
 	}

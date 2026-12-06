@@ -41,6 +41,7 @@ type StudentUpstreamActor struct {
 	store     *store.PortalStore
 	mgr       *UpstreamSessionManager
 
+	stateMu      sync.Mutex
 	mu           sync.Mutex
 	client       *jwgl.Client
 	alive        bool
@@ -132,27 +133,41 @@ func (a *StudentUpstreamActor) listenerCount() int {
 	return n
 }
 
-func (a *StudentUpstreamActor) hydrateLocked(ctx context.Context) {
+func (a *StudentUpstreamActor) hydrateIfNeeded(ctx context.Context) (alive bool, lastReqAt, lastSyncAt float64) {
+	a.stateMu.Lock()
 	a.lastAccessAt = time.Now()
 	if a.hydrated {
+		alive, lastReqAt, lastSyncAt = a.alive, a.lastReqAt, a.lastSyncAt
+		a.stateMu.Unlock()
 		return
 	}
+	a.stateMu.Unlock()
+
 	acct, err := a.store.GetUpstreamAccount(ctx, a.studentID)
-	if err == nil && acct != nil && len(acct.Cookies) > 0 {
-		a.client.ImportCookies(acct.Cookies)
-		a.alive = acct.UpstreamAlive
-		a.lastReqAt = acct.LastUpstreamReqAt
-		a.lastSyncAt = acct.LastSyncAt
+
+	a.stateMu.Lock()
+	defer a.stateMu.Unlock()
+	if !a.hydrated {
+		if err == nil && acct != nil && len(acct.Cookies) > 0 {
+			a.client.ImportCookies(acct.Cookies)
+			a.alive = acct.UpstreamAlive
+			a.lastReqAt = acct.LastUpstreamReqAt
+			a.lastSyncAt = acct.LastSyncAt
+		}
+		a.hydrated = true
 	}
-	a.hydrated = true
+	return a.alive, a.lastReqAt, a.lastSyncAt
 }
 
 func (a *StudentUpstreamActor) paceLocked(ctx context.Context) error {
-	if a.lastReqAt <= 0 {
+	a.stateMu.Lock()
+	lastReq := a.lastReqAt
+	a.stateMu.Unlock()
+	if lastReq <= 0 {
 		return nil
 	}
 	now := float64(time.Now().UnixNano()) / 1e9
-	elapsed := time.Duration((now - a.lastReqAt) * float64(time.Second))
+	elapsed := time.Duration((now - lastReq) * float64(time.Second))
 	if elapsed < MinReqGap {
 		t := time.NewTimer(MinReqGap - elapsed)
 		defer t.Stop()
@@ -166,9 +181,13 @@ func (a *StudentUpstreamActor) paceLocked(ctx context.Context) error {
 }
 
 func (a *StudentUpstreamActor) persistTouchLocked(ctx context.Context, alive bool, studentName string) {
+	a.stateMu.Lock()
 	a.alive = alive
 	if alive {
 		a.lastReqAt = float64(time.Now().UnixNano()) / 1e9
+	}
+	a.stateMu.Unlock()
+	if alive {
 		_ = a.store.UpdateUpstreamTouch(ctx, a.studentID, true, a.client.ExportCookies(), studentName)
 	} else {
 		_ = a.store.UpdateUpstreamTouch(ctx, a.studentID, false, nil, "")
@@ -179,19 +198,21 @@ func (a *StudentUpstreamActor) persistTouchLocked(ctx context.Context, alive boo
 func (a *StudentUpstreamActor) AdoptAuthenticatedClient(ctx context.Context, newClient *jwgl.Client, studentName, rawPassword string) error {
 	a.mu.Lock()
 	defer a.mu.Unlock()
+	a.stateMu.Lock()
 	a.client = newClient
 	a.alive = true
 	a.lastReqAt = float64(time.Now().UnixNano()) / 1e9
 	a.lastAccessAt = time.Now()
 	a.hydrated = true
+	a.stateMu.Unlock()
 	return a.store.UpsertUpstreamAccount(ctx, a.studentID, newClient.ExportCookies(), true, studentName, rawPassword)
 }
 
 // EnsureAlive verifies the upstream EAMS session and persists updated cookies/status.
 func (a *StudentUpstreamActor) EnsureAlive(ctx context.Context, background bool) bool {
+	a.hydrateIfNeeded(ctx)
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	a.hydrateLocked(ctx)
 
 	if len(a.client.ExportCookies()) == 0 {
 		a.persistTouchLocked(ctx, false, "")
@@ -200,18 +221,27 @@ func (a *StudentUpstreamActor) EnsureAlive(ctx context.Context, background bool)
 
 	if background {
 		if err := a.mgr.AcquireBackground(ctx); err != nil {
-			return a.alive
+			a.stateMu.Lock()
+			al := a.alive
+			a.stateMu.Unlock()
+			return al
 		}
 		defer a.mgr.ReleaseBackground()
 	} else {
 		if err := a.mgr.AcquireForeground(ctx); err != nil {
-			return a.alive
+			a.stateMu.Lock()
+			al := a.alive
+			a.stateMu.Unlock()
+			return al
 		}
 		defer a.mgr.ReleaseForeground()
 	}
 
 	if err := a.paceLocked(ctx); err != nil {
-		return a.alive
+		a.stateMu.Lock()
+		al := a.alive
+		a.stateMu.Unlock()
+		return al
 	}
 	alive, name := a.client.Keepalive(ctx)
 	a.persistTouchLocked(ctx, alive, name)
@@ -220,12 +250,7 @@ func (a *StudentUpstreamActor) EnsureAlive(ctx context.Context, background bool)
 
 // KeepaliveIfIdle pings EAMS only if the account has been idle >= IdleKeepalive.
 func (a *StudentUpstreamActor) KeepaliveIfIdle(ctx context.Context) bool {
-	a.mu.Lock()
-	a.hydrateLocked(ctx)
-	lastReq := a.lastReqAt
-	alive := a.alive
-	a.mu.Unlock()
-
+	alive, lastReq, _ := a.hydrateIfNeeded(ctx)
 	now := float64(time.Now().UnixNano()) / 1e9
 	if now-lastReq < IdleKeepalive.Seconds() {
 		return alive
@@ -235,10 +260,7 @@ func (a *StudentUpstreamActor) KeepaliveIfIdle(ctx context.Context) bool {
 
 // Sync runs a singleflight-coalesced EAMS crawl & atomic DB persistence.
 func (a *StudentUpstreamActor) Sync(ctx context.Context, force bool) (bool, error) {
-	a.mu.Lock()
-	a.hydrateLocked(ctx)
-	lastSync := a.lastSyncAt
-	a.mu.Unlock()
+	_, _, lastSync := a.hydrateIfNeeded(ctx)
 
 	now := float64(time.Now().UnixNano()) / 1e9
 	if !force && lastSync > 0 && (now-lastSync) < SyncCooldown.Seconds() {
@@ -261,9 +283,9 @@ func (a *StudentUpstreamActor) Sync(ctx context.Context, force bool) (bool, erro
 
 		a.emitProgress(4, "准备连接宁大教务系统…", "Preparing EAMS sync…", true)
 
+		a.hydrateIfNeeded(sctx)
 		a.mu.Lock()
 		defer a.mu.Unlock()
-		a.hydrateLocked(sctx)
 
 		if len(a.client.ExportCookies()) == 0 {
 			a.persistTouchLocked(sctx, false, "")
@@ -337,10 +359,12 @@ func (a *StudentUpstreamActor) Sync(ctx context.Context, force bool) (bool, erro
 
 		a.emitProgress(92, "正在核验各学期课表快照…", "Verifying semester caches…", true)
 		nowTS := float64(time.Now().UnixNano()) / 1e9
+		a.stateMu.Lock()
 		a.alive = true
 		a.lastReqAt = nowTS
 		a.lastSyncAt = nowTS
 		a.lastAccessAt = time.Now()
+		a.stateMu.Unlock()
 
 		a.emitProgress(100, "数据同步完成", "Sync complete", false)
 		return false, nil
@@ -354,9 +378,9 @@ func (a *StudentUpstreamActor) Sync(ctx context.Context, force bool) (bool, erro
 
 // FetchSemesterTimetable fetches one semester timetable on demand and caches it.
 func (a *StudentUpstreamActor) FetchSemesterTimetable(ctx context.Context, semesterID, stdIDs, classIDs string) (jwgl.TimetableData, error) {
+	a.hydrateIfNeeded(ctx)
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	a.hydrateLocked(ctx)
 
 	if len(a.client.ExportCookies()) == 0 {
 		a.persistTouchLocked(ctx, false, "")
@@ -383,9 +407,9 @@ func (a *StudentUpstreamActor) FetchSemesterTimetable(ctx context.Context, semes
 
 // FetchGradeDetail fetches component score breakdown for one gradeId.
 func (a *StudentUpstreamActor) FetchGradeDetail(ctx context.Context, gradeID string) ([]jwgl.GradeDetailItem, error) {
+	a.hydrateIfNeeded(ctx)
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	a.hydrateLocked(ctx)
 
 	if len(a.client.ExportCookies()) == 0 {
 		a.persistTouchLocked(ctx, false, "")
@@ -480,7 +504,9 @@ func (m *UpstreamSessionManager) GetActor(studentID string) *StudentUpstreamActo
 		actor = newStudentActor(sid, m.store, m)
 		m.actors[sid] = actor
 	}
+	actor.stateMu.Lock()
 	actor.lastAccessAt = time.Now()
+	actor.stateMu.Unlock()
 	return actor
 }
 
@@ -558,8 +584,11 @@ func (m *UpstreamSessionManager) SweepIdleKeepalive(ctx context.Context) {
 			continue
 		}
 		if actor.mu.TryLock() {
+			actor.stateMu.Lock()
 			idleLong := nowTime.Sub(actor.lastAccessAt) > ActorIdleEvict
-			if !actor.alive && idleLong {
+			dead := !actor.alive
+			actor.stateMu.Unlock()
+			if dead && idleLong {
 				delete(m.actors, sid)
 			}
 			actor.mu.Unlock()

@@ -151,6 +151,7 @@
       "reconnect.title": "重连宁大教务源站",
       "reconnect.desc": "教务源站会话因学校维护已重置。输入密码与验证码即可恢复实时同步并继续后台保活。",
       "reconnect.submit": "重新连接并同步",
+      "meta.authorPrefix": "作者",
       "days": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
     },
     en: {
@@ -301,6 +302,7 @@
       "reconnect.title": "Reconnect NXU EAMS",
       "reconnect.desc": "The upstream EAMS session was reset by university maintenance. Enter your password and CAPTCHA to resume live sync.",
       "reconnect.submit": "Reconnect & Sync",
+      "meta.authorPrefix": "By",
       "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     },
   };

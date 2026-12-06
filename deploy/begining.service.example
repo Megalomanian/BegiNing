@@ -1,5 +1,5 @@
 [Unit]
-Description=BegiNing (欢迎宁来 — Lightweight NXU Academic Dashboard)
+Description=欢迎宁来 · BegiNing — Lightweight NXU Academic Dashboard
 After=network-online.target
 Wants=network-online.target
 

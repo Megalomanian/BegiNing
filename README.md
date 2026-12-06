@@ -36,7 +36,7 @@ BegiNing/
 │   ├── server/               # HTTP/SSE 服务、UA 分流、Gzip 与防刷限流
 │   └── store/                # 读写分离 SQLite WAL 存储、会话缓存与无缝迁移
 ├── deploy/
-│   └── nxu-jwgl.service.example  # systemd 守护进程配置示例
+│   └── begining.service.example  # systemd 守护进程配置示例
 └── static/                   # 桌面端与移动端原生静态页面及 PWA 资源
 ```
 
@@ -59,15 +59,15 @@ go build -trimpath -ldflags="-s -w" -o begining ./cmd/begining
 ./begining serve --host 127.0.0.1 --port 18580
 ```
 
-首次启动时程序会在 `data/` 目录（可通过环境变量 `NXU_PORTAL_DATA_DIR` 自定义路径）自动生成 `0600` 权限的 `secret.key`、`admin.token` 与 `portal.db`。
+首次启动时程序会在 `data/` 目录（可通过环境变量 `BEGINING_DATA_DIR` 自定义路径，兼容 `NXU_PORTAL_DATA_DIR`）自动生成 `0600` 权限的 `secret.key`、`admin.token` 与 `portal.db`。
 
 ### 2. 配置 systemd 常驻服务（Linux）
 
 ```bash
-sudo cp deploy/nxu-jwgl.service.example /etc/systemd/system/nxu-jwgl.service
+sudo cp deploy/begining.service.example /etc/systemd/system/begining.service
 # 按实际目录与运行用户编辑 WorkingDirectory / User / ExecStart
 sudo systemctl daemon-reload
-sudo systemctl enable --now nxu-jwgl
+sudo systemctl enable --now begining
 ```
 
 ---
@@ -88,3 +88,11 @@ sudo systemctl enable --now nxu-jwgl
 1. **人工验证码合规**：首次建立或重连教务源站会话时均由人工看图输入验证码，服务端不包含任何验证码识别、OCR 或绕过逻辑。
 2. **凭据零明文落盘**：上游 `JSESSIONID` 使用 `Fernet`（AES-128-CBC + HMAC-SHA256）加密落盘；同账号多设备免验证码挂载仅校验加盐 `scrypt` 单向摘要；设备令牌仅保存 `SHA-256` 摘要。
 3. **排名隐私隔离**：所有计算均在服务端完成，对外接口仅返回请求者本人名次与同池统计，不泄露他人学号、姓名或分数。
+
+---
+
+## 👤 作者与开源协议
+
+- **作者**：[VioLina](https://github.com/Megalomanian)
+- **项目地址**：<https://github.com/Megalomanian/BegiNing>
+- **开源协议**：MIT License

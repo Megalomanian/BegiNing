@@ -58,10 +58,10 @@
 | `internal/store/store.go` | 读写分离 SQLite WAL 存储、Fernet Cookie 加解密、30s 会话缓存、旧表无损迁移 |
 | `internal/crypto/` | Python `cryptography.fernet` 兼容加解密、并发限流 `scrypt` 校验、`SHA-256` 摘要 |
 | `internal/ranking/ranking.go` | 年级·专业·方向归一化、核心课程加权均分与 `×92%` 折算、CSV/TSV 基准表解析 |
-| `deploy/nxu-jwgl.service.example` | `systemd` 守护进程配置示例 |
+| `deploy/begining.service.example` | `systemd` 守护进程配置示例 |
 | `static/` | 桌面端与移动端静态资源、PWA 清单与图标 |
 
-SQLite 数据表（位于 `${NXU_PORTAL_DATA_DIR:-./data}/portal.db`）：
+SQLite 数据表（位于 `${BEGINING_DATA_DIR:-${NXU_PORTAL_DATA_DIR:-./data}}/portal.db`）：
 - `upstream_accounts`：每学号一行，存储加密 Cookie、存活状态与 `scrypt` 密码摘要
 - `device_sessions`：设备令牌哈希与所属学号的多对一映射
 - `student_snapshots`：按 `(student_id, section)` 缓存的档案、学期、课表、考试与成绩快照
@@ -77,7 +77,7 @@ SQLite 数据表（位于 `${NXU_PORTAL_DATA_DIR:-./data}/portal.db`）：
 go vet ./...
 go test -v ./...
 
-# 2. 编译本地二进制并启动（默认使用 ./data，可通过 NXU_PORTAL_DATA_DIR 指定临时目录）
+# 2. 编译本地二进制并启动（默认使用 ./data，可通过 BEGINING_DATA_DIR 或 NXU_PORTAL_DATA_DIR 指定临时目录）
 go build -trimpath -o begining ./cmd/begining
 ./begining serve --host 127.0.0.1 --port 18580
 
@@ -86,7 +86,7 @@ go build -trimpath -o begining ./cmd/begining
 # $env:CGO_ENABLED="0"; $env:GOOS="linux"; $env:GOARCH="amd64"; go build -trimpath -ldflags="-s -w" -o begining-linux-amd64 ./cmd/begining
 ```
 
-常用管理员 CLI（通过单二进制直接调用，读写 `${NXU_PORTAL_DATA_DIR:-./data}`）：
+常用管理员 CLI（通过单二进制直接调用，读写 `${BEGINING_DATA_DIR:-${NXU_PORTAL_DATA_DIR:-./data}}`）：
 
 ```bash
 ./begining token
