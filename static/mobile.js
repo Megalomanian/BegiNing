@@ -5,7 +5,7 @@
   const I18N = {
     zh: {
       "login.title": "欢迎宁来",
-      "login.subtitle": "清爽查看课程表、考试日程与历年成绩",
+      "login.subtitle": "清爽查看课程表、考试日程与成绩排名",
       "login.sid": "学号",
       "login.pwd": "教务密码",
       "login.captcha": "图形验证码",
@@ -23,8 +23,7 @@
       "nav.overview": "看板",
       "nav.timetable": "课表",
       "nav.exams": "考试",
-      "nav.grades": "成绩",
-      "nav.ranking": "保研",
+      "nav.grades": "成绩与排名",
       "rank.cardTitle": "同专业保研学业名次",
       "rank.posFmt": "第 {pos} 名",
       "rank.recordedFmt": "已收录 {n} 人",
@@ -46,6 +45,56 @@
       "rank.noExcl": "无通识教育选修课需剔除",
       "rank.privacy": "🔒 严格隐私隔离：仅展示你在同年级、同专业、同专业方向内的本人名次与收录总人数，绝不显示任何他人的姓名或分数。",
       "rank.unavailable": "暂无已出分核心课程，同步成绩后自动生成保研排名。",
+      "rank.disclaimer": "免责声明：本模块按宁夏大学常规核心课程加权均分与 ×92% 折算模型进行测算，未包含科研竞赛等综合素质附加分；排名仅统计已登录门户同学及导入基准，最终结果请以学校及学院正式公示为准。",
+      "abroad.bestBadge": "★ 最高",
+      "abroad.heroTitle": "海外留学开单最优策略",
+      "abroad.best100": "最高百分制均分",
+      "abroad.best4": "最高 4.0 制绩点",
+      "abroad.ukRef": "英国学位对照",
+      "abroad.simTitle": "开单口径模拟（点击开关实时重算）",
+      "abroad.optBest": "重修取高",
+      "abroad.optNoGen": "去通识选修",
+      "abroad.optNoPub": "去体军思政",
+      "abroad.optLast2": "后两年",
+      "abroad.copyBtn": "复制摘要",
+      "abroad.copied": "✓ 已复制",
+      "abroad.exportBtn": "导出 CSV",
+      "abroad.scopeNote": "{n} 门 · {cr} 学分 · 加权 {w} / 算术 {a}",
+      "abroad.noData": "暂无已出分数值课程，同步成绩后自动生成留学测算。",
+      "abroad.disclaimer": "免责声明：各换算体系（WES、北大 4.0、算术与加权均分等）仅供参考与申请前策略对比；正式开具成绩单与网申换算请以宁夏大学官方成绩单及目标院校/认证机构规则为准。",
+      "elec.title": "宁大通识选修课核对",
+      "elec.sub": "按《宁夏大学本科生通识教育选修课管理办法》第 3 位课程代码自动归类（未设全校统一总学分上限）",
+      "elec.trackStem": "理工农专业",
+      "elec.trackHum": "人文社科/艺术",
+      "elec.autoTag": "自动",
+      "elec.memoLabel": "个人备忘",
+      "elec.memoNone": "不限(仅核模块)",
+      "elec.memoGap": "距备忘 {m} 分差 {gap}",
+      "elec.memoDone": "✓ 达备忘 {m} 分",
+      "elec.modNat": "自然科学类",
+      "elec.modHum": "人文社科类",
+      "elec.modArt": "艺术鉴赏类",
+      "elec.codeRule1": "第3位=1",
+      "elec.codeRule2": "第3位=2",
+      "elec.codeRule3": "第3位=3",
+      "elec.reqMin2": "必选 ≥ 2 分",
+      "elec.reqOpt": "未强要求",
+      "elec.met": "✓ 已达标",
+      "elec.miss": "⚠ 缺 {x} 分",
+      "elec.earnedHead": "已通过有效通识课（已去重）",
+      "elec.inProgHead": "在修 / 待出分",
+      "elec.failedHead": "未通过（不计学分）",
+      "elec.dupHead": "重复选修（仅计一次）",
+      "elec.emptyEarned": "暂未识别到已通过的通识教育选修课。",
+      "elec.catTitle": "2025–2026 通识选修目录",
+      "elec.catCount": "{n} 班",
+      "elec.catFilterAuto": "优先看缺口",
+      "elec.catFilterAll": "全部类别",
+      "elec.catSearch": "搜课名 / 教师 / 课号…",
+      "elec.catPassedTag": "✓ 已修",
+      "elec.catProgTag": "在修",
+      "elec.offlineTip": "提示：2023 级起还需至少 2 学分线下通识课；同课不可重复计分。",
+      "elec.disclaimer": "免责声明：模块核对依据校规课程代码第 3 位及 2025–2026 课程目录生成；跨学科专业归属、专业总学分要求及线下课条件请以本专业人才培养方案与教务毕业审核为准。",
       "greet.lateNight": "夜深了",
       "greet.morning": "早上好",
       "greet.forenoon": "上午好",
@@ -87,6 +136,13 @@
       "exams.done": "已结束",
       "grades.arith": "算术均分",
       "grades.passed": "通过门数",
+      "grades.kpiOfficial": "官方绩点",
+      "grades.kpiBaoyan": "保研分",
+      "grades.kpiAbroad": "申研分",
+      "grades.kpiElectives": "选修学分",
+      "grades.btnViewing": "查看中",
+      "grades.btnOpen": "查看 ›",
+      "grades.disclaimerOfficial": "免责声明：以上绩点与分项成绩同步自宁大教务系统当前记录；正式学分认定与证明请以教务处官方成绩单为准。",
       "grades.tapNode": "点节点筛选",
       "grades.allSem": "全部学期",
       "grades.search": "搜课程名…",
@@ -114,7 +170,7 @@
     },
     en: {
       "login.title": "BegiNing",
-      "login.subtitle": "欢迎宁来 · Lightweight NXU Academic Dashboard",
+      "login.subtitle": "欢迎宁来 · Timetable, Exams, Grades & Ranking",
       "login.sid": "Student ID",
       "login.pwd": "EAMS Password",
       "login.captcha": "CAPTCHA",
@@ -132,8 +188,7 @@
       "nav.overview": "Home",
       "nav.timetable": "Schedule",
       "nav.exams": "Exams",
-      "nav.grades": "Grades",
-      "nav.ranking": "Rank",
+      "nav.grades": "Grades & Rank",
       "rank.cardTitle": "Cohort Academic Rank",
       "rank.posFmt": "#{pos}",
       "rank.recordedFmt": "{n} recorded",
@@ -155,6 +210,56 @@
       "rank.noExcl": "0 general electives excluded",
       "rank.privacy": "🔒 Strict Privacy: Only your own position within your exact Grade · Major · Direction cohort is shown. Peer names and scores are never exposed.",
       "rank.unavailable": "No graded core courses yet.",
+      "rank.disclaimer": "Disclaimer: Baoyan scores cover core-course weighted averages and the ×92% academic part only, excluding bonus points. Cohort rank reflects synced students and baselines; official nomination follows university notices.",
+      "abroad.bestBadge": "★ Best",
+      "abroad.heroTitle": "Study Abroad Optimal Strategy",
+      "abroad.best100": "Best 100-pt Mean",
+      "abroad.best4": "Best 4.0 GPA",
+      "abroad.ukRef": "UK Ref",
+      "abroad.simTitle": "Scope Simulator (Tap to Toggle)",
+      "abroad.optBest": "Best Retake",
+      "abroad.optNoGen": "No Gen-Elec",
+      "abroad.optNoPub": "No PE/Mil/Pol",
+      "abroad.optLast2": "Last 2 Yrs",
+      "abroad.copyBtn": "Copy Summary",
+      "abroad.copied": "✓ Copied",
+      "abroad.exportBtn": "Export CSV",
+      "abroad.scopeNote": "{n} courses · {cr} cr · Weighted {w} / Arith {a}",
+      "abroad.noData": "No numeric grades yet.",
+      "abroad.disclaimer": "Disclaimer: GPA conversions (WES, PKU 4.0, arithmetic vs. weighted, etc.) are for strategy comparison only. Official evaluation follows NXU transcripts and target university/WES rules.",
+      "elec.title": "NXU General Elective Audit",
+      "elec.sub": "Classified by the 3rd digit of course code per NXU regulations (no universal total cap)",
+      "elec.trackStem": "STEM / Agri",
+      "elec.trackHum": "Hum / Soc / Arts",
+      "elec.autoTag": "Auto",
+      "elec.memoLabel": "Plan Memo",
+      "elec.memoNone": "No cap",
+      "elec.memoGap": "{gap} cr to {m} cr",
+      "elec.memoDone": "✓ {m} cr met",
+      "elec.modNat": "Natural Sciences",
+      "elec.modHum": "Humanities & SocSci",
+      "elec.modArt": "Arts & Aesthetics",
+      "elec.codeRule1": "3rd digit = 1",
+      "elec.codeRule2": "3rd digit = 2",
+      "elec.codeRule3": "3rd digit = 3",
+      "elec.reqMin2": "Req ≥ 2 cr",
+      "elec.reqOpt": "Optional",
+      "elec.met": "✓ Met",
+      "elec.miss": "⚠ -{x} cr",
+      "elec.earnedHead": "Passed & Counted Electives",
+      "elec.inProgHead": "In Progress / Ungraded",
+      "elec.failedHead": "Failed (Not Counted)",
+      "elec.dupHead": "Repeated (Counted Once)",
+      "elec.emptyEarned": "No passed general electives yet.",
+      "elec.catTitle": "2025–2026 Elective Catalog",
+      "elec.catCount": "{n} classes",
+      "elec.catFilterAuto": "Missing First",
+      "elec.catFilterAll": "All Modules",
+      "elec.catSearch": "Search title / teacher / code…",
+      "elec.catPassedTag": "✓ Done",
+      "elec.catProgTag": "Taking",
+      "elec.offlineTip": "Note: 2023+ cohorts also need ≥2 offline credits; repeats do not grant duplicate credits.",
+      "elec.disclaimer": "Disclaimer: Module audit follows the 3rd-digit rule and 2025–2026 catalog. Confirm major-specific credit totals and offline rules with your official training plan.",
       "greet.lateNight": "Up late",
       "greet.morning": "Good morning",
       "greet.forenoon": "Good morning",
@@ -196,6 +301,13 @@
       "exams.done": "Done",
       "grades.arith": "Arith Mean",
       "grades.passed": "Passed",
+      "grades.kpiOfficial": "Official GPA",
+      "grades.kpiBaoyan": "Baoyan",
+      "grades.kpiAbroad": "Abroad",
+      "grades.kpiElectives": "Electives",
+      "grades.btnViewing": "Viewing",
+      "grades.btnOpen": "View ›",
+      "grades.disclaimerOfficial": "Disclaimer: Grades are synced from NXU EAMS and may update as pending grades post. Official certified NXU transcripts govern final records.",
       "grades.tapNode": "Tap node to filter",
       "grades.allSem": "All Terms",
       "grades.search": "Filter courses…",
@@ -247,6 +359,17 @@
     selectedSemester: "",
     gradeSem: "all",
     gradeQuery: "",
+    gradeSubtab: "official",
+    abroadOpts: {
+      bestAttempt: true,
+      excludeGeneral: false,
+      excludePublic: false,
+      lastTwoYears: false,
+    },
+    electiveTrackOverride: "",
+    electiveTargetMemo: 0,
+    catalogFilter: "auto",
+    catalogQuery: "",
     challengeId: "",
     sheetChallengeId: "",
     fastAttachAvailable: false,
@@ -335,6 +458,11 @@
     }
     if (state.selectedWeek === null) {
       state.selectedWeek = (data.timetable && data.timetable.current_week) || 1;
+    }
+    const sid = (data.session && data.session.student_id) || "";
+    if (sid) {
+      state.electiveTrackOverride = localStorage.getItem(`nxu_elective_track_${sid}`) || "";
+      state.electiveTargetMemo = Number(localStorage.getItem(`nxu_elective_memo_${sid}`)) || 0;
     }
   }
 
@@ -464,7 +592,6 @@
     renderTimetable();
     renderExams();
     renderGrades();
-    renderMobileRanking();
   }
 
   function populateSelectors() {
@@ -598,7 +725,7 @@
           renderGrades();
         } else {
           state.gradeSem = sem;
-          switchTab("grades");
+          openMobileGradesSubtab("official");
           populateSelectors();
           renderGrades();
         }
@@ -714,7 +841,7 @@
           <span class="m-score-badge ${rk.rank.in_top_30_pct ? "high" : "mid"} tabular" style="flex-shrink:0;">${esc(t("rank.topPct", { p: effP }))} ›</span>
         </div>
       `;
-      document.getElementById("mOverviewRankCardTap").addEventListener("click", () => switchTab("ranking"));
+      document.getElementById("mOverviewRankCardTap").addEventListener("click", () => openMobileGradesSubtab("baoyan"));
     } else {
       rkBox.innerHTML = "";
     }
@@ -1057,34 +1184,296 @@
     }
   }
 
+  function openMobileGradesSubtab(subtab) {
+    state.gradeSubtab = subtab || "official";
+    switchTab("grades");
+    renderGrades();
+  }
+
+  function renderMobileDisclaimer(i18nKey) {
+    return `<div class="m-disclaimer"><span>ⓘ</span><div>${esc(t(i18nKey))}</div></div>`;
+  }
+
+  function isGenElectiveItemM(item) {
+    const cat = String(item.category || "");
+    if (/通识教育选修|公共选修|公选|通选|任意选修|任选/.test(cat)) return true;
+    const code = String(item.course_code || "").trim();
+    const seq = String(item.course_seq || "").trim();
+    return /^88[123]\d{4}(\d{3})?$/.test(code) || /^88[123]\d{4}(\d{3})?$/.test(seq);
+  }
+
+  function isPublicNonMajorCourseM(item) {
+    const cat = String(item.category || "");
+    const name = String(item.course_name || "");
+    if (/体育|军事|思政/.test(cat)) return true;
+    return /体育|太极|篮球|足球|排球|网球|羽毛球|乒乓|武术|健美|游泳|军事|军训|马克思主义|毛泽东|习近平|思想道德|近现代史纲要|形势与政策|心理健康|职业生涯|就业指导|劳动教育|国家安全/.test(name);
+  }
+
+  function computeMobileStudyAbroad(allItems, officialGpa, opts) {
+    const numeric = (allItems || []).filter((i) => i.numeric_score != null && Number(i.credits) > 0);
+    let filtered = numeric.slice();
+
+    if (opts.excludeGeneral) filtered = filtered.filter((i) => !isGenElectiveItemM(i));
+    if (opts.excludePublic) filtered = filtered.filter((i) => !isPublicNonMajorCourseM(i));
+    if (opts.lastTwoYears) {
+      const years = Array.from(
+        new Set(filtered.map((i) => (String(i.semester || "").match(/^(\d{4}-\d{4})/) || [])[1]).filter(Boolean))
+      ).sort();
+      if (years.length >= 3) {
+        const keep = new Set(years.slice(-2));
+        filtered = filtered.filter((i) => {
+          const m = String(i.semester || "").match(/^(\d{4}-\d{4})/);
+          return m && keep.has(m[1]);
+        });
+      } else {
+        const sems = Array.from(new Set(filtered.map((i) => i.semester).filter(Boolean))).sort();
+        if (sems.length >= 3) {
+          const keepS = new Set(sems.slice(-Math.ceil(sems.length / 2)));
+          filtered = filtered.filter((i) => keepS.has(i.semester));
+        }
+      }
+    }
+
+    if (opts.bestAttempt) {
+      const bestMap = new Map();
+      const noCode = [];
+      filtered.forEach((it) => {
+        const code = String(it.course_code || "").trim();
+        if (!code) { noCode.push(it); return; }
+        const prev = bestMap.get(code);
+        if (!prev || Number(it.numeric_score) > Number(prev.numeric_score)) bestMap.set(code, it);
+      });
+      filtered = Array.from(bestMap.values()).concat(noCode);
+    }
+
+    let wNum = 0, wDen = 0, aSum = 0;
+    let wesNum = 0, impNum = 0, pkuNum = 0, stdNum = 0, nxuNum = 0, nxuDen = 0;
+    filtered.forEach((it) => {
+      const s = Number(it.numeric_score);
+      const c = Number(it.credits);
+      wNum += s * c;
+      wDen += c;
+      aSum += s;
+      wesNum += (s >= 85 ? 4.0 : s >= 75 ? 3.0 : s >= 60 ? 2.0 : 0.0) * c;
+      impNum += (s >= 85 ? 4.0 : s >= 70 ? 3.0 : s >= 60 ? 2.0 : 0.0) * c;
+      pkuNum += (s >= 60 ? Math.min(4.0, Math.max(0.0, 4.0 - (3.0 * Math.pow(100 - s, 2)) / 1600.0)) : 0.0) * c;
+      stdNum += (s >= 90 ? 4.0 : s >= 80 ? 3.0 : s >= 70 ? 2.0 : s >= 60 ? 1.0 : 0.0) * c;
+      if (it.gpa != null) { nxuNum += Number(it.gpa) * c; nxuDen += c; }
+    });
+
+    const count = filtered.length;
+    const weightedAvg = wDen > 0 ? wNum / wDen : null;
+    const arithAvg = count > 0 ? aSum / count : null;
+    const wes4 = wDen > 0 ? wesNum / wDen : null;
+    const improved4 = wDen > 0 ? impNum / wDen : null;
+    const pku4 = wDen > 0 ? pkuNum / wDen : null;
+    const std4 = wDen > 0 ? stdNum / wDen : null;
+    const nxu4 = nxuDen > 0 ? nxuNum / nxuDen : officialGpa != null ? Number(officialGpa) : null;
+
+    const fourScales = [
+      { key: "wes", val: wes4, labelZh: "WES 4.0", labelEn: "WES 4.0" },
+      { key: "improved", val: improved4, labelZh: "改进 4.0", labelEn: "Improved 4.0" },
+      { key: "pku", val: pku4, labelZh: "北大 4.0", labelEn: "PKU 4.0" },
+      { key: "std", val: std4, labelZh: "标准 4.0", labelEn: "Standard 4.0" },
+      { key: "nxu", val: nxu4, labelZh: "原校内绩点", labelEn: "NXU GPA" },
+    ].filter((x) => x.val != null);
+
+    let best4 = null;
+    fourScales.forEach((x) => { if (!best4 || x.val > best4.val) best4 = x; });
+
+    let best100 = null;
+    if (weightedAvg != null && arithAvg != null) {
+      best100 = arithAvg >= weightedAvg
+        ? { key: "arith", val: arithAvg, labelZh: "算术均分", labelEn: "Arith Mean" }
+        : { key: "weighted", val: weightedAvg, labelZh: "加权均分", labelEn: "Weighted Mean" };
+    } else if (weightedAvg != null) {
+      best100 = { key: "weighted", val: weightedAvg, labelZh: "加权均分", labelEn: "Weighted Mean" };
+    } else if (arithAvg != null) {
+      best100 = { key: "arith", val: arithAvg, labelZh: "算术均分", labelEn: "Arith Mean" };
+    }
+
+    return { items: filtered, count, totalCredits: Math.round(wDen * 100) / 100, weightedAvg, arithAvg, wes4, improved4, pku4, std4, nxu4, best4, best100 };
+  }
+
+  function computeMobileAbroadBestOverview(d) {
+    const g = (d && d.grades) || {};
+    const items = g.items || [];
+    const offGpa = g.summary ? g.summary.weighted_gpa : null;
+    const presets = [
+      { bestAttempt: true, excludeGeneral: false, excludePublic: false, lastTwoYears: false },
+      { bestAttempt: true, excludeGeneral: true, excludePublic: false, lastTwoYears: false },
+      { bestAttempt: true, excludeGeneral: true, excludePublic: true, lastTwoYears: false },
+      { bestAttempt: true, excludeGeneral: false, excludePublic: false, lastTwoYears: true },
+    ];
+    let top4 = null, top100 = null;
+    presets.forEach((opts) => {
+      const m = computeMobileStudyAbroad(items, offGpa, opts);
+      if (m.best4 && (!top4 || m.best4.val > top4.val)) top4 = m.best4;
+      if (m.best100 && (!top100 || m.best100.val > top100.val)) top100 = m.best100;
+    });
+    return { top4, top100 };
+  }
+
+  function highlightElectiveCodeM(code) {
+    const s = String(code || "").trim();
+    if (!s) return "—";
+    if (s.length >= 3 && (s[2] === "1" || s[2] === "2" || s[2] === "3")) {
+      return `<span class="m-code-hl">${esc(s.slice(0, 2))}<span class="digit-mark">${esc(s[2])}</span>${esc(s.slice(3))}</span>`;
+    }
+    return `<span class="m-code-hl">${esc(s)}</span>`;
+  }
+
+  function computeMobileElectiveVM(d) {
+    const srv = (d && d.elective_audit) || {};
+    const detectedTrack = srv.detected_track || "stem";
+    const activeTrack = state.electiveTrackOverride || detectedTrack;
+    const natCr = Number(srv.natural_credits || 0);
+    const humCr = Number(srv.humanities_credits || 0);
+    const artCr = Number(srv.arts_credits || 0);
+    const totalCr = Number(srv.earned_total_credits || 0);
+
+    const natShort = activeTrack === "humanities_arts" ? Math.max(0, Math.round((2 - natCr) * 100) / 100) : 0;
+    const humShort = activeTrack === "stem" ? Math.max(0, Math.round((2 - humCr) * 100) / 100) : 0;
+    const artShort = Math.max(0, Math.round((2 - artCr) * 100) / 100);
+    const mandatoryMet = natShort === 0 && humShort === 0 && artShort === 0;
+    const totalShortfall = Math.round((natShort + humShort + artShort) * 100) / 100;
+
+    return {
+      detectedTrack,
+      activeTrack,
+      earnedTotal: totalCr,
+      natCr,
+      humCr,
+      artCr,
+      natShort,
+      humShort,
+      artShort,
+      mandatoryMet,
+      totalShortfall,
+      earnedCourses: srv.earned_courses || [],
+      failedCourses: srv.failed_courses || [],
+      duplicateCourses: srv.duplicate_courses || [],
+      inProgressCourses: srv.in_progress_courses || [],
+      catalog: (d && d.elective_catalog) || [],
+    };
+  }
+
   function renderGrades() {
     const d = state.dashboard;
     const g = d.grades || {};
     const gSum = g.summary || {};
     const trend = g.semester_trend || [];
-    let items = (g.items || []).slice();
+    const rk = d.ranking;
+    const abroadTop = computeMobileAbroadBestOverview(d);
+    const elecVM = computeMobileElectiveVM(d);
+    const sub = state.gradeSubtab || "official";
 
-    document.getElementById("mGradesKpis").innerHTML = `
-      <div class="m-kpi">
-        <div class="m-kpi-label">${esc(t("overview.kpiGpa"))}</div>
-        <div class="m-kpi-val tabular">${gSum.weighted_gpa != null ? Number(gSum.weighted_gpa).toFixed(2) : "—"}</div>
-      </div>
-      <div class="m-kpi">
-        <div class="m-kpi-label">${esc(t("overview.kpiAvg"))}</div>
-        <div class="m-kpi-val tabular">${gSum.weighted_avg != null ? gSum.weighted_avg.toFixed(2) : "—"}</div>
-      </div>
-      <div class="m-kpi">
-        <div class="m-kpi-label">${esc(t("grades.arith"))}</div>
-        <div class="m-kpi-val tabular">${gSum.arithmetic_avg != null ? gSum.arithmetic_avg.toFixed(2) : "—"}</div>
-      </div>
-      <div class="m-kpi">
-        <div class="m-kpi-label">${esc(t("overview.kpiCredits"))}</div>
-        <div class="m-kpi-val tabular">${gSum.total_credits != null ? gSum.total_credits : "—"}</div>
-      </div>
-    `;
+    let baoyanVal = "—";
+    let baoyanSub = state.lang === "en" ? "Rank & core avg" : "同专业排名";
+    if (rk && rk.available && rk.my_metrics) {
+      baoyanVal = rk.my_metrics.baoyan_score_92 != null ? rk.my_metrics.baoyan_score_92.toFixed(2) : "—";
+      const effP = rk.rank.official_percentile_top != null ? rk.rank.official_percentile_top : rk.rank.percentile_top;
+      baoyanSub = `${t("rank.posFmt", { pos: rk.rank.position })} · ${t("rank.topPct", { p: effP })}`;
+    }
+
+    const abroadVal = abroadTop.top4 ? abroadTop.top4.val.toFixed(2) : "—";
+    const abroadSub = abroadTop.top100
+      ? (state.lang === "en" ? `Best ${abroadTop.top100.val.toFixed(2)}` : `均分 ${abroadTop.top100.val.toFixed(2)}`)
+      : t("abroad.best4");
+
+    let elecCueCls = elecVM.mandatoryMet ? "ok" : "warn";
+    let elecSub = elecVM.mandatoryMet ? t("elec.met") : t("elec.miss", { x: elecVM.totalShortfall });
+    if (state.electiveTargetMemo > 0 && elecVM.earnedTotal < state.electiveTargetMemo) {
+      const gap = Math.round((state.electiveTargetMemo - elecVM.earnedTotal) * 100) / 100;
+      elecSub = elecVM.mandatoryMet ? t("elec.memoGap", { m: state.electiveTargetMemo, gap }) : `${elecSub} · -${gap}`;
+    }
+
+    const cards = [
+      {
+        id: "official",
+        label: t("grades.kpiOfficial"),
+        val: gSum.weighted_gpa != null ? Number(gSum.weighted_gpa).toFixed(2) : "—",
+        sub: `${t("overview.kpiAvg")} ${gSum.weighted_avg != null ? gSum.weighted_avg.toFixed(2) : "—"}`,
+        cueCls: "",
+      },
+      {
+        id: "baoyan",
+        label: t("grades.kpiBaoyan"),
+        val: baoyanVal,
+        sub: baoyanSub,
+        cueCls: "",
+      },
+      {
+        id: "abroad",
+        label: t("grades.kpiAbroad"),
+        val: abroadVal,
+        sub: abroadSub,
+        cueCls: "",
+      },
+      {
+        id: "electives",
+        label: t("grades.kpiElectives"),
+        val: `${elecVM.earnedTotal}`,
+        sub: elecSub,
+        cueCls: sub === "electives" ? "" : elecCueCls,
+      },
+    ];
+
+    const kpiBox = document.getElementById("mGradesKpis");
+    kpiBox.innerHTML = cards
+      .map((c) => {
+        const isAct = sub === c.id;
+        return `
+        <button type="button" role="tab" aria-selected="${isAct ? "true" : "false"}" class="m-kpi m-kpi-btn ${isAct ? "active" : ""}" data-mgsub="${c.id}">
+          <div class="m-kpi-head">
+            <span class="m-kpi-label">${esc(c.label)}</span>
+            <span class="m-kpi-cue ${c.cueCls}">${esc(isAct ? t("grades.btnViewing") : t("grades.btnOpen"))}</span>
+          </div>
+          <div class="m-kpi-val tabular">${esc(c.val)}</div>
+          <div class="m-kpi-sub tabular">${esc(c.sub)}</div>
+        </button>`;
+      })
+      .join("");
+
+    kpiBox.querySelectorAll(".m-kpi-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.gradeSubtab = btn.getAttribute("data-mgsub") || "official";
+        renderGrades();
+      });
+    });
+
+    ["official", "baoyan", "abroad", "electives"].forEach((id) => {
+      const el = document.getElementById(`mgsub-${id}`);
+      if (el) el.classList.toggle("hidden", id !== sub);
+    });
+
+    if (sub === "baoyan") {
+      renderMobileRanking();
+      return;
+    }
+    if (sub === "abroad") {
+      renderMobileAbroad();
+      return;
+    }
+    if (sub === "electives") {
+      renderMobileElectives();
+      return;
+    }
+
+    // Subpane 1: Official Transcript
+    const sumStrip = document.getElementById("mOfficialSummary");
+    if (sumStrip) {
+      sumStrip.innerHTML = `
+        <span>${esc(t("overview.kpiAvg"))}: <strong class="tabular">${gSum.weighted_avg != null ? gSum.weighted_avg.toFixed(2) : "—"}</strong></span>
+        <span>${esc(t("grades.arith"))}: <strong class="tabular">${gSum.arithmetic_avg != null ? gSum.arithmetic_avg.toFixed(2) : "—"}</strong></span>
+        <span>${esc(t("overview.kpiCredits"))}: <strong class="tabular">${gSum.total_credits != null ? gSum.total_credits : "—"}</strong></span>
+        <span>${esc(t("grades.passed"))}: <strong class="tabular">${gSum.passed_courses || 0}/${gSum.total_courses || 0}</strong></span>
+      `;
+    }
 
     renderMobileLineChart(document.getElementById("mGradesChart"), trend, true);
 
+    let items = (g.items || []).slice();
     if (state.gradeSem !== "all") items = items.filter((i) => i.semester === state.gradeSem);
     if (state.gradeQuery) {
       const q = state.gradeQuery.toLowerCase();
@@ -1099,38 +1488,42 @@
     const listBox = document.getElementById("mGradesList");
     if (!items.length) {
       listBox.innerHTML = `<div class="m-empty">${esc(t("grades.empty"))}</div>`;
-      return;
+    } else {
+      listBox.innerHTML = items
+        .map((i) => {
+          let cls = "pass";
+          if (!i.passed) cls = "fail";
+          else if (i.numeric_score >= 90) cls = "high";
+          else if (i.numeric_score >= 80) cls = "mid";
+          return `
+          <div class="m-grade-card" data-gid="${esc(i.grade_id || "")}" data-cname="${esc(i.course_name)}">
+            <div style="min-width:0;">
+              <div style="font-weight:600; font-size:14.2px;">${esc(i.course_name)}</div>
+              <div class="tabular" style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
+                ${esc(i.semester)} · ${i.credits}cr · ${esc(i.category || "")}
+              </div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <span class="m-score-badge ${cls} tabular">${esc(i.score)}</span>
+              <div class="tabular" style="font-size:11px; color:var(--text-secondary); margin-top:3px;">
+                GPA ${i.gpa != null ? i.gpa.toFixed(1) : "—"}
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      listBox.querySelectorAll(".m-grade-card").forEach((el) => {
+        const gid = el.getAttribute("data-gid");
+        if (!gid) return;
+        el.addEventListener("click", () => openGradeSheet(gid, el.getAttribute("data-cname")));
+      });
     }
 
-    listBox.innerHTML = items
-      .map((i) => {
-        let cls = "pass";
-        if (!i.passed) cls = "fail";
-        else if (i.numeric_score >= 90) cls = "high";
-        else if (i.numeric_score >= 80) cls = "mid";
-        return `
-        <div class="m-grade-card" data-gid="${esc(i.grade_id || "")}" data-cname="${esc(i.course_name)}">
-          <div style="min-width:0;">
-            <div style="font-weight:600; font-size:14.2px;">${esc(i.course_name)}</div>
-            <div class="tabular" style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
-              ${esc(i.semester)} · ${i.credits}cr · ${esc(i.category || "")}
-            </div>
-          </div>
-          <div style="text-align:right; flex-shrink:0;">
-            <span class="m-score-badge ${cls} tabular">${esc(i.score)}</span>
-            <div class="tabular" style="font-size:11px; color:var(--text-secondary); margin-top:3px;">
-              GPA ${i.gpa != null ? i.gpa.toFixed(1) : "—"}
-            </div>
-          </div>
-        </div>`;
-      })
-      .join("");
-
-    listBox.querySelectorAll(".m-grade-card").forEach((el) => {
-      const gid = el.getAttribute("data-gid");
-      if (!gid) return;
-      el.addEventListener("click", () => openGradeSheet(gid, el.getAttribute("data-cname")));
-    });
+    const discOff = document.getElementById("mDisclaimerOfficial");
+    if (discOff) {
+      discOff.innerHTML = `<span>ⓘ</span><div>${esc(t("grades.disclaimerOfficial"))}</div>`;
+    }
   }
 
   function renderMobileRanking() {
@@ -1138,7 +1531,7 @@
     if (!box) return;
     const rk = state.dashboard && state.dashboard.ranking;
     if (!rk || !rk.available) {
-      box.innerHTML = `<div class="m-card"><div class="m-empty">${esc(t("rank.unavailable"))}</div></div>`;
+      box.innerHTML = `<div class="m-card"><div class="m-empty">${esc(t("rank.unavailable"))}</div></div>${renderMobileDisclaimer("rank.disclaimer")}`;
       return;
     }
 
@@ -1233,7 +1626,337 @@
           ${esc(t("rank.privacy"))}
         </div>
       </div>
+
+      ${renderMobileDisclaimer("rank.disclaimer")}
     `;
+  }
+
+  function renderMobileAbroad() {
+    const box = document.getElementById("mAbroadMainBox");
+    if (!box) return;
+    const d = state.dashboard || {};
+    const g = d.grades || {};
+    const items = g.items || [];
+    const offGpa = g.summary ? g.summary.weighted_gpa : null;
+    const m = computeMobileStudyAbroad(items, offGpa, state.abroadOpts);
+
+    if (!items.length || !m.count) {
+      box.innerHTML = `<div class="m-card"><div class="m-empty">${esc(t("abroad.noData"))}</div></div>${renderMobileDisclaimer("abroad.disclaimer")}`;
+      return;
+    }
+
+    const best4Lbl = m.best4 ? (state.lang === "en" ? m.best4.labelEn : m.best4.labelZh) : "—";
+    const best100Lbl = m.best100 ? (state.lang === "en" ? m.best100.labelEn : m.best100.labelZh) : "—";
+    const sc100 = m.best100 ? m.best100.val : null;
+    const ukTxt = sc100 == null ? "—" : sc100 >= 85 ? "1st (85+)" : sc100 >= 80 ? "High 2:1" : sc100 >= 75 ? "2:1 (75+)" : sc100 >= 70 ? "2:2" : "Pass";
+
+    const rows = [
+      { key: "arith", name: state.lang === "en" ? "Arithmetic Mean" : "算术平均分（百分制）", val: m.arithAvg != null ? m.arithAvg.toFixed(2) : "—", best: m.best100 && m.best100.key === "arith", sub: state.lang === "en" ? "UK / AU / HK" : "英 / 澳 / 港 / 新" },
+      { key: "weighted", name: state.lang === "en" ? "Weighted Mean" : "加权平均分（百分制）", val: m.weightedAvg != null ? m.weightedAvg.toFixed(2) : "—", best: m.best100 && m.best100.key === "weighted", sub: state.lang === "en" ? "UK / EU / HK" : "英 / 欧 / 港 / 新" },
+      { key: "wes", name: "WES 4.0", val: m.wes4 != null ? m.wes4.toFixed(3) : "—", best: m.best4 && m.best4.key === "wes", sub: "85+=4 · 75–84=3 · 60–74=2" },
+      { key: "improved", name: state.lang === "en" ? "Improved 4.0" : "改进 4.0（港新常用）", val: m.improved4 != null ? m.improved4.toFixed(3) : "—", best: m.best4 && m.best4.key === "improved", sub: "85+=4 · 70–84=3 · 60–69=2" },
+      { key: "pku", name: state.lang === "en" ? "PKU 4.0" : "北大 4.0 连续算法", val: m.pku4 != null ? m.pku4.toFixed(3) : "—", best: m.best4 && m.best4.key === "pku", sub: "4 − 3(100−x)²/1600" },
+      { key: "std", name: state.lang === "en" ? "Standard 4.0" : "标准 4.0 算法", val: m.std4 != null ? m.std4.toFixed(3) : "—", best: m.best4 && m.best4.key === "std", sub: "90+=4 · 80+=3 · 70+=2 · 60+=1" },
+      { key: "nxu", name: state.lang === "en" ? "NXU Official GPA" : "宁大教务原绩点", val: m.nxu4 != null ? m.nxu4.toFixed(3) : "—", best: m.best4 && m.best4.key === "nxu", sub: state.lang === "en" ? "Transcript native" : "官方成绩单原值" },
+    ];
+
+    const toggles = [
+      { key: "bestAttempt", label: t("abroad.optBest") },
+      { key: "excludeGeneral", label: t("abroad.optNoGen") },
+      { key: "excludePublic", label: t("abroad.optNoPub") },
+      { key: "lastTwoYears", label: t("abroad.optLast2") },
+    ];
+
+    box.innerHTML = `
+      <div class="m-card">
+        <div class="m-sec-head">
+          <span class="m-sec-title">🏆 ${esc(t("abroad.heroTitle"))}</span>
+        </div>
+        <div class="m-kpi-grid" style="margin-bottom:10px;">
+          <div class="m-kpi" style="border-color:var(--accent);">
+            <div class="m-kpi-label">${esc(t("abroad.best4"))}</div>
+            <div class="m-kpi-val tabular" style="color:var(--accent);">${m.best4 ? m.best4.val.toFixed(3) : "—"}</div>
+            <div class="m-kpi-sub">${esc(best4Lbl)}</div>
+          </div>
+          <div class="m-kpi" style="border-color:var(--accent);">
+            <div class="m-kpi-label">${esc(t("abroad.best100"))}</div>
+            <div class="m-kpi-val tabular">${m.best100 ? m.best100.val.toFixed(2) : "—"}</div>
+            <div class="m-kpi-sub">${esc(best100Lbl)} · ${esc(ukTxt)}</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">${esc(t("abroad.simTitle"))}</div>
+        <div class="m-sim-chips">
+          ${toggles.map((tg) => `<button type="button" class="m-sim-chip ${state.abroadOpts[tg.key] ? "active" : ""}" data-mabopt="${tg.key}">${state.abroadOpts[tg.key] ? "✓" : "○"} ${esc(tg.label)}</button>`).join("")}
+        </div>
+        <div class="tabular" style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+          ${esc(t("abroad.scopeNote", { n: m.count, cr: m.totalCredits, w: m.weightedAvg != null ? m.weightedAvg.toFixed(2) : "—", a: m.arithAvg != null ? m.arithAvg.toFixed(2) : "—" }))}
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="mAbroadCopyBtn" class="m-icon-btn" style="flex:1; height:36px; border-radius:10px;" type="button">${esc(t("abroad.copyBtn"))}</button>
+          <button id="mAbroadExpBtn" class="m-icon-btn" style="flex:1; height:36px; border-radius:10px; color:var(--accent); border-color:var(--accent);" type="button">⬇ ${esc(t("abroad.exportBtn"))}</button>
+        </div>
+      </div>
+
+      <div class="m-card">
+        ${rows
+          .map(
+            (r) => `
+          <div class="m-row-item">
+            <div>
+              <div style="font-weight:600; font-size:13.8px;">${esc(r.name)} ${r.best ? `<span class="m-score-badge high" style="font-size:10px; padding:1.5px 6px;">${esc(t("abroad.bestBadge"))}</span>` : ""}</div>
+              <div class="tabular" style="font-size:11px; color:var(--text-muted);">${esc(r.sub)}</div>
+            </div>
+            <span class="tabular" style="font-weight:700; font-size:16px; color:${r.best ? "var(--accent)" : "var(--text-primary)"};">${esc(r.val)}</span>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      ${renderMobileDisclaimer("abroad.disclaimer")}
+    `;
+
+    box.querySelectorAll("[data-mabopt]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const k = b.getAttribute("data-mabopt");
+        state.abroadOpts[k] = !state.abroadOpts[k];
+        renderGrades();
+      });
+    });
+
+    const cpBtn = document.getElementById("mAbroadCopyBtn");
+    if (cpBtn) {
+      cpBtn.addEventListener("click", () => {
+        const prof = d.profile || {};
+        const txt = [
+          `${prof.name || ""} (${(d.session && d.session.student_id) || ""})`,
+          `Scope: ${m.count} courses / ${m.totalCredits} cr`,
+          `Weighted: ${m.weightedAvg != null ? m.weightedAvg.toFixed(2) : "—"} | Arithmetic: ${m.arithAvg != null ? m.arithAvg.toFixed(2) : "—"}`,
+          `WES 4.0: ${m.wes4 != null ? m.wes4.toFixed(3) : "—"} | Improved 4.0: ${m.improved4 != null ? m.improved4.toFixed(3) : "—"} | PKU 4.0: ${m.pku4 != null ? m.pku4.toFixed(3) : "—"} | Std 4.0: ${m.std4 != null ? m.std4.toFixed(3) : "—"}`,
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => {
+            cpBtn.textContent = t("abroad.copied");
+            setTimeout(() => (cpBtn.textContent = t("abroad.copyBtn")), 1500);
+          });
+        }
+      });
+    }
+
+    const exBtn = document.getElementById("mAbroadExpBtn");
+    if (exBtn) {
+      exBtn.addEventListener("click", () => {
+        const csvCell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+        const header = ["Semester", "CourseCode", "CourseName", "Category", "Credits", "Score", "NumericScore", "NXU_GPA", "WES_4", "PKU_4"].join(",");
+        const body = m.items
+          .map((it) => {
+            const s = Number(it.numeric_score);
+            const wesPt = s >= 85 ? 4.0 : s >= 75 ? 3.0 : s >= 60 ? 2.0 : 0.0;
+            const pkuPt = s >= 60 ? Math.min(4.0, Math.max(0.0, 4.0 - (3.0 * Math.pow(100 - s, 2)) / 1600.0)) : 0.0;
+            return [csvCell(it.semester), csvCell(it.course_code), csvCell(it.course_name), csvCell(it.category), it.credits, csvCell(it.score), s, it.gpa != null ? it.gpa : "", wesPt.toFixed(1), pkuPt.toFixed(3)].join(",");
+          })
+          .join("\n");
+        const blob = new Blob(["\ufeff" + header + "\n" + body], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `BegiNing_Transcript_${(d.session && d.session.student_id) || "export"}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+  }
+
+  function renderMobileElectives() {
+    const box = document.getElementById("mElectivesMainBox");
+    if (!box) return;
+    const d = state.dashboard || {};
+    const sid = (d.session && d.session.student_id) || "";
+    const vm = computeMobileElectiveVM(d);
+    const isStem = vm.activeTrack === "stem";
+
+    const mods = [
+      { key: "natural", title: t("elec.modNat"), rule: t("elec.codeRule1"), earned: vm.natCr, req: !isStem, short: vm.natShort },
+      { key: "humanities", title: t("elec.modHum"), rule: t("elec.codeRule2"), earned: vm.humCr, req: isStem, short: vm.humShort },
+      { key: "arts", title: t("elec.modArt"), rule: t("elec.codeRule3"), earned: vm.artCr, req: true, short: vm.artShort },
+    ];
+
+    const passedCodes = new Set(vm.earnedCourses.map((c) => c.base_code).filter(Boolean));
+    const passedNames = new Set(vm.earnedCourses.map((c) => c.course_name).filter(Boolean));
+    const progCodes = new Set(vm.inProgressCourses.map((c) => c.base_code).filter(Boolean));
+    const missingCats = new Set();
+    if (vm.natShort > 0) missingCats.add("natural");
+    if (vm.humShort > 0) missingCats.add("humanities");
+    if (vm.artShort > 0) missingCats.add("arts");
+
+    let catList = vm.catalog.slice();
+    if (state.catalogFilter === "auto" && missingCats.size > 0) {
+      catList = catList.filter((c) => missingCats.has(c.category));
+    } else if (state.catalogFilter !== "auto" && state.catalogFilter !== "all") {
+      catList = catList.filter((c) => c.category === state.catalogFilter);
+    }
+    if (state.catalogQuery) {
+      const q = state.catalogQuery.toLowerCase();
+      catList = catList.filter(
+        (c) => (c.course_name || "").toLowerCase().includes(q) || (c.teacher || "").toLowerCase().includes(q) || (c.course_seq || "").toLowerCase().includes(q)
+      );
+    }
+
+    box.innerHTML = `
+      <div class="m-card">
+        <div class="m-sec-head">
+          <span class="m-sec-title">${esc(t("elec.title"))}</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">${esc(t("elec.sub"))}</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <div class="m-seg">
+            <button type="button" class="${isStem ? "active" : ""}" data-mtrack="stem">${esc(t("elec.trackStem"))}${vm.detectedTrack === "stem" ? "·" + esc(t("elec.autoTag")) : ""}</button>
+            <button type="button" class="${!isStem ? "active" : ""}" data-mtrack="humanities_arts">${esc(t("elec.trackHum"))}${vm.detectedTrack === "humanities_arts" ? "·" + esc(t("elec.autoTag")) : ""}</button>
+          </div>
+          <select id="mElecMemoSel" class="m-select" style="max-width:130px; font-size:12px;">
+            <option value="0" ${state.electiveTargetMemo === 0 ? "selected" : ""}>${esc(t("elec.memoNone"))}</option>
+            ${[4, 6, 8, 10, 12].map((v) => `<option value="${v}" ${state.electiveTargetMemo === v ? "selected" : ""}>${v} cr</option>`).join("")}
+          </select>
+        </div>
+
+        <div style="font-size:11.5px; color:var(--text-secondary); margin-bottom:2px;">${esc(t("elec.offlineTip"))}</div>
+      </div>
+
+      ${mods
+        .map((mc) => {
+          const cls = mc.req ? (mc.short === 0 ? "ok" : "miss") : "";
+          const badge = mc.req
+            ? `<span class="m-score-badge ${mc.short === 0 ? "high" : "fail"} tabular" style="font-size:11.5px;">${esc(mc.short === 0 ? t("elec.met") : t("elec.miss", { x: mc.short }))}</span>`
+            : `<span class="m-score-badge pass" style="font-size:11.5px;">${esc(t("elec.reqOpt"))}</span>`;
+          return `
+          <div class="m-elec-mod ${cls}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; font-size:14.5px;">${esc(mc.title)}</div>
+                <div style="font-size:11px; color:var(--text-muted);">${esc(mc.rule)} · ${esc(mc.req ? t("elec.reqMin2") : t("elec.reqOpt"))}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="tabular" style="font-weight:700; font-size:18px;">${mc.earned} cr</div>
+                ${badge}
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("")}
+
+      <div class="m-card">
+        <div class="m-sec-head"><span class="m-sec-title">${esc(t("elec.earnedHead"))}</span></div>
+        ${
+          vm.earnedCourses.length
+            ? vm.earnedCourses
+                .map((c) => {
+                  const modN = c.module === "natural" ? t("elec.modNat") : c.module === "humanities" ? t("elec.modHum") : c.module === "arts" ? t("elec.modArt") : "—";
+                  return `
+                  <div class="m-row-item">
+                    <div style="min-width:0;">
+                      <div style="font-weight:600; font-size:13.8px;">${esc(c.course_name)}</div>
+                      <div style="font-size:11px; color:var(--text-muted);">${highlightElectiveCodeM(c.course_code || c.course_seq)} · ${esc(modN)}</div>
+                    </div>
+                    <div style="text-align:right; flex-shrink:0;">
+                      <span class="m-score-badge high tabular">${esc(c.score || "—")}</span>
+                      <div class="tabular" style="font-size:11px; color:var(--text-muted); margin-top:2px;">${c.credits}cr</div>
+                    </div>
+                  </div>`;
+                })
+                .join("")
+            : `<div class="m-empty" style="padding:12px;">${esc(t("elec.emptyEarned"))}</div>`
+        }
+        ${vm.inProgressCourses.length ? `<div style="margin-top:8px; font-size:11.5px; color:var(--accent); font-weight:600;">${esc(t("elec.inProgHead"))}: ${vm.inProgressCourses.map((c) => esc(c.course_name)).join("、")}</div>` : ""}
+        ${vm.failedCourses.length ? `<div style="margin-top:6px; font-size:11.5px; color:var(--danger);">${esc(t("elec.failedHead"))}: ${vm.failedCourses.map((c) => esc(c.course_name)).join("、")}</div>` : ""}
+        ${vm.duplicateCourses.length ? `<div style="margin-top:6px; font-size:11.5px; color:var(--warn);">${esc(t("elec.dupHead"))}: ${vm.duplicateCourses.map((c) => esc(c.course_name)).join("、")}</div>` : ""}
+      </div>
+
+      <div class="m-card">
+        <div class="m-sec-head">
+          <span class="m-sec-title">${esc(t("elec.catTitle"))}</span>
+          <span style="font-size:11px; color:var(--text-muted);">${esc(t("elec.catCount", { n: vm.catalog.length }))}</span>
+        </div>
+        <div class="m-filter-row">
+          <select id="mElecCatSel" class="m-select" style="max-width:none; width:100%;">
+            <option value="auto" ${state.catalogFilter === "auto" ? "selected" : ""}>${esc(t("elec.catFilterAuto"))}</option>
+            <option value="all" ${state.catalogFilter === "all" ? "selected" : ""}>${esc(t("elec.catFilterAll"))}</option>
+            <option value="natural" ${state.catalogFilter === "natural" ? "selected" : ""}>${esc(t("elec.modNat"))} (1)</option>
+            <option value="humanities" ${state.catalogFilter === "humanities" ? "selected" : ""}>${esc(t("elec.modHum"))} (2)</option>
+            <option value="arts" ${state.catalogFilter === "arts" ? "selected" : ""}>${esc(t("elec.modArt"))} (3)</option>
+          </select>
+          <input id="mElecCatSearch" class="m-input" style="height:34px; font-size:13px;" type="search" value="${esc(state.catalogQuery)}" placeholder="${esc(t("elec.catSearch"))}" />
+        </div>
+        <div style="max-height:360px; overflow-y:auto;">
+          ${
+            catList.length
+              ? catList
+                  .map((c) => {
+                    const modN = c.category === "natural" ? t("elec.modNat") : c.category === "humanities" ? t("elec.modHum") : t("elec.modArt");
+                    const done = passedCodes.has(c.base_code) || passedNames.has(c.course_name);
+                    const prog = progCodes.has(c.base_code);
+                    return `
+                    <div class="m-row-item" style="flex-direction:column; align-items:stretch; gap:4px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <strong style="font-size:13.5px;">${esc(c.course_name)}</strong>
+                        ${done ? `<span class="m-score-badge pass" style="font-size:10.5px;">${esc(t("elec.catPassedTag"))}</span>` : prog ? `<span class="m-score-badge mid" style="font-size:10.5px;">${esc(t("elec.catProgTag"))}</span>` : `<span class="m-score-badge pass" style="font-size:10.5px;">${esc(modN)}</span>`}
+                      </div>
+                      <div style="font-size:11.5px; color:var(--text-secondary);">${highlightElectiveCodeM(c.course_seq)} · ${esc(c.teacher)}</div>
+                      <div class="tabular" style="font-size:11px; color:var(--text-muted);">${esc(c.schedule)} (${c.weeks}w)</div>
+                      ${c.requirement ? `<div style="font-size:11px; color:var(--warn);">⚠ ${esc(c.requirement)}</div>` : ""}
+                    </div>`;
+                  })
+                  .join("")
+              : `<div class="m-empty" style="padding:14px;">${esc(t("grades.empty"))}</div>`
+          }
+        </div>
+      </div>
+
+      ${renderMobileDisclaimer("elec.disclaimer")}
+    `;
+
+    box.querySelectorAll("[data-mtrack]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const val = b.getAttribute("data-mtrack");
+        state.electiveTrackOverride = val;
+        if (sid) localStorage.setItem(`nxu_elective_track_${sid}`, val);
+        renderGrades();
+      });
+    });
+
+    const mSel = document.getElementById("mElecMemoSel");
+    if (mSel) {
+      mSel.addEventListener("change", (e) => {
+        const v = Number(e.target.value) || 0;
+        state.electiveTargetMemo = v;
+        if (sid) localStorage.setItem(`nxu_elective_memo_${sid}`, String(v));
+        renderGrades();
+      });
+    }
+
+    const cSel = document.getElementById("mElecCatSel");
+    if (cSel) {
+      cSel.addEventListener("change", (e) => {
+        state.catalogFilter = e.target.value;
+        renderMobileElectives();
+      });
+    }
+
+    const cSrch = document.getElementById("mElecCatSearch");
+    if (cSrch) {
+      cSrch.addEventListener("input", (e) => {
+        state.catalogQuery = e.target.value.trim();
+        const pos = e.target.selectionStart;
+        renderMobileElectives();
+        const nextI = document.getElementById("mElecCatSearch");
+        if (nextI) {
+          nextI.focus();
+          if (pos != null && nextI.setSelectionRange) nextI.setSelectionRange(pos, pos);
+        }
+      });
+    }
   }
 
   async function openGradeSheet(gid, cname) {
@@ -1478,7 +2201,11 @@
     b.addEventListener("click", () => switchTab(b.getAttribute("data-mtab")))
   );
   document.querySelectorAll("[data-mgoto]").forEach((b) =>
-    b.addEventListener("click", () => switchTab(b.getAttribute("data-mgoto")))
+    b.addEventListener("click", () => {
+      const target = b.getAttribute("data-mgoto");
+      if (target === "grades") openMobileGradesSubtab("official");
+      else switchTab(target);
+    })
   );
 
   document.querySelectorAll("[data-mttmode]").forEach((b) =>

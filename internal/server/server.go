@@ -839,6 +839,25 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		rankRes = store.PrivacySafeRanking{Available: false, Reason: "NO_GRADES_OR_COHORT"}
 	}
 
+	var profInput ranking.ProfileInput
+	if p, ok := snaps["profile"]; ok && len(p.Data) > 0 {
+		_ = json.Unmarshal(p.Data, &profInput)
+	}
+	var gradesInput ranking.GradesInput
+	if gr, ok := snaps["grades"]; ok && len(gr.Data) > 0 {
+		_ = json.Unmarshal(gr.Data, &gradesInput)
+	}
+	var curCourses []ranking.TimetableCourseBrief
+	if rawTT, ok := timetable.(json.RawMessage); ok && len(rawTT) > 0 {
+		var ttWrap struct {
+			Courses []ranking.TimetableCourseBrief `json:"courses"`
+		}
+		if json.Unmarshal(rawTT, &ttWrap) == nil {
+			curCourses = ttWrap.Courses
+		}
+	}
+	electiveAudit := ranking.ComputeElectiveAudit(profInput, gradesInput, curCourses)
+
 	studentName := sess.StudentName
 	if p, ok := snaps["profile"]; ok {
 		var pObj struct {
@@ -868,6 +887,8 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		"exams":               exams,
 		"grades":              grades,
 		"ranking":             rankRes,
+		"elective_audit":      electiveAudit,
+		"elective_catalog":    ranking.GetElectiveCatalog2025JSON(),
 	}, nil
 }
 

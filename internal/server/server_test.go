@@ -101,4 +101,28 @@ func TestRoutesUAAndSSEStream(t *testing.T) {
 	if !sawDone {
 		t.Fatalf("did not receive SSE done event")
 	}
+
+	// 4. Verify /api/dashboard includes elective_audit and 104-row elective_catalog
+	reqDash, _ := http.NewRequest("GET", ts.URL+"/api/dashboard", nil)
+	reqDash.Header.Set("X-Portal-Token", tok)
+	respDash, err := http.DefaultClient.Do(reqDash)
+	if err != nil || respDash.StatusCode != 200 {
+		t.Fatalf("dashboard request failed: %v %v", respDash, err)
+	}
+	defer respDash.Body.Close()
+	var dashPayload struct {
+		ElectiveAudit struct {
+			DetectedTrack string `json:"detected_track"`
+		} `json:"elective_audit"`
+		ElectiveCatalog []json.RawMessage `json:"elective_catalog"`
+	}
+	if err := json.NewDecoder(respDash.Body).Decode(&dashPayload); err != nil {
+		t.Fatalf("decode dashboard failed: %v", err)
+	}
+	if dashPayload.ElectiveAudit.DetectedTrack != "stem" {
+		t.Fatalf("expected detected_track=stem for 软件工程, got %q", dashPayload.ElectiveAudit.DetectedTrack)
+	}
+	if len(dashPayload.ElectiveCatalog) != 104 {
+		t.Fatalf("expected 104 elective_catalog items, got %d", len(dashPayload.ElectiveCatalog))
+	}
 }
