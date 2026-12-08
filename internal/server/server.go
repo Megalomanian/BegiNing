@@ -9,12 +9,15 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"mime"
 	"net"
 	"net/http"
+	"os"
 	"path"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"sync"
@@ -287,8 +290,13 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /m", s.handleMobile)
 	s.mux.HandleFunc("GET /favicon.ico", s.handleFavicon)
 	s.mux.HandleFunc("GET /static/{filepath...}", s.handleStatic)
+	s.mux.HandleFunc("GET /download/BegiNing-android.apk", s.handleDownloadAPK)
+	s.mux.HandleFunc("HEAD /download/BegiNing-android.apk", s.handleDownloadAPK)
+	s.mux.HandleFunc("GET /download/latest.apk", s.handleDownloadAPK)
+	s.mux.HandleFunc("HEAD /download/latest.apk", s.handleDownloadAPK)
 
 	s.mux.HandleFunc("GET /api/health", s.handleHealth)
+	s.mux.HandleFunc("GET /api/announcement", s.handleGetPublicAnnouncement)
 	s.mux.HandleFunc("GET /api/auth/precheck", s.handlePrecheck)
 	s.mux.HandleFunc("GET /api/auth/status", s.handleAuthStatus)
 	s.mux.HandleFunc("GET /api/auth/captcha", s.handleCaptcha)
@@ -307,6 +315,9 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /api/admin/ranking/import", s.handleAdminImport)
 	s.mux.HandleFunc("POST /api/admin/ranking/cohort-meta", s.handleAdminCohortMeta)
 	s.mux.HandleFunc("DELETE /api/admin/ranking/baseline", s.handleAdminClearBaseline)
+	s.mux.HandleFunc("GET /api/admin/announcement", s.handleAdminGetAnnouncement)
+	s.mux.HandleFunc("POST /api/admin/announcement", s.handleAdminSetAnnouncement)
+	s.mux.HandleFunc("DELETE /api/admin/announcement", s.handleAdminDisableAnnouncement)
 }
 
 // Handler returns the root http.Handler wrapped with panic recovery and safe gzip compression.
@@ -379,9 +390,10 @@ func (g *gzipResponseWriter) Close() {
 
 func gzipMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Never buffer or compress SSE stream or HEAD requests
+		// Never buffer or compress SSE stream, binary downloads, or HEAD requests
 		if r.Method == http.MethodHead ||
 			r.URL.Path == "/api/sync/stream" ||
+			strings.HasPrefix(r.URL.Path, "/download/") ||
 			!strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 			next.ServeHTTP(w, r)
 			return
@@ -890,6 +902,7 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		"ranking":             rankRes,
 		"elective_audit":      electiveAudit,
 		"elective_catalog":    ranking.GetElectiveCatalog2025JSON(),
+		"announcement":        s.store.GetActiveAnnouncement(),
 	}
 	if ba24Audit != nil {
 		dash["ba24_audit"] = ba24Audit
@@ -1275,4 +1288,88 @@ func (s *Server) handleAdminClearBaseline(w http.ResponseWriter, r *http.Request
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "deleted": deleted})
+}
+
+func (s *Server) handleDownloadAPK(w http.ResponseWriter, r *http.Request) {
+	apkPath := filepath.Join(s.store.DataDir, "downloads", "BegiNing-android.apk")
+	f, err := os.Open(apkPath)
+	if err != nil {
+		writeJSON(w, http.StatusNotFound, map[string]any{"detail": "APK_NOT_UPLOADED"})
+		return
+	}
+	defer f.Close()
+
+	info, err := f.Stat()
+	if err != nil || info.IsDir() {
+		writeJSON(w, http.StatusNotFound, map[string]any{"detail": "APK_NOT_UPLOADED"})
+		return
+	}
+
+	etag := fmt.Sprintf(`"%x-%x"`, info.ModTime().Unix(), info.Size())
+	w.Header().Set("ETag", etag)
+	w.Header().Set("Content-Type", "application/vnd.android.package-archive")
+	w.Header().Set("Content-Disposition", `attachment; filename="BegiNing-android.apk"`)
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	http.ServeContent(w, r, "BegiNing-android.apk", info.ModTime(), f)
+}
+
+func (s *Server) handleGetPublicAnnouncement(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":           true,
+		"announcement": s.store.GetActiveAnnouncement(),
+	})
+}
+
+func (s *Server) handleAdminGetAnnouncement(w http.ResponseWriter, r *http.Request) {
+	if !s.requireAdmin(w, r) {
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":           true,
+		"announcement": s.store.GetAnnouncementConfig(),
+	})
+}
+
+type adminAnnouncementRequest struct {
+	store.Announcement
+	BumpID bool `json:"bump_id"`
+}
+
+func (s *Server) handleAdminSetAnnouncement(w http.ResponseWriter, r *http.Request) {
+	if !s.requireAdmin(w, r) {
+		return
+	}
+	var req adminAnnouncementRequest
+	req.ShowOnce = true
+	if err := json.NewDecoder(io.LimitReader(r.Body, 128*1024)).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"detail": "Invalid JSON"})
+		return
+	}
+	saved, err := s.store.SaveAnnouncement(req.Announcement, req.BumpID)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"detail": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":           true,
+		"announcement": saved,
+	})
+}
+
+func (s *Server) handleAdminDisableAnnouncement(w http.ResponseWriter, r *http.Request) {
+	if !s.requireAdmin(w, r) {
+		return
+	}
+	saved, err := s.store.DisableAnnouncement()
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]any{"detail": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":           true,
+		"announcement": saved,
+	})
 }

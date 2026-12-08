@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -39,6 +40,8 @@ func main() {
 			runRebuild()
 		case "import":
 			runImport(rest)
+		case "promo":
+			runPromo(rest)
 		default:
 			printUsage()
 			os.Exit(2)
@@ -54,7 +57,10 @@ func printUsage() {
   begining token
   begining list
   begining rebuild
-  begining import <file> [--year 2024] [--major ...] [--direction ...] [--college ...] [--total 0] [--overwrite-live]`)
+  begining import <file> [--year 2024] [--major ...] [--direction ...] [--college ...] [--total 0] [--overwrite-live]
+  begining promo status
+  begining promo set --title "..." --body "..." [--badge "..."] [--cta "..."] [--url "https://..."] [--image "..."] [--id "..."] [--login] [--always]
+  begining promo off`)
 }
 
 func mustStore() *store.PortalStore {
@@ -103,7 +109,7 @@ func runServe(args []string) {
 		Handler:           srv.Handler(),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,
-		WriteTimeout:      60 * time.Second,
+		WriteTimeout:      10 * time.Minute,
 		IdleTimeout:       120 * time.Second,
 	}
 
@@ -219,4 +225,81 @@ func runImport(args []string) {
 		}
 	}
 	fmt.Printf("Import result: imported=%d skipped_live=%d cohorts=%v\n", res.Imported, res.SkippedLive, res.Cohorts)
+}
+
+func runPromo(args []string) {
+	st := mustStore()
+	defer st.Close()
+
+	sub := "status"
+	rest := args
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		sub = args[0]
+		rest = args[1:]
+	}
+
+	switch sub {
+	case "status":
+		cfg := st.GetAnnouncementConfig()
+		b, _ := json.MarshalIndent(cfg, "", "  ")
+		fmt.Println(string(b))
+
+	case "off", "disable", "clear":
+		saved, err := st.DisableAnnouncement()
+		if err != nil {
+			log.Fatalf("disable promo: %v", err)
+		}
+		fmt.Printf("Announcement disabled (last id=%s).\n", saved.ID)
+
+	case "set", "push", "on":
+		fs := flag.NewFlagSet("promo set", flag.ExitOnError)
+		id := fs.String("id", "", "Custom campaign ID (auto-generated if omitted so dismissed users see new popup)")
+		badge := fs.String("badge", "", "Badge tag (Chinese), e.g. 校内生态上新")
+		badgeEn := fs.String("badge-en", "", "Badge tag (English)")
+		title := fs.String("title", "", "Modal title (Chinese)")
+		titleEn := fs.String("title-en", "", "Modal title (English)")
+		body := fs.String("body", "", "Modal body text (Chinese, supports \\n paragraphs)")
+		bodyEn := fs.String("body-en", "", "Modal body text (English)")
+		image := fs.String("image", "", "Optional banner image URL (https:// or /path)")
+		cta := fs.String("cta", "", "Optional primary action button text (Chinese)")
+		ctaEn := fs.String("cta-en", "", "Optional primary action button text (English)")
+		ctaURL := fs.String("url", "", "Optional primary action target URL (https:// or /path)")
+		dismiss := fs.String("dismiss", "", "Optional dismiss button label (Chinese)")
+		dismissEn := fs.String("dismiss-en", "", "Optional dismiss button label (English)")
+		showOnLogin := fs.Bool("login", false, "Also display popup on unauthenticated login screen")
+		always := fs.Bool("always", false, "Show on every page open instead of once per campaign ID")
+		_ = fs.Parse(rest)
+
+		bodyText := strings.ReplaceAll(*body, `\n`, "\n")
+		bodyEnText := strings.ReplaceAll(*bodyEn, `\n`, "\n")
+
+		ann := store.Announcement{
+			Enabled:        true,
+			ID:             *id,
+			BadgeZh:        *badge,
+			BadgeEn:        *badgeEn,
+			TitleZh:        *title,
+			TitleEn:        *titleEn,
+			BodyZh:         bodyText,
+			BodyEn:         bodyEnText,
+			ImageURL:       *image,
+			CTALabelZh:     *cta,
+			CTALabelEn:     *ctaEn,
+			CTAURL:         *ctaURL,
+			DismissLabelZh: *dismiss,
+			DismissLabelEn: *dismissEn,
+			ShowOnLogin:    *showOnLogin,
+			ShowOnce:       !*always,
+		}
+		saved, err := st.SaveAnnouncement(ann, *id == "")
+		if err != nil {
+			log.Fatalf("save promo: %v", err)
+		}
+		b, _ := json.MarshalIndent(saved, "", "  ")
+		fmt.Printf("Announcement live (takes effect immediately without server restart):\n%s\n", string(b))
+
+	default:
+		printUsage()
+		os.Exit(2)
+	}
 }

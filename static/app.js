@@ -636,7 +636,7 @@
     return `${y}-${m}-${day}`;
   }
 
-  function applyDashboardPayload(data) {
+  function applyDashboardPayload(data, fromCache) {
     if (!data) return;
     if (data.portal_token) {
       localStorage.setItem(TOKEN_KEY, data.portal_token);
@@ -657,6 +657,9 @@
     if (sid) {
       state.electiveTrackOverride = localStorage.getItem(`nxu_elective_track_${sid}`) || "";
       state.electiveTargetMemo = Number(localStorage.getItem(`nxu_elective_memo_${sid}`)) || 0;
+    }
+    if (!fromCache) {
+      handlePromoAnnouncement(data.announcement || null, false, false);
     }
   }
 
@@ -687,6 +690,9 @@
     const searchEl = document.getElementById("gradeSearchInput");
     if (searchEl) searchEl.placeholder = t("grades.searchPlaceholder");
 
+    if (state.activePromo) {
+      renderPromoModalContent(state.activePromo);
+    }
     if (state.dashboard) {
       renderAll();
     }
@@ -720,7 +726,7 @@
     if (rawCache) {
       try {
         const cached = JSON.parse(rawCache);
-        applyDashboardPayload(cached);
+        applyDashboardPayload(cached, true);
         showAppView();
       } catch (e) {}
     }
@@ -804,6 +810,14 @@
     state.forceManualCaptcha = false;
     const curSid = document.getElementById("usernameInput").value;
     checkFastAttach(curSid, true);
+    fetch("/api/announcement", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.announcement) {
+          handlePromoAnnouncement(d.announcement, true, false);
+        }
+      })
+      .catch(() => {});
   }
 
   function showAppView() {
@@ -3977,6 +3991,113 @@
     localStorage.removeItem(TOKEN_KEY);
     state.dashboard = null;
     showLoginView();
+  });
+
+  // Backend-Driven Promotion / Announcement Modal
+  function isSafePromoHref(raw) {
+    const s = (raw || "").trim();
+    if (!s) return false;
+    if (s.startsWith("/") && !s.startsWith("//")) return true;
+    return /^https:\/\//i.test(s) || /^http:\/\/(127\.0\.0\.1|localhost|10\.0\.2\.2)(:\d+)?(\/|$)/i.test(s);
+  }
+
+  function renderPromoModalContent(ann) {
+    if (!ann) return;
+    const isEn = state.lang === "en";
+    const badge = (isEn && ann.badge_en) || ann.badge_zh || "";
+    const title = (isEn && ann.title_en) || ann.title_zh || "";
+    const body = (isEn && ann.body_en) || ann.body_zh || "";
+    const ctaLabel = (isEn && ann.cta_label_en) || ann.cta_label_zh || (isEn ? "Open →" : "立即前往 →");
+    const dismissLabel = (isEn && ann.dismiss_label_en) || ann.dismiss_label_zh || (isEn ? "Got it" : "我知道了");
+
+    const pillBtn = document.getElementById("promoPillBtn");
+    const pillTxt = document.getElementById("promoPillText");
+    if (pillBtn && pillTxt) {
+      pillTxt.textContent = badge || (isEn ? "Notice" : "公告");
+    }
+
+    const badgeEl = document.getElementById("promoBadge");
+    if (badge) {
+      badgeEl.textContent = "✦ " + badge;
+      badgeEl.classList.remove("hidden");
+    } else {
+      badgeEl.classList.add("hidden");
+    }
+
+    document.getElementById("promoTitle").textContent = title;
+
+    const imgWrap = document.getElementById("promoImgWrap");
+    const imgEl = document.getElementById("promoImg");
+    if (ann.image_url && isSafePromoHref(ann.image_url)) {
+      imgEl.src = ann.image_url.trim();
+      imgWrap.classList.remove("hidden");
+    } else {
+      imgEl.removeAttribute("src");
+      imgWrap.classList.add("hidden");
+    }
+
+    const bodyBox = document.getElementById("promoBody");
+    bodyBox.textContent = "";
+    String(body)
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .forEach((line) => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        bodyBox.appendChild(p);
+      });
+
+    document.getElementById("promoDismissBtn").textContent = dismissLabel;
+    const ctaBtn = document.getElementById("promoCtaBtn");
+    if (ann.cta_url && isSafePromoHref(ann.cta_url)) {
+      ctaBtn.href = ann.cta_url.trim();
+      ctaBtn.textContent = ctaLabel;
+      ctaBtn.classList.remove("hidden");
+    } else {
+      ctaBtn.removeAttribute("href");
+      ctaBtn.classList.add("hidden");
+    }
+  }
+
+  function closePromoModal(markSeen) {
+    const modal = document.getElementById("promoModal");
+    if (modal) modal.classList.add("hidden");
+    const ann = state.activePromo;
+    if (markSeen && ann && ann.id && ann.show_once !== false) {
+      try {
+        localStorage.setItem("nxu_promo_seen_" + ann.id, "1");
+      } catch (e) {}
+    }
+  }
+
+  function handlePromoAnnouncement(ann, fromLogin, forceOpen) {
+    const pillBtn = document.getElementById("promoPillBtn");
+    if (!ann || !ann.enabled || (!ann.title_zh && !ann.body_zh)) {
+      state.activePromo = null;
+      if (pillBtn) pillBtn.classList.add("hidden");
+      closePromoModal(false);
+      return;
+    }
+    state.activePromo = ann;
+    renderPromoModalContent(ann);
+    if (pillBtn) pillBtn.classList.remove("hidden");
+
+    if (fromLogin && !ann.show_on_login && !forceOpen) return;
+    if (!forceOpen && ann.show_once !== false && ann.id) {
+      if (localStorage.getItem("nxu_promo_seen_" + ann.id) === "1") return;
+    }
+    document.getElementById("promoModal").classList.remove("hidden");
+  }
+
+  document.getElementById("promoPillBtn").addEventListener("click", () => {
+    if (state.activePromo) handlePromoAnnouncement(state.activePromo, false, true);
+  });
+  document.getElementById("closePromoModalBtn").addEventListener("click", () => closePromoModal(true));
+  document.getElementById("promoDismissBtn").addEventListener("click", () => closePromoModal(true));
+  document.getElementById("promoCtaBtn").addEventListener("click", () => closePromoModal(true));
+  document.getElementById("promoModal").addEventListener("click", (e) => {
+    if (e.target.id === "promoModal") closePromoModal(true);
   });
 
   checkBoot();

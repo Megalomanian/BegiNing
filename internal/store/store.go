@@ -162,6 +162,10 @@ type PortalStore struct {
 
 	cacheMu sync.RWMutex
 	cache   map[string]cachedSessionItem
+
+	annMu      sync.RWMutex
+	annModTime time.Time
+	annCached  *Announcement
 }
 
 // ResolveDataDir returns BEGINING_DATA_DIR, falling back to NXU_PORTAL_DATA_DIR or ./data.
