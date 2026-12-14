@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png?v=6" />
   <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=6" />
   <link rel="manifest" href="/static/manifest.webmanifest?v=7" />
-  <link rel="stylesheet" href="/static/styles.css?v=15" />
+  <link rel="stylesheet" href="/static/styles.css?v=16" />
 </head>
 <body>
   <!-- Floating Controls (Language + Theme) -->
@@ -199,6 +199,7 @@
       <!-- Tab: Overview -->
       <section id="tab-overview" class="tab-pane">
         <div id="overviewKpis" class="kpi-grid"></div>
+        <div id="overviewWarningStrip"></div>
         <div id="overviewRankingStrip"></div>
 
         <div class="two-col">
@@ -470,6 +471,17 @@
     </form>
   </div>
 
+  <!-- Academic Warning Detail Modal -->
+  <div id="warningDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="warningModalTitle">
+    <div class="modal-card warning-modal-card">
+      <div class="panel-head" style="margin-bottom:12px;">
+        <h3 id="warningModalTitle" class="panel-title">—</h3>
+        <button id="closeWarningModalBtn" class="ghost-btn" style="flex:0 0 auto; padding:4px 10px;" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="warningModalBody" class="warning-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Backend-Driven Campus Service / Announcement Promotion Modal -->
   <div id="promoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <div class="modal-card promo-modal-card">
@@ -489,6 +501,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=17"></script>
+  <script src="/static/app.js?v=18"></script>
 </body>
 </html>

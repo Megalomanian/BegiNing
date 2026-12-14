@@ -79,3 +79,101 @@ func TestParseProfileAndGrades(t *testing.T) {
 		t.Fatalf("unexpected semester trend: %+v", g.SemesterTrend)
 	}
 }
+
+func TestParseNXUExamIndexAndRealExamTable(t *testing.T) {
+	indexHTML := `
+	<input type="hidden" id="semester.id" name="semester.id" value="1003"/>
+	<iframe src="stdExamTable.action?method=examTable&semester.id=1003&examType.id=1" id="examTableFrame"></iframe>`
+	if got := ParseExamIndexMeta(indexHTML); got != "1003" {
+		t.Fatalf("expected semester.id=1003 from index HTML, got %q", got)
+	}
+
+	realCurHTML := `<body>
+	  <table id="examActivity1Bar" width="100%"></table>
+	  <script>
+	     var bar=new ToolBar('examActivity1Bar','期末考试',null,true,false);
+	  </script>
+	  <table width="100%" class="listTable" id="listTable">
+	    <tr align="center" class="darkColumn">
+	      <td width="15%">课程名称</td>
+	      <td width="10%">考试日期</td>
+	      <td width="25%">考试安排</td>
+	      <td width="8%">考试地点</td>
+	    </tr>
+	    <tr class="brightStyle" align="center">
+	      <td>计算机网络</td>
+	      <td>2027-01-08</td>
+	      <td>第19周 星期五 14:00-16:00</td>
+	      <td>怀远一教121</td>
+	    </tr>
+	    <tr class="grayStyle" align="center">
+	      <td>数值分析</td>
+	      <td>2027-01-05</td>
+	      <td>第19周 星期二 14:00-16:00</td>
+	      <td>兰山一教A阶103</td>
+	    </tr>
+	  </table>
+	</body>`
+
+	realPastHTML := `<body>
+	  <table id="examActivity1Bar" width="100%"></table>
+	  <script>
+	     var bar=new ToolBar('examActivity1Bar','期末考试',null,true,false);
+	  </script>
+	  <table width="100%" class="listTable" id="listTable">
+	    <tr align="center" class="darkColumn">
+	      <td>课程名称</td><td>考试日期</td><td>考试安排</td><td>考试地点</td>
+	    </tr>
+	    <tr class="brightStyle"><td>操作系统</td><td>2026-07-06</td><td>第19周 星期一 09:00-11:00</td><td>怀远一教121</td></tr>
+	    <tr class="grayStyle"><td>中华民族共同体概论</td><td>2026-06-29</td><td>第18周 星期一 14:00-16:00</td><td>怀远一教131</td></tr>
+	  </table>
+	</body>`
+
+	now := time.Date(2026, 12, 14, 15, 0, 0, 0, time.Local)
+
+	// Even when caller passes fallback "补缓考" (simulating NXU ignoring examType.id=2),
+	// ToolBar('examActivity1Bar','期末考试') must win so finals are never mislabeled as make-ups.
+	cur1 := ParseNXUExamTable(realCurHTML, "2026-2027 第1学期", "期末考试", now)
+	cur2 := ParseNXUExamTable(realCurHTML, "2026-2027 第1学期", "补缓考", now)
+	past := ParseNXUExamTable(realPastHTML, "2025-2026 第2学期", "期末考试", now)
+
+	if len(cur1) != 2 || len(cur2) != 2 {
+		t.Fatalf("expected 2 current exams, got %d and %d", len(cur1), len(cur2))
+	}
+	if cur1[0].CourseCode != "" {
+		t.Fatalf("expected empty CourseCode for 4-col table without code column, got %q", cur1[0].CourseCode)
+	}
+	if cur1[0].Time != "第19周 星期五 14:00-16:00" {
+		t.Fatalf("expected full 考试安排 preserved, got %q", cur1[0].Time)
+	}
+	if cur2[0].ExamType != "期末考试" {
+		t.Fatalf("expected ToolBar title 期末考试 to override fallback 补缓考, got %q", cur2[0].ExamType)
+	}
+
+	// Simulate legacy cached snapshot containing both past exams and mislabeled duplicate "补缓考"
+	legacyDup := cur1[0]
+	legacyDup.ExamType = "补缓考"
+	combined := append(append([]ExamItem{legacyDup}, past...), cur1...)
+	combined = append(combined, cur2...)
+
+	sorted := RefreshAndSortExams(combined, now)
+	if len(sorted) != 4 {
+		t.Fatalf("expected 4 deduplicated exams, got %d: %+v", len(sorted), sorted)
+	}
+	// Order must be: upcoming soonest first (2027-01-05, 2027-01-08), then past most recent first (2026-07-06, 2026-06-29)
+	wantNames := []string{"数值分析", "计算机网络", "操作系统", "中华民族共同体概论"}
+	for i, w := range wantNames {
+		if sorted[i].CourseName != w {
+			t.Fatalf("index %d: want %s, got %s (%+v)", i, w, sorted[i].CourseName, sorted)
+		}
+		if sorted[i].ExamType != "期末考试" {
+			t.Fatalf("index %d: expected ExamType=期末考试, got %q", i, sorted[i].ExamType)
+		}
+	}
+	if !sorted[0].Upcoming || sorted[0].DaysLeft == nil || *sorted[0].DaysLeft != 22 {
+		t.Fatalf("expected 数值分析 upcoming in 22 days, got %+v", sorted[0])
+	}
+	if sorted[2].Upcoming {
+		t.Fatalf("expected past exam 操作系统 upcoming=false, got %+v", sorted[2])
+	}
+}

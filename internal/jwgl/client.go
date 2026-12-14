@@ -9,7 +9,6 @@ import (
 	"net/http"
 	"net/http/cookiejar"
 	"net/url"
-	"sort"
 	"strings"
 	"time"
 
@@ -417,21 +416,30 @@ func (c *Client) FetchSemesterTimetable(ctx context.Context, semesterID, stdIDs,
 
 func (c *Client) fetchExams(ctx context.Context, currentSemID string, semesters []Semester, report ProgressFunc) ExamsData {
 	items := make([]ExamItem, 0)
-	semIDs := make([]string, 0, 3)
-	if currentSemID != "" {
-		semIDs = append(semIDs, currentSemID)
-	}
-	for i := 0; i < len(semesters) && i < 2; i++ {
-		found := false
+	semIDs := make([]string, 0, 4)
+	addSemID := func(id string) {
+		id = strings.TrimSpace(id)
+		if id == "" {
+			return
+		}
 		for _, existing := range semIDs {
-			if existing == semesters[i].ID {
-				found = true
-				break
+			if existing == id {
+				return
 			}
 		}
-		if !found {
-			semIDs = append(semIDs, semesters[i].ID)
+		semIDs = append(semIDs, id)
+	}
+
+	// Visit stdExamTable.action?method=index first to prime EAMS exam session state,
+	// match the real iframe Referer, and capture the authoritative exam semester.id.
+	if stIdx, idxBody, err := c.get(ctx, "stdExamTable.action?method=index", "index.action", 220*time.Millisecond); err == nil && stIdx == 200 && !isLoginHTML(idxBody) {
+		if examSemID := ParseExamIndexMeta(idxBody); examSemID != "" {
+			addSemID(examSemID)
 		}
+	}
+	addSemID(currentSemID)
+	for i := 0; i < len(semesters) && i < 2; i++ {
+		addSemID(semesters[i].ID)
 	}
 
 	semLabels := make(map[string]string, len(semesters))
@@ -446,12 +454,19 @@ func (c *Client) fetchExams(ctx context.Context, currentSemID string, semesters 
 		if lbl == "" {
 			lbl = sid
 		}
+		prevBody := ""
 		for _, et := range examTypes {
 			path := fmt.Sprintf("stdExamTable.action?method=examTable&semester.id=%s&examType.id=%s", url.QueryEscape(sid), et[0])
-			st, body, err := c.get(ctx, path, "stdExamTable.action", 220*time.Millisecond)
-			if err == nil && st == 200 && !isLoginHTML(body) {
-				items = append(items, ParseNXUExamTable(body, lbl, et[1], now)...)
+			st, body, err := c.get(ctx, path, "stdExamTable.action?method=index", 220*time.Millisecond)
+			if err != nil || st != 200 || isLoginHTML(body) {
+				continue
 			}
+			// NXU EAMS often ignores examType.id=2 and returns the identical 期末考试 HTML; skip duplicate body.
+			if prevBody != "" && body == prevBody {
+				continue
+			}
+			prevBody = body
+			items = append(items, ParseNXUExamTable(body, lbl, et[1], now)...)
 		}
 	}
 
@@ -466,20 +481,7 @@ func (c *Client) fetchExams(ctx context.Context, currentSemID string, semesters 
 		extRegs, cetScores = ParseExternalExamsHTML(extBody)
 	}
 
-	sort.Slice(items, func(i, j int) bool {
-		di := items[i].Date
-		if di == "" {
-			di = "9999-99-99"
-		}
-		dj := items[j].Date
-		if dj == "" {
-			dj = "9999-99-99"
-		}
-		if di != dj {
-			return di < dj
-		}
-		return items[i].Time < items[j].Time
-	})
+	items = RefreshAndSortExams(items, now)
 
 	return ExamsData{
 		Items:                 items,

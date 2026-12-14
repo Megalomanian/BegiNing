@@ -102,7 +102,7 @@ func TestRoutesUAAndSSEStream(t *testing.T) {
 		t.Fatalf("did not receive SSE done event")
 	}
 
-	// 4. Verify /api/dashboard includes elective_audit and 104-row elective_catalog
+	// 4. Verify /api/dashboard includes elective_audit, academic_warning, and 104-row elective_catalog
 	reqDash, _ := http.NewRequest("GET", ts.URL+"/api/dashboard", nil)
 	reqDash.Header.Set("X-Portal-Token", tok)
 	respDash, err := http.DefaultClient.Do(reqDash)
@@ -115,6 +115,10 @@ func TestRoutesUAAndSSEStream(t *testing.T) {
 			DetectedTrack string `json:"detected_track"`
 		} `json:"elective_audit"`
 		ElectiveCatalog []json.RawMessage `json:"elective_catalog"`
+		AcademicWarning struct {
+			Status   string `json:"status"`
+			HasAlert bool   `json:"has_alert"`
+		} `json:"academic_warning"`
 	}
 	if err := json.NewDecoder(respDash.Body).Decode(&dashPayload); err != nil {
 		t.Fatalf("decode dashboard failed: %v", err)
@@ -124,5 +128,46 @@ func TestRoutesUAAndSSEStream(t *testing.T) {
 	}
 	if len(dashPayload.ElectiveCatalog) != 104 {
 		t.Fatalf("expected 104 elective_catalog items, got %d", len(dashPayload.ElectiveCatalog))
+	}
+	if dashPayload.AcademicWarning.Status != "insufficient_data" || dashPayload.AcademicWarning.HasAlert {
+		t.Fatalf("expected insufficient_data academic_warning for ungraded student, got %+v", dashPayload.AcademicWarning)
+	}
+
+	// 5. Seed warning-triggering grade + makeup snapshots and verify /api/dashboard read-only computation
+	_ = st.SaveSnapshot(ctx, "2024111", "grades", map[string]any{
+		"summary": map[string]any{"weighted_gpa": 1.85, "total_credits": 8.0},
+		"items": []map[string]any{
+			{"semester": "2024-2025 1", "course_code": "SE101", "course_name": "高等数学", "category": "学科基础必修", "credits": 4.0, "score": "48", "numeric_score": 48.0, "gpa": 0.0, "passed": false},
+			{"semester": "2024-2025 2", "course_code": "SE102", "course_name": "程序设计", "category": "专业必修课", "credits": 4.0, "score": "85", "numeric_score": 85.0, "gpa": 3.7, "passed": true},
+		},
+	})
+	_ = st.SaveSnapshot(ctx, "2024111", "exams", map[string]any{
+		"items": []map[string]any{
+			{"course_code": "SE101", "course_name": "高等数学", "exam_type": "补缓考", "date": "2099-03-05", "time": "09:00-11:00", "room": "怀远楼101", "seat": "12", "upcoming": true},
+		},
+		"cet_scores": []map[string]any{},
+	})
+
+	reqDash2, _ := http.NewRequest("GET", ts.URL+"/api/dashboard", nil)
+	reqDash2.Header.Set("X-Portal-Token", tok)
+	respDash2, err := http.DefaultClient.Do(reqDash2)
+	if err != nil || respDash2.StatusCode != 200 {
+		t.Fatalf("second dashboard request failed: %v %v", respDash2, err)
+	}
+	defer respDash2.Body.Close()
+	var dashWarn struct {
+		AcademicWarning struct {
+			Status         string `json:"status"`
+			HasAlert       bool   `json:"has_alert"`
+			RedlineCount   int    `json:"redline_count"`
+			TodoCount      int    `json:"todo_count"`
+			UnclearedCount int    `json:"uncleared_count"`
+		} `json:"academic_warning"`
+	}
+	if err := json.NewDecoder(respDash2.Body).Decode(&dashWarn); err != nil {
+		t.Fatalf("decode warning dashboard failed: %v", err)
+	}
+	if dashWarn.AcademicWarning.Status != "critical" || !dashWarn.AcademicWarning.HasAlert || dashWarn.AcademicWarning.RedlineCount != 2 || dashWarn.AcademicWarning.TodoCount != 2 || dashWarn.AcademicWarning.UnclearedCount != 1 {
+		t.Fatalf("unexpected academic_warning payload: %+v", dashWarn.AcademicWarning)
 	}
 }

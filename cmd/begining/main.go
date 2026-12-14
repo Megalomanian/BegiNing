@@ -42,6 +42,8 @@ func main() {
 			runImport(rest)
 		case "promo":
 			runPromo(rest)
+		case "app-version", "app-update":
+			runAppVersion(rest)
 		default:
 			printUsage()
 			os.Exit(2)
@@ -60,7 +62,10 @@ func printUsage() {
   begining import <file> [--year 2024] [--major ...] [--direction ...] [--college ...] [--total 0] [--overwrite-live]
   begining promo status
   begining promo set --title "..." --body "..." [--badge "..."] [--cta "..."] [--url "https://..."] [--image "..."] [--id "..."] [--login] [--always]
-  begining promo off`)
+  begining promo off
+  begining app-version status
+  begining app-version set --version "1.1.0" --build 2 [--min-build 1] [--force] [--url "/download/BegiNing-android.apk"] [--fallback "https://..."] [--changelog "..."] [--changelog-en "..."] [--sha256 "..." | --auto-sha256]
+  begining app-version off`)
 }
 
 func mustStore() *store.PortalStore {
@@ -297,6 +302,72 @@ func runPromo(args []string) {
 		}
 		b, _ := json.MarshalIndent(saved, "", "  ")
 		fmt.Printf("Announcement live (takes effect immediately without server restart):\n%s\n", string(b))
+
+	default:
+		printUsage()
+		os.Exit(2)
+	}
+}
+
+func runAppVersion(args []string) {
+	st := mustStore()
+	defer st.Close()
+
+	sub := "status"
+	rest := args
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		sub = args[0]
+		rest = args[1:]
+	}
+
+	switch sub {
+	case "status":
+		cfg := st.GetAppUpdateConfig()
+		b, _ := json.MarshalIndent(cfg, "", "  ")
+		fmt.Println(string(b))
+
+	case "off", "disable", "clear":
+		saved, err := st.DisableAppUpdate()
+		if err != nil {
+			log.Fatalf("disable app-version: %v", err)
+		}
+		fmt.Printf("App update metadata disabled (last version=%s+%d).\n", saved.LatestVersion, saved.LatestBuild)
+
+	case "set", "push", "on":
+		fs := flag.NewFlagSet("app-version set", flag.ExitOnError)
+		version := fs.String("version", "", "Latest Android version name, e.g. 1.1.0")
+		build := fs.Int("build", 0, "Latest Android build number (versionCode), e.g. 2")
+		minBuild := fs.Int("min-build", 0, "Optional minimum supported build number; builds below this force update")
+		force := fs.Bool("force", false, "Require all older builds to update")
+		dlURL := fs.String("url", "", "Primary APK download URL (default /download/BegiNing-android.apk)")
+		fallbackURL := fs.String("fallback", "", "Fallback download URL (default GitHub Releases latest)")
+		changelogZh := fs.String("changelog", "", "Release notes (Chinese, supports \\n paragraphs)")
+		changelogEn := fs.String("changelog-en", "", "Release notes (English, supports \\n paragraphs)")
+		publishedAt := fs.String("published-at", "", "Optional publish timestamp (RFC3339; auto-filled if omitted)")
+		sha256Hex := fs.String("sha256", "", "Optional 64-hex APK SHA-256 digest")
+		autoSHA256 := fs.Bool("auto-sha256", false, "Compute SHA-256 directly from data/downloads/BegiNing-android.apk")
+		_ = fs.Parse(rest)
+
+		cfg := store.AppUpdateConfig{
+			Enabled:           true,
+			Platform:          "android",
+			LatestVersion:     *version,
+			LatestBuild:       *build,
+			MinSupportedBuild: *minBuild,
+			Force:             *force,
+			DownloadURL:       *dlURL,
+			FallbackURL:       *fallbackURL,
+			ChangelogZh:       strings.ReplaceAll(*changelogZh, `\n`, "\n"),
+			ChangelogEn:       strings.ReplaceAll(*changelogEn, `\n`, "\n"),
+			PublishedAt:       *publishedAt,
+			SHA256:            *sha256Hex,
+		}
+		saved, err := st.SaveAppUpdate(cfg, *autoSHA256)
+		if err != nil {
+			log.Fatalf("save app-version: %v", err)
+		}
+		b, _ := json.MarshalIndent(saved, "", "  ")
+		fmt.Printf("App update metadata live (takes effect immediately without server restart):\n%s\n", string(b))
 
 	default:
 		printUsage()

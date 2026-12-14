@@ -166,6 +166,10 @@ type PortalStore struct {
 	annMu      sync.RWMutex
 	annModTime time.Time
 	annCached  *Announcement
+
+	updMu      sync.RWMutex
+	updModTime time.Time
+	updCached  *AppUpdateConfig
 }
 
 // ResolveDataDir returns BEGINING_DATA_DIR, falling back to NXU_PORTAL_DATA_DIR or ./data.

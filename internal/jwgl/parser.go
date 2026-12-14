@@ -182,6 +182,8 @@ var (
 	reSlotIndex    = regexp.MustCompile(`index\s*=\s*(\d+)\s*\*\s*unitCount\s*\+\s*(\d+)`)
 	reExamDate     = regexp.MustCompile(`(\d{4}-\d{2}-\d{2})`)
 	reExamTime     = regexp.MustCompile(`(\d{1,2}:\d{2}\s*[~-]\s*\d{1,2}:\d{2})`)
+	reExamToolBar  = regexp.MustCompile(`new\s+ToolBar\(\s*['"][^'"]*['"]\s*,\s*['"]([^'"]+)['"]`)
+	reExamFrameSem = regexp.MustCompile(`stdExamTable\.action\?[^"']*semester\.id=(\d+)`)
 	reGradeIDHref  = regexp.MustCompile(`gradeId=(\d+)`)
 	reSchoolYear   = regexp.MustCompile(`^\d{4}-\d{4}`)
 	reDigitsOnly   = regexp.MustCompile(`^\d+$`)
@@ -666,6 +668,17 @@ func ParseLabTableHTML(htmlBody string) []LabItem {
 	return labs
 }
 
+// ParseExamIndexMeta extracts the active semester.id from stdExamTable.action?method=index.
+func ParseExamIndexMeta(htmlBody string) string {
+	if m := reExamFrameSem.FindStringSubmatch(htmlBody); len(m) > 1 {
+		return m[1]
+	}
+	if m := reSemIDInput.FindStringSubmatch(htmlBody); len(m) > 1 {
+		return m[1]
+	}
+	return ""
+}
+
 func ParseNXUExamTable(htmlBody, semesterLabel, examType string, today time.Time) []ExamItem {
 	out := make([]ExamItem, 0)
 	doc, err := goquery.NewDocumentFromReader(strings.NewReader(htmlBody))
@@ -674,6 +687,18 @@ func ParseNXUExamTable(htmlBody, semesterLabel, examType string, today time.Time
 	}
 	todayDate := time.Date(today.Year(), today.Month(), today.Day(), 0, 0, 0, 0, today.Location())
 
+	// NXU examTable renders `var bar=new ToolBar('examActivity1Bar','期末考试',...)` right above each listTable,
+	// and ignores unknown examType.id parameters (returning 期末考试 again). Extract real ToolBar section titles.
+	barTitles := make([]string, 0, 2)
+	for _, m := range reExamToolBar.FindAllStringSubmatch(htmlBody, -1) {
+		if len(m) > 1 {
+			if title := strings.TrimSpace(m[1]); title != "" {
+				barTitles = append(barTitles, title)
+			}
+		}
+	}
+
+	examTableIdx := 0
 	doc.Find("table").Each(func(_ int, table *goquery.Selection) {
 		headerTr := table.Find("tr.darkColumn").First()
 		if headerTr.Length() == 0 {
@@ -696,6 +721,15 @@ func ParseNXUExamTable(htmlBody, semesterLabel, examType string, today time.Time
 			return
 		}
 
+		sectionType := examType
+		if examTableIdx < len(barTitles) {
+			sectionType = barTitles[examTableIdx]
+		} else if len(barTitles) > 0 {
+			sectionType = barTitles[len(barTitles)-1]
+		}
+		examTableIdx++
+
+		firstColIsName := len(headers) > 0 && strings.Contains(headers[0], "名称")
 		headerNode := headerTr.Get(0)
 		table.Find("tr").Each(func(_ int, tr *goquery.Selection) {
 			if tr.Get(0) == headerNode || hasClass(tr, "darkColumn") {
@@ -719,10 +753,16 @@ func ParseNXUExamTable(htmlBody, semesterLabel, examType string, today time.Time
 			for i := 0; i < len(headers) && i < len(tds); i++ {
 				rmap[headers[i]] = tds[i]
 			}
-			code := firstNonEmpty(rmap["课程序号"], rmap["课程代码"], tds[0])
+			code := firstNonEmpty(rmap["课程序号"], rmap["课程代码"])
+			if code == "" && !firstColIsName {
+				code = tds[0]
+			}
 			name := firstNonEmpty(rmap["课程名称"], sliceGet(tds, 1))
+			if name == "" && firstColIsName {
+				name = tds[0]
+			}
 			dateVal := firstNonEmpty(rmap["考试日期"], rmap["日期"])
-			timeVal := firstNonEmpty(rmap["考试时间"], rmap["时间"])
+			timeVal := firstNonEmpty(rmap["考试时间"], rmap["考试安排"], rmap["时间"])
 			room := firstNonEmpty(rmap["考试地点"], rmap["考场"], rmap["教室"], rmap["地点"])
 			seat := firstNonEmpty(rmap["座位号"], rmap["座位"])
 			status := firstNonEmpty(rmap["考试情况"], rmap["状态"])
@@ -749,7 +789,7 @@ func ParseNXUExamTable(htmlBody, semesterLabel, examType string, today time.Time
 
 			exType := rmap["考试类别"]
 			if exType == "" {
-				exType = examType
+				exType = sectionType
 			}
 			out = append(out, ExamItem{
 				CourseCode: code,
@@ -767,6 +807,89 @@ func ParseNXUExamTable(htmlBody, semesterLabel, examType string, today time.Time
 		})
 	})
 	return out
+}
+
+// RefreshAndSortExams recalculates DaysLeft/Upcoming against `now`, deduplicates identical exam rows,
+// and orders upcoming exams first (soonest ascending) followed by past exams (most recent descending).
+func RefreshAndSortExams(items []ExamItem, now time.Time) []ExamItem {
+	if len(items) == 0 {
+		return []ExamItem{}
+	}
+	todayDate := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
+	seen := make(map[string]int, len(items))
+	deduped := make([]ExamItem, 0, len(items))
+
+	for _, raw := range items {
+		it := raw
+		if len(it.Date) >= 10 {
+			if dt, err := time.ParseInLocation("2006-01-02", it.Date[:10], now.Location()); err == nil {
+				d := int(math.Round(dt.Sub(todayDate).Hours() / 24.0))
+				it.DaysLeft = &d
+				it.Upcoming = d >= 0
+			}
+		}
+
+		clock := it.Time
+		if m := reExamTime.FindStringSubmatch(it.Time); len(m) > 1 {
+			clock = m[1]
+		}
+		key := strings.Join([]string{
+			strings.TrimSpace(it.CourseName),
+			strings.TrimSpace(it.Date),
+			strings.TrimSpace(clock),
+			strings.TrimSpace(it.Room),
+		}, "\x00")
+
+		if prevIdx, exists := seen[key]; exists {
+			// Keep richer time description (e.g. "第19周 星期五 14:00-16:00") and prefer non-empty seat/status.
+			prev := deduped[prevIdx]
+			if len(it.Time) > len(prev.Time) {
+				prev.Time = it.Time
+			}
+			if prev.Seat == "" && it.Seat != "" {
+				prev.Seat = it.Seat
+			}
+			if prev.Status == "" && it.Status != "" {
+				prev.Status = it.Status
+			}
+			if prev.CourseCode == "" && it.CourseCode != "" {
+				prev.CourseCode = it.CourseCode
+			}
+			if (strings.Contains(prev.ExamType, "补") || strings.Contains(prev.ExamType, "缓")) && it.ExamType == "期末考试" {
+				prev.ExamType = it.ExamType
+			}
+			deduped[prevIdx] = prev
+			continue
+		}
+		seen[key] = len(deduped)
+		deduped = append(deduped, it)
+	}
+
+	sort.SliceStable(deduped, func(i, j int) bool {
+		a, b := deduped[i], deduped[j]
+		if a.Upcoming != b.Upcoming {
+			return a.Upcoming
+		}
+		da, db := a.Date, b.Date
+		if a.Upcoming {
+			if da == "" {
+				da = "9999-99-99"
+			}
+			if db == "" {
+				db = "9999-99-99"
+			}
+			if da != db {
+				return da < db
+			}
+			return a.Time < b.Time
+		}
+		// Past exams: most recently finished first
+		if da != db {
+			return da > db
+		}
+		return a.Time > b.Time
+	})
+	return deduped
 }
 
 func ParseExternalExamsHTML(htmlBody string) ([]ExternalRegistration, []ranking.CETScore) {

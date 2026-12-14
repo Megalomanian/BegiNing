@@ -255,6 +255,46 @@
       "reconnect.title": "重连宁大教务源站",
       "reconnect.desc": "教务源站会话因学校维护已重置。输入密码与验证码即可恢复实时同步并继续后台保活。",
       "reconnect.submit": "重新连接并同步",
+      "warn.modalTitle": "宁大学业预警与紧急待办核对",
+      "warn.badgeCritical": "高危红线预警",
+      "warn.badgeUrgent": "紧急学业待办",
+      "warn.badgeOk": "学业状态正常",
+      "warn.summaryCounts": "{r} 项红线 · {t} 项紧急待办",
+      "warn.summaryRedlineOnly": "{r} 项高危红线",
+      "warn.summaryTodoOnly": "{t} 项紧急待办",
+      "warn.viewDetail": "查看预警与处置明细 →",
+      "warn.chipOk": "✓ 学业预警：正常（自查）",
+      "warn.chipCritical": "⚠ 高危预警 {n} 项 · 查看",
+      "warn.chipUrgent": "⚠ 紧急待办 {n} 项 · 查看",
+      "warn.heroOkTitle": "当前未触及校级学业红线，无紧急挂科或补考待办",
+      "warn.heroOkSub": "已核验各学年学分通过率、学位绩点 2.0 门槛及待考补缓考日程。",
+      "warn.clearedHistory": "✓ 历史上曾有 {n} 门挂科课程已通过重修/补考清零，不再计入待办欠账。",
+      "warn.secAlerts": "当前触发项",
+      "warn.secMakeups": "待考补缓考日程",
+      "warn.secUncleared": "尚未清零挂科清单（按重修优先级排序）",
+      "warn.secDegree": "学位绩点 2.0 红线核对",
+      "warn.secYearly": "各学年学分获得比例（1/3 预警 · 1/2 试读）",
+      "warn.makeupTip": "提示：缺考将失去补考机会，须直接重修；补考成绩最高记 C（绩点 2.0）。",
+      "warn.policyMust": "必修 · 须重修",
+      "warn.policyMajorElec": "专选 · 重修/重选",
+      "warn.policyOpt": "通选 · 可改选",
+      "warn.retakeCapTip": "⚠ 当前有 {n} 门未清零课程，按《宁夏大学本科生学籍管理规定》第十四条每次申请重修课程不得超过 {m} 门，请尽早按「高学分必修优先」分学期安排。",
+      "warn.retakeScoreTip": "提示：跟班重修取最高成绩并正常计绩点；直接参加重修考试最高记 C（绩点 2.0）。",
+      "warn.degCurrent": "当前参考绩点",
+      "warn.degMarginOk": "高于 2.00 红线 +{m}",
+      "warn.degMarginLow": "低于 2.00 红线 {m}",
+      "warn.degCet4Passed": "✓ 已查到 CET-4 = {cet}（≥ 425），符合宁大学位发〔2022〕8号替代条件之一；仍建议关注所在学院学位细则并提升 GPA。",
+      "warn.degCet4Missing": "未查到 CET-4 ≥ 425 成绩（满足 GPA ≥ 2.0 或 CET-4 ≥ 425 其一即可申请学士学位）。",
+      "warn.degForeign": "外语类专业不适用 CET-4 替代条件，GPA 低于 2.0 时请确认国家专业外语四级是否合格。",
+      "warn.degRecovery": "回血估算：若后续再修 {next} 学分，平均绩点需约 {need} 即可拉回 2.00 以上。",
+      "warn.degRecoveryRetake": "回血估算：单靠后续常规修课较难在 40 学分内拉回 2.00，强烈建议优先跟班重修低分或挂科的高学分课程。",
+      "warn.yearEarnedFmt": "已获 {earn} / 已出分 {att} 学分（未过 {pct}%）",
+      "warn.yearTagCurrent": "本学年进行中(估算)",
+      "warn.yearTagCleared": "历史已清零",
+      "warn.yearTagDemotion": "触及 1/2 试读线",
+      "warn.yearTagWarning": "触及 1/3 预警线",
+      "warn.yearTagOk": "正常",
+      "warn.disclaimer": "规则与口径说明：本模块依据《宁夏大学本科生学籍管理规定》（宁大校发〔2025〕20号，第十四、二十一、四十、四十一条）及《宁夏大学学士学位授予办法》（宁大学位发〔2022〕8号，第三条）纯内存只读核算。因系统暂未接入各专业完整人才培养方案，学年比例以成绩单中已出分学分为近似分母、学位绩点以官方总绩点近似估算，且各二级学院/学部可能另有补充预警细则；最终学业预警、试读与学位审核结果请以所在学部、书院及本科生院正式通知为准。",
       "meta.authorPrefix": "作者",
       "days": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
     },
@@ -510,6 +550,46 @@
       "reconnect.title": "Reconnect NXU EAMS",
       "reconnect.desc": "The upstream EAMS session was reset by university maintenance. Enter your password and CAPTCHA to resume live sync.",
       "reconnect.submit": "Reconnect & Sync",
+      "warn.modalTitle": "NXU Academic Warning & Urgent To-Dos",
+      "warn.badgeCritical": "Critical Redline",
+      "warn.badgeUrgent": "Urgent Academic To-Do",
+      "warn.badgeOk": "Academic Standing OK",
+      "warn.summaryCounts": "{r} redline(s) · {t} urgent item(s)",
+      "warn.summaryRedlineOnly": "{r} critical redline(s)",
+      "warn.summaryTodoOnly": "{t} urgent item(s)",
+      "warn.viewDetail": "View warning breakdown →",
+      "warn.chipOk": "✓ Academic Standing: OK",
+      "warn.chipCritical": "⚠ {n} Redline Alert(s) · View",
+      "warn.chipUrgent": "⚠ {n} Urgent To-Do(s) · View",
+      "warn.heroOkTitle": "No school-level academic redlines or urgent make-up/retake to-dos",
+      "warn.heroOkSub": "Checked academic-year credit ratios, degree GPA 2.0 threshold, and make-up exams.",
+      "warn.clearedHistory": "✓ {n} previously failed course(s) have already been cleared via retake/make-up.",
+      "warn.secAlerts": "Active Alerts",
+      "warn.secMakeups": "Upcoming Make-up / Deferred Exams",
+      "warn.secUncleared": "Uncleared Failed Courses (Retake Priority)",
+      "warn.secDegree": "Degree GPA 2.0 Redline Check",
+      "warn.secYearly": "Academic-Year Credit Ratios (1/3 Warning · 1/2 Probation)",
+      "warn.makeupTip": "Note: Missing a make-up exam forfeits the attempt and requires retaking the course. Make-up scores are capped at C (GPA 2.0).",
+      "warn.policyMust": "Compulsory · Must Retake",
+      "warn.policyMajorElec": "Major Elec · Retake/Reselect",
+      "warn.policyOpt": "Gen Elec · Replaceable",
+      "warn.retakeCapTip": "⚠ {n} uncleared courses exceed the NXU limit of {m} retake applications per semester (2025 No. 20 Art. 14). Prioritize high-credit compulsory courses across terms.",
+      "warn.retakeScoreTip": "Tip: Retaking with a class keeps the highest score with normal GPA; direct retake exam is capped at C (GPA 2.0).",
+      "warn.degCurrent": "Reference GPA",
+      "warn.degMarginOk": "+{m} above 2.00 threshold",
+      "warn.degMarginLow": "{m} below 2.00 threshold",
+      "warn.degCet4Passed": "✓ CET-4 = {cet} (≥ 425) recorded, satisfying one alternative condition under NXU Degree Regs (2022 No. 8). Still verify college rules and raise GPA.",
+      "warn.degCet4Missing": "No CET-4 ≥ 425 recorded yet (Bachelor's degree requires GPA ≥ 2.0 OR CET-4 ≥ 425).",
+      "warn.degForeign": "CET-4 does not substitute for foreign-language majors; confirm TEM-4 pass status if GPA < 2.0.",
+      "warn.degRecovery": "Recovery estimate: Averaging ~{need} GPA over the next {next} credits brings GPA back to 2.00.",
+      "warn.degRecoveryRetake": "Recovery estimate: Hard to recover within 40 new credits alone — prioritize retaking failed/low-score high-credit courses with a class.",
+      "warn.yearEarnedFmt": "Earned {earn} / Graded {att} cr ({pct}% unpassed)",
+      "warn.yearTagCurrent": "In Progress (Est.)",
+      "warn.yearTagCleared": "Cleared Later",
+      "warn.yearTagDemotion": "≥1/2 Probation Line",
+      "warn.yearTagWarning": "≥1/3 Warning Line",
+      "warn.yearTagOk": "Normal",
+      "warn.disclaimer": "Rule & Scope Note: Computed read-only in memory per NXU Undergraduate Regulations (2025 No. 20, Art. 14, 21, 40, 41) and Bachelor's Degree Regulations (2022 No. 8, Art. 3). Because full major training plans are not synced, yearly ratios use graded transcript credits and degree GPA approximates via overall GPA. Individual colleges may enforce additional thresholds; official university notices govern.",
       "meta.authorPrefix": "By",
       "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     },
@@ -692,6 +772,10 @@
 
     if (state.activePromo) {
       renderPromoModalContent(state.activePromo);
+    }
+    const warnModal = document.getElementById("warningDetailModal");
+    if (warnModal && !warnModal.classList.contains("hidden")) {
+      renderWarningModalContent();
     }
     if (state.dashboard) {
       renderAll();
@@ -1275,6 +1359,9 @@
         <div class="kpi-sub">${esc((d.semesters && d.semesters[0] && (state.lang === "zh" ? d.semesters[0].label : d.semesters[0].label_en)) || "")}${curWeek ? " · " + esc(t("timetable.weekN", { n: curWeek })) : ""}</div>
       </div>
     `;
+
+    // Overview Academic Warning Strip (quiet when healthy; surfaces only verified redlines & urgent to-dos)
+    renderOverviewWarningStrip(d.academic_warning);
 
     // Overview Compact Same-Major Baoyan Ranking Strip
     const rk = d.ranking;
@@ -2023,13 +2110,30 @@
     // Subpane 1: Official Transcript
     const stripEl = document.getElementById("officialSummaryStrip");
     if (stripEl) {
+      const aw = d.academic_warning;
+      let warnChipHtml = "";
+      if (aw && aw.status && aw.status !== "insufficient_data") {
+        let chipCls = "ok";
+        let chipLbl = t("warn.chipOk");
+        if (aw.status === "critical") {
+          chipCls = "critical";
+          chipLbl = t("warn.chipCritical", { n: aw.redline_count || 1 });
+        } else if (aw.status === "urgent") {
+          chipCls = "urgent";
+          chipLbl = t("warn.chipUrgent", { n: aw.todo_count || 1 });
+        }
+        warnChipHtml = `<button id="officialWarnChipBtn" type="button" class="warning-status-chip ${chipCls}">${esc(chipLbl)}</button>`;
+      }
       stripEl.innerHTML = `
         <span class="summary-chip">${esc(t("grades.summaryExactGpa"))}：<strong class="tabular">${gSum.calculated_gpa != null ? gSum.calculated_gpa.toFixed(3) : "—"}</strong></span>
         <span class="summary-chip">${esc(t("grades.summaryWeighted"))}：<strong class="tabular">${gSum.weighted_avg != null ? gSum.weighted_avg.toFixed(2) : "—"}</strong></span>
         <span class="summary-chip">${esc(t("grades.summaryArith"))}：<strong class="tabular">${gSum.arithmetic_avg != null ? gSum.arithmetic_avg.toFixed(2) : "—"}</strong></span>
         <span class="summary-chip">${esc(t("grades.summaryCredits"))}：<strong class="tabular">${gSum.total_credits != null ? gSum.total_credits : "—"}</strong></span>
         <span class="summary-chip">${esc(t("grades.summaryPassed"))}：<strong class="tabular">${gSum.passed_courses || 0} / ${gSum.total_courses || 0}</strong></span>
+        ${warnChipHtml}
       `;
+      const warnBtn = document.getElementById("officialWarnChipBtn");
+      if (warnBtn) warnBtn.addEventListener("click", openWarningModal);
     }
 
     document.getElementById("cetPillsBox").innerHTML = cets
@@ -4098,6 +4202,283 @@
   document.getElementById("promoCtaBtn").addEventListener("click", () => closePromoModal(true));
   document.getElementById("promoModal").addEventListener("click", (e) => {
     if (e.target.id === "promoModal") closePromoModal(true);
+  });
+
+  // Academic Warning Strip & Detail Modal (NXU 2025 No.20 + 2022 No.8)
+  function warningCountsLabel(w) {
+    const r = Number(w.redline_count || 0);
+    const td = Number(w.todo_count || 0);
+    if (r > 0 && td > 0) return t("warn.summaryCounts", { r, t: td });
+    if (r > 0) return t("warn.summaryRedlineOnly", { r });
+    if (td > 0) return t("warn.summaryTodoOnly", { t: td });
+    return "";
+  }
+
+  function renderOverviewWarningStrip(w) {
+    const box = document.getElementById("overviewWarningStrip");
+    if (!box) return;
+    if (!w || !w.has_alert || !w.alerts || !w.alerts.length) {
+      box.innerHTML = "";
+      return;
+    }
+    const isCrit = w.status === "critical";
+    const cls = isCrit ? "critical" : "urgent";
+    const badgeTxt = isCrit ? t("warn.badgeCritical") : t("warn.badgeUrgent");
+    const isEn = state.lang === "en";
+    const topAlerts = w.alerts.slice(0, 2);
+
+    box.innerHTML = `
+      <div class="warning-strip-card ${cls}">
+        <div class="warning-strip-main">
+          <div class="warning-strip-head">
+            <span class="warning-pill ${cls}">${isCrit ? "●" : "▲"} ${esc(badgeTxt)}</span>
+            <span class="warning-strip-count tabular">${esc(warningCountsLabel(w))}</span>
+          </div>
+          <div class="warning-strip-list">
+            ${topAlerts
+              .map(
+                (a) => `
+              <div class="warning-strip-row">
+                <strong>${esc(isEn ? a.title_en : a.title_zh)}</strong>
+                <span>${esc(isEn ? a.summary_en : a.summary_zh)}</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+        <button id="overviewOpenWarnBtn" class="action-btn warning-strip-cta" type="button">${esc(t("warn.viewDetail"))}</button>
+      </div>
+    `;
+    const btn = document.getElementById("overviewOpenWarnBtn");
+    if (btn) btn.addEventListener("click", openWarningModal);
+  }
+
+  function renderWarningModalContent() {
+    const w = state.dashboard && state.dashboard.academic_warning;
+    const titleEl = document.getElementById("warningModalTitle");
+    const bodyEl = document.getElementById("warningModalBody");
+    if (!titleEl || !bodyEl) return;
+    titleEl.textContent = t("warn.modalTitle");
+    if (!w) {
+      bodyEl.innerHTML = "";
+      return;
+    }
+
+    const isEn = state.lang === "en";
+    const statusCls = w.status === "critical" ? "critical" : w.status === "urgent" ? "urgent" : "ok";
+    const badgeTxt =
+      w.status === "critical"
+        ? t("warn.badgeCritical")
+        : w.status === "urgent"
+        ? t("warn.badgeUrgent")
+        : t("warn.badgeOk");
+
+    let html = `
+      <div class="warning-hero-box ${statusCls}">
+        <div>
+          <span class="warning-pill ${statusCls}">${esc(badgeTxt)}</span>
+          <div style="font-size:13.5px; font-weight:600; margin-top:6px; color:var(--text-primary);">
+            ${w.has_alert ? esc(warningCountsLabel(w)) : esc(t("warn.heroOkTitle"))}
+          </div>
+          ${!w.has_alert ? `<div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${esc(t("warn.heroOkSub"))}</div>` : ""}
+        </div>
+        ${
+          w.cleared_history_count > 0
+            ? `<div class="warning-note-ok" style="margin-top:0;">${esc(t("warn.clearedHistory", { n: w.cleared_history_count }))}</div>`
+            : ""
+        }
+      </div>
+    `;
+
+    if (w.alerts && w.alerts.length) {
+      html += `
+        <div>
+          <div class="warning-sec-title">${esc(t("warn.secAlerts"))}</div>
+          ${w.alerts
+            .map(
+              (a) => `
+            <div class="warning-alert-item ${a.severity === "critical" ? "critical" : "urgent"}">
+              <div class="warning-alert-title">${esc(isEn ? a.title_en : a.title_zh)}</div>
+              <div class="warning-alert-desc">${esc(isEn ? a.summary_en : a.summary_zh)}</div>
+              <div class="warning-alert-ref">${esc(isEn ? a.rule_ref_en : a.rule_ref_zh)}</div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    if (w.upcoming_makeups && w.upcoming_makeups.length) {
+      html += `
+        <div>
+          <div class="warning-sec-title">
+            <span>${esc(t("warn.secMakeups"))}</span>
+            <span class="tabular" style="font-size:12px; color:var(--text-muted);">${w.upcoming_makeups.length}</span>
+          </div>
+          ${w.upcoming_makeups
+            .map((m) => {
+              const dl =
+                m.days_left === 0
+                  ? t("exams.today")
+                  : m.days_left != null
+                  ? t("exams.inDays", { n: m.days_left })
+                  : m.exam_type;
+              return `
+              <div class="warning-list-row">
+                <div>
+                  <div style="font-weight:600;">${esc(m.course_name)} <span style="font-size:11.5px; color:var(--text-muted);" class="tabular">${esc(m.course_code || "")}</span></div>
+                  <div class="tabular" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                    ${esc(m.date || "—")} ${esc(m.time || "")} · ${esc(m.room || "—")}${m.seat ? " #" + esc(m.seat) : ""}
+                  </div>
+                </div>
+                <span class="warning-pill urgent tabular">${esc(dl)}</span>
+              </div>`;
+            })
+            .join("")}
+          <div class="warning-tip-box">${esc(t("warn.makeupTip"))}</div>
+        </div>
+      `;
+    }
+
+    if (w.uncleared_failures && w.uncleared_failures.length) {
+      html += `
+        <div>
+          <div class="warning-sec-title">
+            <span>${esc(t("warn.secUncleared"))}</span>
+            <span class="tabular" style="font-size:12px; color:var(--text-muted);">${w.uncleared_count} · ${w.uncleared_credits} cr</span>
+          </div>
+          ${w.uncleared_failures
+            .map((f) => {
+              const polLbl =
+                f.retake_policy === "must_retake"
+                  ? t("warn.policyMust")
+                  : f.retake_policy === "optional_replace"
+                  ? t("warn.policyOpt")
+                  : t("warn.policyMajorElec");
+              const polCls = f.is_compulsory ? "critical" : "urgent";
+              return `
+              <div class="warning-list-row">
+                <div>
+                  <div style="font-weight:600;">${esc(f.course_name)} <span style="font-size:11.5px; color:var(--text-muted);" class="tabular">${esc(f.course_code || "")}</span></div>
+                  <div class="tabular" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                    ${esc(f.category || "—")} · ${f.credits} cr · ${esc(f.latest_semester || "")} (${esc(f.latest_score || "—")})
+                  </div>
+                </div>
+                <span class="warning-pill ${polCls}" style="flex-shrink:0;">${esc(polLbl)}</span>
+              </div>`;
+            })
+            .join("")}
+          ${
+            w.retake_limit_exceeded
+              ? `<div class="warning-tip-box">${esc(t("warn.retakeCapTip", { n: w.uncleared_count, m: w.retake_limit_per_term || 4 }))}</div>`
+              : `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">${esc(t("warn.retakeScoreTip"))}</div>`
+          }
+        </div>
+      `;
+    }
+
+    // Two-column Redline Self-Check Breakdown (Degree GPA + Yearly Credit Pass Ratios)
+    const dg = w.degree_gpa || {};
+    const gpaStr = dg.current_gpa != null ? Number(dg.current_gpa).toFixed(2) : "—";
+    let degNoteHtml = "";
+    if (dg.below_threshold) {
+      if (dg.cet4_exempt && dg.cet4_score != null) {
+        degNoteHtml += `<div class="warning-note-ok">${esc(t("warn.degCet4Passed", { cet: Math.round(dg.cet4_score) }))}</div>`;
+      } else if (dg.is_foreign_lang_major) {
+        degNoteHtml += `<div class="warning-tip-box">${esc(t("warn.degForeign"))}</div>`;
+      } else {
+        degNoteHtml += `<div class="warning-tip-box">${esc(t("warn.degCet4Missing"))}</div>`;
+      }
+      if (dg.recovery_needed_gpa != null) {
+        degNoteHtml += `<div style="font-size:12px; color:var(--text-secondary); margin-top:7px;">${esc(
+          t("warn.degRecovery", { next: dg.recovery_next_credits || 20, need: Number(dg.recovery_needed_gpa).toFixed(2) })
+        )}</div>`;
+      } else if (dg.recovery_needs_retake) {
+        degNoteHtml += `<div style="font-size:12px; color:var(--text-secondary); margin-top:7px;">${esc(t("warn.degRecoveryRetake"))}</div>`;
+      }
+    }
+
+    const yearlyList = w.yearly_risks || [];
+    html += `
+      <div class="warning-grid-two">
+        <div class="warning-subcard">
+          <div class="warning-sec-title" style="margin-bottom:6px;">${esc(t("warn.secDegree"))}</div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+            <span style="font-size:12.5px; color:var(--text-secondary);">${esc(t("warn.degCurrent"))}</span>
+            <strong class="tabular" style="font-family:var(--font-serif); font-size:24px; color:${dg.redline_triggered ? "var(--danger)" : "var(--text-primary)"};">${esc(gpaStr)}</strong>
+          </div>
+          ${
+            dg.safety_margin != null
+              ? `<div class="tabular" style="font-size:12px; color:${dg.below_threshold ? "var(--danger)" : "var(--ok)"}; margin-top:2px;">${
+                  dg.below_threshold
+                    ? esc(t("warn.degMarginLow", { m: Number(dg.safety_margin).toFixed(2) }))
+                    : esc(t("warn.degMarginOk", { m: Number(dg.safety_margin).toFixed(2) }))
+                }</div>`
+              : ""
+          }
+          ${degNoteHtml}
+        </div>
+
+        <div class="warning-subcard">
+          <div class="warning-sec-title" style="margin-bottom:6px;">${esc(t("warn.secYearly"))}</div>
+          ${
+            yearlyList.length
+              ? yearlyList
+                  .map((y) => {
+                    let fillCls = "";
+                    let tagCls = "ok";
+                    let tagTxt = t("warn.yearTagOk");
+                    if (y.level === "demotion_1_2") {
+                      fillCls = "danger";
+                      tagCls = y.active_risk ? "critical" : "ok";
+                      tagTxt = y.all_cleared_later && !y.active_risk ? t("warn.yearTagCleared") : t("warn.yearTagDemotion");
+                    } else if (y.level === "warning_1_3") {
+                      fillCls = "warn";
+                      tagCls = y.active_risk ? "critical" : "ok";
+                      tagTxt = y.all_cleared_later && !y.active_risk ? t("warn.yearTagCleared") : t("warn.yearTagWarning");
+                    }
+                    const earnedPct = Math.max(0, Math.min(100, Number(y.earned_percent || 0)));
+                    return `
+                    <div style="margin-bottom:9px;">
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;">
+                        <strong class="tabular">${esc(y.school_year)}${y.is_current_year ? ` <span style="font-weight:400; color:var(--text-muted); font-size:11px;">· ${esc(t("warn.yearTagCurrent"))}</span>` : ""}</strong>
+                        <span class="warning-pill ${tagCls}" style="font-size:11px; padding:1px 7px;">${esc(tagTxt)}</span>
+                      </div>
+                      <div class="warning-year-bar"><div class="warning-year-fill ${fillCls}" style="width:${earnedPct}%"></div></div>
+                      <div class="tabular" style="font-size:11.5px; color:var(--text-secondary);">
+                        ${esc(t("warn.yearEarnedFmt", { earn: y.earned_credits, att: y.attempted_credits, pct: Number(y.failed_percent || 0).toFixed(1) }))}
+                      </div>
+                    </div>`;
+                  })
+                  .join("")
+              : `<div style="font-size:12.5px; color:var(--text-muted);">—</div>`
+          }
+        </div>
+      </div>
+
+      <div class="module-disclaimer" style="margin-top:0;">
+        <span>ⓘ</span>
+        <div>${esc(t("warn.disclaimer"))}</div>
+      </div>
+    `;
+
+    bodyEl.innerHTML = html;
+  }
+
+  function openWarningModal() {
+    renderWarningModalContent();
+    const modal = document.getElementById("warningDetailModal");
+    if (modal) modal.classList.remove("hidden");
+  }
+
+  function closeWarningModal() {
+    const modal = document.getElementById("warningDetailModal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  document.getElementById("closeWarningModalBtn").addEventListener("click", closeWarningModal);
+  document.getElementById("warningDetailModal").addEventListener("click", (e) => {
+    if (e.target.id === "warningDetailModal") closeWarningModal();
   });
 
   checkBoot();

@@ -17,7 +17,6 @@ import (
 	"net/http"
 	"os"
 	"path"
-	"path/filepath"
 	"regexp"
 	"strings"
 	"sync"
@@ -297,6 +296,7 @@ func (s *Server) registerRoutes() {
 
 	s.mux.HandleFunc("GET /api/health", s.handleHealth)
 	s.mux.HandleFunc("GET /api/announcement", s.handleGetPublicAnnouncement)
+	s.mux.HandleFunc("GET /api/app/version", s.handleGetPublicAppVersion)
 	s.mux.HandleFunc("GET /api/auth/precheck", s.handlePrecheck)
 	s.mux.HandleFunc("GET /api/auth/status", s.handleAuthStatus)
 	s.mux.HandleFunc("GET /api/auth/captcha", s.handleCaptcha)
@@ -318,6 +318,9 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /api/admin/announcement", s.handleAdminGetAnnouncement)
 	s.mux.HandleFunc("POST /api/admin/announcement", s.handleAdminSetAnnouncement)
 	s.mux.HandleFunc("DELETE /api/admin/announcement", s.handleAdminDisableAnnouncement)
+	s.mux.HandleFunc("GET /api/admin/app/version", s.handleAdminGetAppVersion)
+	s.mux.HandleFunc("POST /api/admin/app/version", s.handleAdminSetAppVersion)
+	s.mux.HandleFunc("DELETE /api/admin/app/version", s.handleAdminDisableAppVersion)
 }
 
 // Handler returns the root http.Handler wrapped with panic recovery and safe gzip compression.
@@ -828,9 +831,40 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		timetable = ttLat.Data
 	}
 
+	now := time.Now()
 	var exams any = map[string]any{"items": []any{}, "external_registrations": []any{}, "cet_scores": []any{}}
+	var examItems []ranking.ExamBrief
+	var examCETScores []ranking.CETScore
 	if ex, ok := snaps["exams"]; ok && len(ex.Data) > 0 {
-		exams = ex.Data
+		var parsedEx jwgl.ExamsData
+		if json.Unmarshal(ex.Data, &parsedEx) == nil {
+			parsedEx.Items = jwgl.RefreshAndSortExams(parsedEx.Items, now)
+			if parsedEx.ExternalRegistrations == nil {
+				parsedEx.ExternalRegistrations = []jwgl.ExternalRegistration{}
+			}
+			if parsedEx.CETScores == nil {
+				parsedEx.CETScores = []ranking.CETScore{}
+			}
+			exams = parsedEx
+			examCETScores = parsedEx.CETScores
+			examItems = make([]ranking.ExamBrief, 0, len(parsedEx.Items))
+			for _, it := range parsedEx.Items {
+				examItems = append(examItems, ranking.ExamBrief{
+					CourseCode: it.CourseCode,
+					CourseName: it.CourseName,
+					ExamType:   it.ExamType,
+					Batch:      it.Batch,
+					Date:       it.Date,
+					Time:       it.Time,
+					Room:       it.Room,
+					Seat:       it.Seat,
+					DaysLeft:   it.DaysLeft,
+					Upcoming:   it.Upcoming,
+				})
+			}
+		} else {
+			exams = ex.Data
+		}
 	}
 
 	var grades any = map[string]any{"summary": map[string]any{}, "semester_trend": []any{}, "cet_scores": []any{}, "items": []any{}}
@@ -856,8 +890,44 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		_ = json.Unmarshal(p.Data, &profInput)
 	}
 	var gradesInput ranking.GradesInput
+	var gradeSummary struct {
+		WeightedGPA   *float64 `json:"weighted_gpa"`
+		CalculatedGPA *float64 `json:"calculated_gpa"`
+		TotalCredits  float64  `json:"total_credits"`
+	}
 	if gr, ok := snaps["grades"]; ok && len(gr.Data) > 0 {
 		_ = json.Unmarshal(gr.Data, &gradesInput)
+		var gWrap struct {
+			Summary struct {
+				WeightedGPA   *float64 `json:"weighted_gpa"`
+				CalculatedGPA *float64 `json:"calculated_gpa"`
+				TotalCredits  float64  `json:"total_credits"`
+			} `json:"summary"`
+		}
+		if json.Unmarshal(gr.Data, &gWrap) == nil {
+			gradeSummary = gWrap.Summary
+		}
+	}
+	curSchoolYear, curTerm := "", ""
+	if sem, ok := snaps["semesters"]; ok && len(sem.Data) > 0 {
+		var semList []struct {
+			ID         string `json:"id"`
+			SchoolYear string `json:"school_year"`
+			Term       string `json:"term"`
+		}
+		if json.Unmarshal(sem.Data, &semList) == nil {
+			for _, sm := range semList {
+				if sm.ID == curSem && curSem != "" {
+					curSchoolYear = sm.SchoolYear
+					curTerm = sm.Term
+					break
+				}
+			}
+			if curSchoolYear == "" && len(semList) > 0 {
+				curSchoolYear = semList[0].SchoolYear
+				curTerm = semList[0].Term
+			}
+		}
 	}
 	var curCourses []ranking.TimetableCourseBrief
 	if rawTT, ok := timetable.(json.RawMessage); ok && len(rawTT) > 0 {
@@ -870,6 +940,18 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 	}
 	electiveAudit := ranking.ComputeElectiveAudit(profInput, gradesInput, curCourses)
 	ba24Audit := ranking.ComputeBA24ElectiveAudit(profInput, gradesInput, curCourses)
+	academicWarning := ranking.ComputeAcademicWarning(ranking.WarningInput{
+		Profile:           profInput,
+		Grades:            gradesInput,
+		WeightedGPA:       gradeSummary.WeightedGPA,
+		CalculatedGPA:     gradeSummary.CalculatedGPA,
+		TotalCredits:      gradeSummary.TotalCredits,
+		Exams:             examItems,
+		ExamCETScores:     examCETScores,
+		CurrentSchoolYear: curSchoolYear,
+		CurrentTerm:       curTerm,
+		Now:               now,
+	})
 
 	studentName := sess.StudentName
 	if p, ok := snaps["profile"]; ok {
@@ -902,7 +984,9 @@ func (s *Server) buildDashboardMap(ctx context.Context, sess *store.DeviceSessio
 		"ranking":             rankRes,
 		"elective_audit":      electiveAudit,
 		"elective_catalog":    ranking.GetElectiveCatalog2025JSON(),
+		"academic_warning":    academicWarning,
 		"announcement":        s.store.GetActiveAnnouncement(),
+		"app_update":          s.store.GetActiveAppUpdate(),
 	}
 	if ba24Audit != nil {
 		dash["ba24_audit"] = ba24Audit
@@ -1291,7 +1375,7 @@ func (s *Server) handleAdminClearBaseline(w http.ResponseWriter, r *http.Request
 }
 
 func (s *Server) handleDownloadAPK(w http.ResponseWriter, r *http.Request) {
-	apkPath := filepath.Join(s.store.DataDir, "downloads", "BegiNing-android.apk")
+	apkPath := s.store.UploadedAPKPath()
 	f, err := os.Open(apkPath)
 	if err != nil {
 		writeJSON(w, http.StatusNotFound, map[string]any{"detail": "APK_NOT_UPLOADED"})
@@ -1371,5 +1455,73 @@ func (s *Server) handleAdminDisableAnnouncement(w http.ResponseWriter, r *http.R
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok":           true,
 		"announcement": saved,
+	})
+}
+
+func (s *Server) handleGetPublicAppVersion(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Cache-Control", "no-store")
+	platform := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("platform")))
+	if platform == "" {
+		platform = "android"
+	}
+	var active *store.AppUpdateConfig
+	if platform == "android" {
+		active = s.store.GetActiveAppUpdate()
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":         true,
+		"platform":   platform,
+		"app_update": active,
+	})
+}
+
+func (s *Server) handleAdminGetAppVersion(w http.ResponseWriter, r *http.Request) {
+	if !s.requireAdmin(w, r) {
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":         true,
+		"app_update": s.store.GetAppUpdateConfig(),
+	})
+}
+
+type adminAppUpdateRequest struct {
+	store.AppUpdateConfig
+	AutoSHA256 bool `json:"auto_sha256"`
+}
+
+func (s *Server) handleAdminSetAppVersion(w http.ResponseWriter, r *http.Request) {
+	if !s.requireAdmin(w, r) {
+		return
+	}
+	var req adminAppUpdateRequest
+	if err := json.NewDecoder(io.LimitReader(r.Body, 128*1024)).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"detail": "Invalid JSON"})
+		return
+	}
+	saved, err := s.store.SaveAppUpdate(req.AppUpdateConfig, req.AutoSHA256)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"detail": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":         true,
+		"app_update": saved,
+	})
+}
+
+func (s *Server) handleAdminDisableAppVersion(w http.ResponseWriter, r *http.Request) {
+	if !s.requireAdmin(w, r) {
+		return
+	}
+	saved, err := s.store.DisableAppUpdate()
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]any{"detail": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":         true,
+		"app_update": saved,
 	})
 }

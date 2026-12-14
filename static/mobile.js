@@ -199,6 +199,44 @@
       "sheet.desktopView": "切换至电脑宽屏版",
       "sheet.logout": "退出当前账号",
       "sheet.reconnect": "重新连接教务源站",
+      "warn.sheetTitle": "宁大学业预警与待办",
+      "warn.badgeCritical": "高危红线预警",
+      "warn.badgeUrgent": "紧急学业待办",
+      "warn.badgeOk": "学业状态正常",
+      "warn.summaryCounts": "{r} 项红线 · {t} 项待办",
+      "warn.summaryRedlineOnly": "{r} 项高危红线",
+      "warn.summaryTodoOnly": "{t} 项紧急待办",
+      "warn.viewDetail": "详情 ›",
+      "warn.barOk": "✓ 学业预警自查：正常（零红线预警）",
+      "warn.barCritical": "⚠ 触发 {n} 项高危红线 · 点击查看",
+      "warn.barUrgent": "⚠ 有 {n} 项紧急学业待办 · 点击查看",
+      "warn.heroOk": "当前未触及校级学业红线，无紧急挂科或补考待办。",
+      "warn.clearedHistory": "✓ 历史上有 {n} 门挂科已通过重修/补考清零。",
+      "warn.secAlerts": "当前触发项",
+      "warn.secMakeups": "待考补缓考日程",
+      "warn.secUncleared": "未清零挂科（按重修优先级）",
+      "warn.secDegree": "学位绩点 2.0 红线核对",
+      "warn.secYearly": "各学年学分通过率（1/3 预警 · 1/2 试读）",
+      "warn.makeupTip": "缺考将失去补考资格须直接重修；补考最高记 C（绩点 2.0）。",
+      "warn.policyMust": "必修·须重修",
+      "warn.policyMajorElec": "专选·重修/重选",
+      "warn.policyOpt": "通选·可改选",
+      "warn.retakeCapTip": "⚠ 当前有 {n} 门未清零，按校规每次申请重修不得超过 {m} 门，请尽早分批重修高学分必修课。",
+      "warn.retakeScoreTip": "跟班重修取最高分正常计绩点；直接重修考最高记 C（2.0）。",
+      "warn.degMarginOk": "高于 2.00 红线 +{m}",
+      "warn.degMarginLow": "低于 2.00 红线 {m}",
+      "warn.degCet4Passed": "✓ 已过 CET-4（{cet} ≥ 425），符合宁大学位发〔2022〕8号替代条件之一；仍建议关注院系细则。",
+      "warn.degCet4Missing": "暂未查到 CET-4 ≥ 425（满足 GPA ≥ 2.0 或四级 ≥ 425 其一即可申请学位）。",
+      "warn.degForeign": "外语类专业不适用 CET-4 替代，GPA 低于 2.0 请核对专业四级是否合格。",
+      "warn.degRecovery": "回血估算：后续修 {next} 学分平均绩点约达 {need} 可拉回 2.00。",
+      "warn.degRecoveryRetake": "单靠新课难在 40 学分内拉回 2.00，建议优先跟班重修挂科/低分高学分课。",
+      "warn.yearEarnedFmt": "已获 {earn}/{att} 分 · 未过 {pct}%",
+      "warn.yearTagCurrent": "本学年估算",
+      "warn.yearTagCleared": "已清零",
+      "warn.yearTagDemotion": "1/2 试读线",
+      "warn.yearTagWarning": "1/3 预警线",
+      "warn.yearTagOk": "正常",
+      "warn.disclaimer": "规则说明：依据《宁夏大学本科生学籍管理规定》（宁大校发〔2025〕20号）与《宁夏大学学士学位授予办法》（宁大学位发〔2022〕8号）纯内存估算（已出分学分近似培养方案分母、官方总绩点近似学位绩点）；各学院可能另有细则，最终以学校官方书面通知为准。",
       "meta.authorPrefix": "作者",
       "daysShort": ["一", "二", "三", "四", "五", "六", "日"],
       "daysFull": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
@@ -399,6 +437,44 @@
       "sheet.desktopView": "Switch to Desktop Layout",
       "sheet.logout": "Sign out",
       "sheet.reconnect": "Reconnect EAMS",
+      "warn.sheetTitle": "Academic Warning & To-Dos",
+      "warn.badgeCritical": "Critical Redline",
+      "warn.badgeUrgent": "Urgent To-Do",
+      "warn.badgeOk": "Standing OK",
+      "warn.summaryCounts": "{r} redline · {t} urgent",
+      "warn.summaryRedlineOnly": "{r} redline(s)",
+      "warn.summaryTodoOnly": "{t} urgent to-do(s)",
+      "warn.viewDetail": "Details ›",
+      "warn.barOk": "✓ Academic Standing: OK (Self-Check)",
+      "warn.barCritical": "⚠ {n} Critical Redline(s) · View",
+      "warn.barUrgent": "⚠ {n} Urgent Academic To-Do(s) · View",
+      "warn.heroOk": "No school-level redlines or urgent make-up/retake to-dos.",
+      "warn.clearedHistory": "✓ {n} previously failed course(s) already cleared.",
+      "warn.secAlerts": "Active Alerts",
+      "warn.secMakeups": "Upcoming Make-up Exams",
+      "warn.secUncleared": "Uncleared Failures (Priority)",
+      "warn.secDegree": "Degree GPA 2.0 Check",
+      "warn.secYearly": "Yearly Credit Ratios (1/3 · 1/2)",
+      "warn.makeupTip": "Missing a make-up exam requires retaking the course. Make-up is capped at C (2.0).",
+      "warn.policyMust": "Must Retake",
+      "warn.policyMajorElec": "Retake/Reselect",
+      "warn.policyOpt": "Replaceable",
+      "warn.retakeCapTip": "⚠ {n} uncleared courses exceed the {m}-course per-term retake limit (2025 No. 20 Art. 14).",
+      "warn.retakeScoreTip": "Class retake keeps highest score; direct retake exam is capped at C (2.0).",
+      "warn.degMarginOk": "+{m} above 2.00",
+      "warn.degMarginLow": "{m} below 2.00",
+      "warn.degCet4Passed": "✓ CET-4 {cet} (≥ 425) satisfies one alternative under 2022 No. 8; verify college rules too.",
+      "warn.degCet4Missing": "No CET-4 ≥ 425 yet (degree needs GPA ≥ 2.0 OR CET-4 ≥ 425).",
+      "warn.degForeign": "CET-4 does not exempt foreign-language majors; confirm TEM-4 pass status.",
+      "warn.degRecovery": "Estimate: ~{need} GPA over next {next} credits recovers 2.00.",
+      "warn.degRecoveryRetake": "Hard to recover in 40 new credits alone; prioritize class retakes for failed/low courses.",
+      "warn.yearEarnedFmt": "{earn}/{att} cr · {pct}% unpassed",
+      "warn.yearTagCurrent": "In Progress",
+      "warn.yearTagCleared": "Cleared",
+      "warn.yearTagDemotion": "1/2 Line",
+      "warn.yearTagWarning": "1/3 Line",
+      "warn.yearTagOk": "OK",
+      "warn.disclaimer": "Note: Read-only estimate per NXU Regulations (2025 No. 20) and Degree Rules (2022 No. 8) using graded credits and overall GPA. Official university notices govern.",
       "meta.authorPrefix": "By",
       "daysShort": ["M", "T", "W", "T", "F", "S", "S"],
       "daysFull": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -902,6 +978,8 @@
         <div class="m-kpi-sub">${curW ? esc(t("tt.weekN", { n: curW })) : ""}</div>
       </div>
     `;
+
+    renderMobileOverviewWarning(d.academic_warning);
 
     const rk = d.ranking;
     const rkBox = document.getElementById("mOverviewRankBox");
@@ -1551,6 +1629,26 @@
         <span>${esc(t("overview.kpiCredits"))}: <strong class="tabular">${gSum.total_credits != null ? gSum.total_credits : "—"}</strong></span>
         <span>${esc(t("grades.passed"))}: <strong class="tabular">${gSum.passed_courses || 0}/${gSum.total_courses || 0}</strong></span>
       `;
+    }
+
+    const warnBarEl = document.getElementById("mOfficialWarnBar");
+    if (warnBarEl) {
+      const aw = d.academic_warning;
+      if (aw && aw.status && aw.status !== "insufficient_data") {
+        let barCls = "ok";
+        let barTxt = t("warn.barOk");
+        if (aw.status === "critical") {
+          barCls = "critical";
+          barTxt = t("warn.barCritical", { n: aw.redline_count || 1 });
+        } else if (aw.status === "urgent") {
+          barCls = "urgent";
+          barTxt = t("warn.barUrgent", { n: aw.todo_count || 1 });
+        }
+        warnBarEl.innerHTML = `<button id="mOfficialWarnBtn" type="button" class="m-warn-bar-btn ${barCls}"><span>${esc(barTxt)}</span><span>${esc(t("warn.viewDetail"))}</span></button>`;
+        document.getElementById("mOfficialWarnBtn").addEventListener("click", openMobileWarningSheet);
+      } else {
+        warnBarEl.innerHTML = "";
+      }
     }
 
     renderMobileLineChart(document.getElementById("mGradesChart"), trend, true);
@@ -3022,6 +3120,194 @@
   document.getElementById("mPromoBackdrop").addEventListener("click", (e) => {
     if (e.target.id === "mPromoBackdrop") closeMobilePromo(true);
   });
+
+  // Mobile Academic Warning Card & Bottom Sheet (NXU 2025 No.20 + 2022 No.8)
+  function mobileWarnCountsLabel(w) {
+    const r = Number(w.redline_count || 0);
+    const td = Number(w.todo_count || 0);
+    if (r > 0 && td > 0) return t("warn.summaryCounts", { r, t: td });
+    if (r > 0) return t("warn.summaryRedlineOnly", { r });
+    if (td > 0) return t("warn.summaryTodoOnly", { t: td });
+    return "";
+  }
+
+  function renderMobileOverviewWarning(w) {
+    const box = document.getElementById("mOverviewWarningBox");
+    if (!box) return;
+    if (!w || !w.has_alert || !w.alerts || !w.alerts.length) {
+      box.innerHTML = "";
+      return;
+    }
+    const isCrit = w.status === "critical";
+    const cls = isCrit ? "critical" : "urgent";
+    const isEn = state.lang === "en";
+    const first = w.alerts[0];
+    box.innerHTML = `
+      <div id="mOverviewWarnTap" class="m-warn-card ${cls}">
+        <div class="m-warn-head">
+          <span class="m-warn-pill ${cls}">${isCrit ? "●" : "▲"} ${esc(isCrit ? t("warn.badgeCritical") : t("warn.badgeUrgent"))}</span>
+          <span class="tabular" style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">${esc(mobileWarnCountsLabel(w))} · ${esc(t("warn.viewDetail"))}</span>
+        </div>
+        <div style="font-weight:600; font-size:13.5px; color:var(--text-primary);">${esc(isEn ? first.title_en : first.title_zh)}</div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:2px; line-height:1.45;">${esc(isEn ? first.summary_en : first.summary_zh)}</div>
+      </div>
+    `;
+    const tap = document.getElementById("mOverviewWarnTap");
+    if (tap) tap.addEventListener("click", openMobileWarningSheet);
+  }
+
+  function openMobileWarningSheet() {
+    const w = state.dashboard && state.dashboard.academic_warning;
+    if (!w) return;
+    const isEn = state.lang === "en";
+    const statusCls = w.status === "critical" ? "critical" : w.status === "urgent" ? "urgent" : "ok";
+    const badgeTxt =
+      w.status === "critical"
+        ? t("warn.badgeCritical")
+        : w.status === "urgent"
+        ? t("warn.badgeUrgent")
+        : t("warn.badgeOk");
+
+    let html = `
+      <div class="m-warn-box ${statusCls}" style="background:${statusCls === "critical" ? "var(--danger-bg)" : statusCls === "urgent" ? "var(--warn-bg)" : "var(--ok-bg)"};">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span class="m-warn-pill ${statusCls}">${esc(badgeTxt)}</span>
+          ${w.has_alert ? `<span class="tabular" style="font-size:12px; font-weight:600;">${esc(mobileWarnCountsLabel(w))}</span>` : ""}
+        </div>
+        ${!w.has_alert ? `<div style="margin-top:6px; font-weight:500;">${esc(t("warn.heroOk"))}</div>` : ""}
+        ${w.cleared_history_count > 0 ? `<div style="margin-top:5px; color:var(--ok); font-size:12px;">${esc(t("warn.clearedHistory", { n: w.cleared_history_count }))}</div>` : ""}
+      </div>
+    `;
+
+    if (w.alerts && w.alerts.length) {
+      html += `<div class="m-warn-sec"><div class="m-warn-sec-title">${esc(t("warn.secAlerts"))}</div>`;
+      html += w.alerts
+        .map(
+          (a) => `
+        <div class="m-warn-box ${a.severity === "critical" ? "critical" : "urgent"}">
+          <div style="font-weight:600; color:var(--text-primary); margin-bottom:2px;">${esc(isEn ? a.title_en : a.title_zh)}</div>
+          <div style="color:var(--text-secondary);">${esc(isEn ? a.summary_en : a.summary_zh)}</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">${esc(isEn ? a.rule_ref_en : a.rule_ref_zh)}</div>
+        </div>`
+        )
+        .join("");
+      html += `</div>`;
+    }
+
+    if (w.upcoming_makeups && w.upcoming_makeups.length) {
+      html += `<div class="m-warn-sec"><div class="m-warn-sec-title"><span>${esc(t("warn.secMakeups"))}</span><span class="tabular">${w.upcoming_makeups.length}</span></div>`;
+      html += w.upcoming_makeups
+        .map((m) => {
+          const dl =
+            m.days_left === 0
+              ? t("exams.today")
+              : m.days_left != null
+              ? t("exams.inDays", { n: m.days_left })
+              : m.exam_type;
+          return `
+          <div class="m-row-item">
+            <div style="min-width:0;">
+              <div style="font-weight:600; font-size:13.5px;">${esc(m.course_name)}</div>
+              <div class="tabular" style="font-size:11.5px; color:var(--text-secondary);">${esc(m.date || "—")} ${esc(m.time || "")} · ${esc(m.room || "—")}${m.seat ? " #" + esc(m.seat) : ""}</div>
+            </div>
+            <span class="m-warn-pill urgent tabular" style="flex-shrink:0;">${esc(dl)}</span>
+          </div>`;
+        })
+        .join("");
+      html += `<div style="font-size:11.5px; color:var(--warn); margin-top:5px;">${esc(t("warn.makeupTip"))}</div></div>`;
+    }
+
+    if (w.uncleared_failures && w.uncleared_failures.length) {
+      html += `<div class="m-warn-sec"><div class="m-warn-sec-title"><span>${esc(t("warn.secUncleared"))}</span><span class="tabular">${w.uncleared_count} · ${w.uncleared_credits} cr</span></div>`;
+      html += w.uncleared_failures
+        .map((f) => {
+          const polLbl =
+            f.retake_policy === "must_retake"
+              ? t("warn.policyMust")
+              : f.retake_policy === "optional_replace"
+              ? t("warn.policyOpt")
+              : t("warn.policyMajorElec");
+          return `
+          <div class="m-row-item">
+            <div style="min-width:0;">
+              <div style="font-weight:600; font-size:13.5px;">${esc(f.course_name)}</div>
+              <div class="tabular" style="font-size:11.5px; color:var(--text-secondary);">${esc(f.category || "—")} · ${f.credits} cr · ${esc(f.latest_semester || "")} (${esc(f.latest_score || "—")})</div>
+            </div>
+            <span class="m-warn-pill ${f.is_compulsory ? "critical" : "urgent"}" style="flex-shrink:0;">${esc(polLbl)}</span>
+          </div>`;
+        })
+        .join("");
+      html += w.retake_limit_exceeded
+        ? `<div class="m-warn-box urgent" style="background:var(--warn-bg); color:var(--warn); margin-top:6px;">${esc(t("warn.retakeCapTip", { n: w.uncleared_count, m: w.retake_limit_per_term || 4 }))}</div>`
+        : `<div style="font-size:11.5px; color:var(--text-muted); margin-top:5px;">${esc(t("warn.retakeScoreTip"))}</div>`;
+      html += `</div>`;
+    }
+
+    const dg = w.degree_gpa || {};
+    const gpaStr = dg.current_gpa != null ? Number(dg.current_gpa).toFixed(2) : "—";
+    html += `<div class="m-warn-sec"><div class="m-warn-sec-title"><span>${esc(t("warn.secDegree"))}</span><strong class="tabular" style="font-size:16px; color:${dg.redline_triggered ? "var(--danger)" : "var(--text-primary)"};">${esc(gpaStr)}</strong></div>`;
+    if (dg.safety_margin != null) {
+      html += `<div class="tabular" style="font-size:12px; color:${dg.below_threshold ? "var(--danger)" : "var(--ok)"}; margin-bottom:4px;">${
+        dg.below_threshold
+          ? esc(t("warn.degMarginLow", { m: Number(dg.safety_margin).toFixed(2) }))
+          : esc(t("warn.degMarginOk", { m: Number(dg.safety_margin).toFixed(2) }))
+      }</div>`;
+    }
+    if (dg.below_threshold) {
+      if (dg.cet4_exempt && dg.cet4_score != null) {
+        html += `<div style="font-size:12px; color:var(--ok);">${esc(t("warn.degCet4Passed", { cet: Math.round(dg.cet4_score) }))}</div>`;
+      } else if (dg.is_foreign_lang_major) {
+        html += `<div style="font-size:12px; color:var(--warn);">${esc(t("warn.degForeign"))}</div>`;
+      } else {
+        html += `<div style="font-size:12px; color:var(--warn);">${esc(t("warn.degCet4Missing"))}</div>`;
+      }
+      if (dg.recovery_needed_gpa != null) {
+        html += `<div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${esc(
+          t("warn.degRecovery", { next: dg.recovery_next_credits || 20, need: Number(dg.recovery_needed_gpa).toFixed(2) })
+        )}</div>`;
+      } else if (dg.recovery_needs_retake) {
+        html += `<div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${esc(t("warn.degRecoveryRetake"))}</div>`;
+      }
+    }
+    html += `</div>`;
+
+    const yearlyList = w.yearly_risks || [];
+    if (yearlyList.length) {
+      html += `<div class="m-warn-sec"><div class="m-warn-sec-title">${esc(t("warn.secYearly"))}</div>`;
+      html += yearlyList
+        .map((y) => {
+          let fillCls = "";
+          let tagCls = "ok";
+          let tagTxt = t("warn.yearTagOk");
+          if (y.level === "demotion_1_2") {
+            fillCls = "danger";
+            tagCls = y.active_risk ? "critical" : "ok";
+            tagTxt = y.all_cleared_later && !y.active_risk ? t("warn.yearTagCleared") : t("warn.yearTagDemotion");
+          } else if (y.level === "warning_1_3") {
+            fillCls = "warn";
+            tagCls = y.active_risk ? "critical" : "ok";
+            tagTxt = y.all_cleared_later && !y.active_risk ? t("warn.yearTagCleared") : t("warn.yearTagWarning");
+          }
+          const earnedPct = Math.max(0, Math.min(100, Number(y.earned_percent || 0)));
+          return `
+          <div style="margin-bottom:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+              <strong class="tabular">${esc(y.school_year)}${y.is_current_year ? ` · <span style="font-weight:400; color:var(--text-muted);">${esc(t("warn.yearTagCurrent"))}</span>` : ""}</strong>
+              <span class="m-warn-pill ${tagCls}" style="font-size:10.5px; padding:1px 7px;">${esc(tagTxt)}</span>
+            </div>
+            <div class="m-warn-bar-track"><div class="m-warn-bar-fill ${fillCls}" style="width:${earnedPct}%"></div></div>
+            <div class="tabular" style="font-size:11.5px; color:var(--text-secondary);">${esc(
+              t("warn.yearEarnedFmt", { earn: y.earned_credits, att: y.attempted_credits, pct: Number(y.failed_percent || 0).toFixed(1) })
+            )}</div>
+          </div>`;
+        })
+        .join("");
+      html += `</div>`;
+    }
+
+    html += renderMobileDisclaimer("warn.disclaimer");
+    openSheet(t("warn.sheetTitle"), html);
+  }
 
   boot();
 })();
